@@ -270,6 +270,45 @@ catalogue, cet outil intègre en une interface unique :
     exacte dans `data.json` `_meta.nettoyage_2026_11_04`. Test :
     `tests/usage_apports.test.mjs`.
 
+36. **Fiche imprimable = DMOS-P recto + annexe Schaeffler verso (validé par
+    Tony le 26/11/2026)** : amende la décision #25 sur le contenu de la fiche
+    (le principe window.print() + @media print est conservé). Le bouton
+    « Générer le DMOS préliminaire (DMOS-P) » produit :
+    - **Recto (1/2)** : DMOS-P au gabarit A4 publié dans l'onglet
+      Réglementation DMOS (NF EN ISO 15607 / 15609-1). Numérotation
+      `DMOS-P-{procédé}-{HOM|HET}-01`, PV-QMOS « En attente de
+      qualification », filigrane « PRÉLIMINAIRE · NON QUALIFIÉ ». Grille fixe :
+      le recto tient toujours sur une page (valeurs longues réduites ou
+      abrégées, jamais de ligne ajoutée). Sélecteur « Nombre de passes »
+      (1 à 5) à côté du bouton.
+    - **Verso (2/2)** : diagramme de Schaeffler vectoriel recréé avec
+      `creerDiagramme()` puis recoloré pour le papier (`paletteImpression`),
+      un triangle par passe. Pas de verso pour un assemblage carbone/carbone
+      (Schaeffler masqué, décision #32) : document d'une page.
+    - **Règle de remplissage** : aucune donnée inventée. Ce que le moteur ne
+      calcule pas (fabricant, norme produit, groupe ISO/TR 15608, désignation
+      normalisée, marque, débits de gaz, technique, températures entre passes,
+      post-chauffage, PWHT) est imprimé « À compléter » en italique.
+    - **Dilution par passe** (`core/dmos_p.js`) : passe 1 = dilution saisie à
+      l'écran (zéro écart, décision #9) ; passes suivantes = borne basse de
+      `PLAGES_DILUTION`, partage A/B conservé (décision #34). Seuil de sortie
+      de zone calculé en montant depuis la dilution saisie.
+    - **Contrôles** : programme de l'éprouvette de qualification par
+      références de méthode (ISO 17637, 17636-1, 3452-1, 17638, 17639, 4136,
+      5173), sans quantité ni tableau de norme reproduit. Magnétoscopie NON
+      et ressuage OUI dès qu'un métal de base est austénitique (inox au sens
+      de #2 et Ni ≥ 8 %).
+    - Préchauffage : relu dans la carte Analyse thermique (carbone/carbone),
+      NON pour inox, « À compléter » + renvoi NF EN 1011-2 pour hétérogène
+      (décision #34 inchangée).
+    - Le document est toujours en français (bloc `dmosp` de fr.json), y
+      compris depuis la page anglaise.
+    Fichiers : `core/dmos_p.js` (pur, `tests/dmos_p.test.mjs`),
+    `ui/dmos_p_rendu.js`, `print.css`, `parametres.js` (`genererDmosP`).
+    Correctif associé : l'événement `change` des champs numériques ne relance
+    plus `recalculer()` (déjà fait à chaque frappe) ; il redessinait le
+    tableau des apports sous le pointeur et faisait perdre le premier clic.
+
 ## Séquence de construction — 11 étapes
 
 1. Fond et architecture (CLAUDE.md, arborescence, spec.md, data.json)

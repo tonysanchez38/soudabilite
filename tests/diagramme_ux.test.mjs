@@ -48,9 +48,9 @@ assert.match(rendu, /AF: \[31\.0, 17\.2\]/);
 assert.match(rendu, /meilleureAncreBande\(15, 20\), tr\("analyse\.diag_label_acceptable", "ACCEPTABLE"\)/);
 assert.match(rendu, /lignes: tr\("analyse\.diag_label_corridor", "CORRIDOR\|DE SÉCURITÉ"\)/);
 assert.match(rendu, /\[10, 15, 20\]\.includes\(pct\)/);
-assert.match(parametres, /vue_analyse\.js\?v=20261104-usage-apports/);
+assert.match(parametres, /vue_analyse\.js\?v=20261126-dmos-p/);
 assert.match(parametres, /core\/energie\.js\?v=20260824-energie-diagramme-2/);
-assert.match(page, /parametres\.js\?v=20261104-usage-apports/);
+assert.match(page, /parametres\.js\?v=20261126-dmos-p/);
 // La carte des zones a quitté la page d'analyse pour le guide métallurgique.
 const guide = await readFile(new URL("guide-metallurgique.html", racine), "utf8");
 assert.match(guide, /<section id="zones-metallurgiques"/);

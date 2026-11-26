@@ -763,6 +763,21 @@ export function majAnalyse(etat) {
   majSynthese();
 }
 
+// Données de l'analyse pour le DMOS-P imprimable (décision #36) : métaux,
+// apport retenu, dilution (fractions) et type d'assemblage tels qu'affichés.
+// Aucun recalcul ici, zéro écart avec l'écran (décision #9).
+export function donneesDmosP() {
+  if (!A || !B) return null;
+  return {
+    A: { designation: A.designation, comp: A.comp },
+    B: { designation: B.designation, comp: B.comp },
+    C: selectionC ? { designation: selectionC.metal.designation, comp: selectionC.metal.comp } : null,
+    dA, dB, dC,
+    type: MODE.type,
+    zones: ZONES,
+  };
+}
+
 // Résumé de l'apport C actuellement retenu, pour la fiche imprimable
 // (parametres.js) - même calcul de verdict que majSynthese(), sans DOM.
 // Renvoie null si aucun apport n'est sélectionné.

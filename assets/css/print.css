@@ -1,14 +1,18 @@
 /* =========================================================================
-   print.css - mise en page de la fiche imprimable (parametres.html).
+   print.css - mise en page du DMOS-P imprimable (décisions #25 et #36).
+   Recto : DMOS-P au gabarit publié. Verso : annexe diagramme de Schaeffler.
    Chargé uniquement en média print (voir <link media="print"> dans le
    HTML) : n'affecte jamais l'écran, le mode sombre reste inchangé à l'écran.
    Approche retenue : window.print() + @media print, pas de dépendance
    externe (DECISIONS.md décision #25 - remplace le plan initial jsPDF).
    ========================================================================= */
 
+/* Marges nulles : le gabarit A4 porte ses propres marges (5 mm), et les
+   en-têtes/pieds du navigateur (URL, date) n'ont plus de place pour
+   s'imprimer. */
 @page {
   size: A4 portrait;
-  margin: 14mm 12mm;
+  margin: 0;
 }
 
 @media print {
@@ -39,10 +43,9 @@
     print-color-adjust: exact;
   }
 
-  /* Filet de sécurité : fond blanc forcé, quel que soit l'élément - le
-     diagramme capturé (image PNG, cf. #schaeffler-print) garde ses propres
-     couleurs sombres en dur dans ses pixels, non affectées par ceci.
-     :root (html) inclus : sans lui, l'espace de page sous un contenu plus
+  /* Filet de sécurité : fond blanc forcé sur les conteneurs du thème
+     sombre. Le verso est un SVG vectoriel recoloré pour le papier
+     (paletteImpression, ui/dmos_p_rendu.js). :root (html) inclus : sans lui, l'espace de page sous un contenu plus
      court que l'A4 peut rester non couvert par le fond de body. */
   :root,
   body,
@@ -56,7 +59,7 @@
 
   /* Toute la mise en page écran (nav, formulaire, cartes Analyse, pied de
      page, bouton) est masquée : seule la fiche dédiée #fiche-impression
-     sort sur papier, peuplée par remplirFicheImpression() (parametres.js). */
+     sort sur papier, peuplée par genererDmosP() (parametres.js). */
   .topbar,
   .pied,
   main.page > .conteneur.parametres > *:not(#fiche-impression),
@@ -76,156 +79,314 @@
     print-color-adjust: exact;
   }
 
-  .fiche-page {
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    height: 250mm;
-    page-break-after: always;
-    break-after: page;
-    page-break-inside: avoid;
-    break-inside: avoid;
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
-  .fiche-page:last-child {
-    page-break-after: auto;
-    break-after: auto;
-  }
-
-  .fiche-entete {
-    margin-bottom: 8mm;
-    border-bottom: 1px solid #000000;
-    padding-bottom: 3mm;
-  }
-
-  .fiche-entete h1 {
-    margin: 0 0 2mm;
-    font-size: 15pt;
-  }
-
-  .fiche-meta {
-    margin: 0 0 2mm;
-    font-size: 10pt;
-  }
-
-  .fiche-disclaimer {
-    margin: 0;
-    font-size: 8pt;
-    font-style: italic;
-  }
-
-  .fiche-section {
-    margin-bottom: 6mm;
-    page-break-inside: avoid;
-    break-inside: avoid;
-  }
-
-  .fiche-section h2 {
-    margin: 0 0 2mm;
-    font-size: 11pt;
-    border-bottom: 1px solid #999999;
-  }
-
-  .fiche-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 9pt;
-  }
-
-  .fiche-table th,
-  .fiche-table td {
-    border: 1px solid #999999;
-    padding: 1.5mm 2mm;
-    text-align: left;
-  }
-
-  .fiche-dl {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1mm 6mm;
-    margin: 0;
-  }
-
-  .fiche-dl > div {
-    display: flex;
-    justify-content: space-between;
-    gap: 3mm;
-    border-bottom: 1px dotted #999999;
-    font-size: 9.5pt;
-  }
-
-  /* Ligne pleine largeur (fenêtre d'énergie) et liste préchauffage sur une
-     colonne : textes plus longs que les couples valeur/unité. */
-  .fiche-dl > div.fiche-dl__large,
-  .fiche-dl--une-colonne > div {
-    grid-column: 1 / -1;
-  }
-
-  .fiche-dl--saisie dd {
-    font-weight: 400;
-    letter-spacing: 0.5px;
-  }
-
-  .fiche-dl dt {
-    color: #333333;
-  }
-
-  .fiche-dl dd {
-    margin: 0;
-    font-weight: 600;
-  }
-
-  /* Le diagramme ne doit jamais être coupé entre deux pages. Capturé en
-     PNG (canvas, cf. capturerDiagrammeEnImage() dans parametres.js) plutôt
-     qu'un clone SVG : pixel-identique à l'écran, dark mode inclus (voulu -
-     fidélité au site, l'encadré reste sombre sur la page blanche). */
-  .fiche-diagramme {
-    page-break-inside: avoid;
-    break-inside: avoid;
-  }
-
-  /* Assemblage carbone/carbone : le diagramme est masqué à l'écran
-     (décision #32), il l'est aussi sur la fiche. */
-  .fiche-diagramme.fiche-diagramme--masque {
+  /* La page de calcul entière disparaît : seul #fiche-impression (placé
+     après le pied de page) sort sur papier, sans décalage vertical. */
+  main.page {
     display: none !important;
   }
 
-  .fiche-diagramme img {
+  #fiche-impression [hidden] {
+    display: none !important;
+  }
+
+  /* --- Page A4 ------------------------------------------------------- */
+  #fiche-impression .dmosp-page {
+    box-sizing: border-box;
+    width: 210mm;
+    height: 297mm;
+    padding: 5mm;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    color: #111111;
+    font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #fiche-impression .dmosp-page.dmosp-page--suite {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  #fiche-impression .dmosp-cadre {
+    position: relative;
+    border: 0.6mm solid #0f1b2d;
+  }
+
+  #fiche-impression .dmosp-filigrane {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-38deg);
+    font-size: 15mm;
+    font-weight: 700;
+    letter-spacing: 2mm;
+    white-space: nowrap;
+    color: #1a75bb !important;
+    opacity: 0.06;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* --- Grille -------------------------------------------------------- */
+  #fiche-impression .dmosp-t {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 0;
+  }
+
+  #fiche-impression .dmosp-t td {
+    border: 0.25mm solid #1d2733;
+    padding: 0 1.2mm;
+    font-size: 7pt;
+    font-weight: 400;
+    line-height: 1.12;
+    text-align: left;
+    vertical-align: middle;
+    overflow: hidden;
+    white-space: nowrap;
+    color: #111111;
+    background: #ffffff;
+  }
+
+  #fiche-impression .dmosp-t + .dmosp-t tr:first-child td {
+    border-top: 0;
+  }
+
+  #fiche-impression col.w60 { width: 60mm; }
+  #fiche-impression col.w80 { width: 80mm; }
+  #fiche-impression col.w24 { width: 24mm; }
+  #fiche-impression col.w31 { width: 31mm; }
+  #fiche-impression col.w40 { width: 40mm; }
+  #fiche-impression col.w63 { width: 63mm; }
+  #fiche-impression col.w33 { width: 33mm; }
+  #fiche-impression col.w48 { width: 48mm; }
+  #fiche-impression col.w15 { width: 15mm; }
+  #fiche-impression col.w56 { width: 56mm; }
+  #fiche-impression col.w76 { width: 76mm; }
+  #fiche-impression col.w274 { width: 27.4mm; }
+  #fiche-impression col.w50p { width: 50%; }
+
+  #fiche-impression tr.dmosp-r td { height: 3.35mm; }
+  #fiche-impression tr.dmosp-r4 td { height: 3.9mm; }
+  #fiche-impression tr.dmosp-r2 td { height: 4.9mm; }
+  #fiche-impression tr.dmosp-r2 td.dmosp-v {
+    white-space: normal;
+    line-height: 1.02;
+    font-size: 6.3pt;
+  }
+
+  #fiche-impression .dmosp-t td.dmosp-v {
+    background: #e6f0fa;
+    text-align: center;
+  }
+
+  #fiche-impression .dmosp-t td.dmosp-hd {
+    background: #cfe2f3;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  #fiche-impression .dmosp-t td.dmosp-sous { padding-left: 4mm; }
+  #fiche-impression .dmosp-t td.dmosp-b,
+  #fiche-impression .dmosp-t td .dmosp-b { font-weight: 700; }
+  #fiche-impression .dmosp-t td.dmosp-s { font-size: 6.3pt; }
+  #fiche-impression .dmosp-t td.dmosp-xs { font-size: 5.6pt; }
+  #fiche-impression .dmosp-t td.dmosp-uz,
+  #fiche-impression .dmosp-t td.dmosp-uzt {
+    font-style: italic;
+    color: #6b7480;
+  }
+
+  #fiche-impression tr.dmosp-calc td.dmosp-v {
+    font-weight: 700;
+    font-size: 7.6pt;
+  }
+
+  #fiche-impression tr.dmosp-calc2 td.dmosp-v {
+    font-weight: 700;
+    font-size: 7.6pt;
+    color: #1a75bb;
+  }
+
+  #fiche-impression .dmosp-t td.dmosp-h74 { height: 7.4mm; }
+  #fiche-impression .dmosp-t td.dmosp-h44 { height: 4.4mm; }
+  #fiche-impression .dmosp-t td.dmosp-h92 { height: 9.2mm; }
+
+  /* --- En-tête -------------------------------------------------------- */
+  #fiche-impression .dmosp-t td.dmosp-logo {
+    background: #0f1b2d;
+    color: #ffffff;
+    padding: 0 3mm;
+  }
+
+  #fiche-impression .dmosp-logo-in {
+    display: flex;
+    align-items: center;
+    gap: 2.6mm;
+  }
+
+  #fiche-impression .dmosp-logo-s {
+    width: 11mm;
+    height: 11mm;
+    border-radius: 2.4mm;
+    background: #2ea3f2;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 20pt;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #fiche-impression .dmosp-logo-1 { font-weight: 700; font-size: 10.5pt; color: #ffffff; }
+  #fiche-impression .dmosp-logo-2 { font-weight: 700; font-size: 10.5pt; color: #3fb4ff; }
+  #fiche-impression .dmosp-logo-3 { font-size: 6.4pt; color: #b9c6d6; margin-top: 1.2mm; }
+
+  #fiche-impression .dmosp-t td.dmosp-titre {
+    text-align: center;
+    font-weight: 700;
+    font-size: 11.4pt;
+    line-height: 1.18;
+    padding: 1mm 2mm;
+    white-space: normal;
+  }
+
+  #fiche-impression .dmosp-t td.dmosp-sigle {
+    height: 9.6mm;
+    text-align: center;
+    font-weight: 700;
+    font-size: 11pt;
+    color: #1a75bb;
+  }
+
+  #fiche-impression .dmosp-t td.dmosp-normes {
+    font-size: 6.6pt;
+    line-height: 1.25;
+  }
+
+  #fiche-impression .dmosp-t td.dmosp-prep {
+    font-size: 6.3pt;
+    line-height: 1.18;
+    vertical-align: top;
+    padding-top: 0.5mm;
+    white-space: normal;
+  }
+
+  #fiche-impression .dmosp-prep b { font-size: 7pt; }
+
+  /* --- Schémas -------------------------------------------------------- */
+  #fiche-impression .dmosp-t td.dmosp-schema-td {
+    padding: 0;
+    height: 32mm;
+    vertical-align: top;
+  }
+
+  #fiche-impression svg.dmosp-schema {
     display: block;
     width: 100%;
-    max-width: 100%;
-    height: auto;
-    margin-inline: auto;
-    border: 1px solid #999999;
+    height: 32mm;
   }
 
-  .fiche-pied {
-    margin-top: auto;
-    padding-top: 4mm;
-    border-top: 1px solid #999999;
+  #fiche-impression svg.dmosp-schema .mb1 { fill: #d4d9df; stroke: #3a4552; stroke-width: 1.2; }
+  #fiche-impression svg.dmosp-schema .mb2 { fill: #eaf2fb; stroke: #3a4552; stroke-width: 1.2; }
+  #fiche-impression svg.dmosp-schema .c { stroke: #c98a12; stroke-width: 1; }
+  #fiche-impression svg.dmosp-schema .tc { font-size: 9.5px; fill: #c98a12; }
+  #fiche-impression svg.dmosp-schema .tl { font-size: 10px; font-weight: 700; fill: #1d2733; }
+  #fiche-impression svg.dmosp-schema .tn { font-size: 8px; font-style: italic; fill: #555555; }
+  #fiche-impression svg.dmosp-schema .tp { font-size: 8px; font-weight: 700; fill: #1d2733; }
+  #fiche-impression svg.dmosp-schema .tb { font-size: 8.6px; fill: #1a75bb; }
+  #fiche-impression svg.dmosp-schema .tg { font-size: 8.6px; fill: #0d8c6e; }
+
+  /* --- Régime thermique, contrôles, signatures, bandeau ----------------- */
+  #fiche-impression .dmosp-t td.dmosp-alerte {
+    font-size: 6.3pt;
+    line-height: 1.2;
+    padding: 0.5mm 1.2mm;
+    white-space: normal;
+    background: #fff4e0;
+  }
+
+  #fiche-impression .dmosp-t td.dmosp-on {
+    font-size: 6pt;
+    color: #555555;
+  }
+
+  #fiche-impression .dmosp-sign td { height: 4mm; }
+  #fiche-impression .dmosp-sign tr.dmosp-sg td {
+    height: 6.4mm;
+    vertical-align: top;
+    padding-top: 0.6mm;
+  }
+
+  #fiche-impression .dmosp-t td.dmosp-bande {
+    height: 9.4mm;
+    padding: 0.8mm 2mm;
+    background: #0f1b2d;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 6.6pt;
+    line-height: 1.3;
     text-align: center;
-    font-size: 8pt;
-    font-weight: 600;
-    white-space: nowrap;
+    white-space: normal;
   }
 
-  .fiche-pied a {
-    color: #000000;
-    text-decoration: none;
+  #fiche-impression .dmosp-t td.dmosp-avert {
+    height: 6mm;
+    padding: 0.6mm 2mm;
+    font-size: 6pt;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+    color: #333333;
   }
-}
 
-/* Filet de sécurité final : certains éléments de la fiche (badges de
-   verdict, bordures de tableau) héritent encore une couleur du thème
-   sombre via une règle plus spécifique que les blocs ci-dessus - ce
-   bloc les neutralise explicitement, en dernier dans la cascade. */
-@media print {
-  #fiche-impression,
-  #fiche-impression * {
-    background: #ffffff !important;
-    background-color: #ffffff !important;
-    color: #000000 !important;
-    box-shadow: none !important;
-    border-color: #000000 !important;
+  /* --- Verso : annexe diagramme de Schaeffler --------------------------- */
+  #fiche-impression .dmosp-verso-entete td.dmosp-logo { padding: 1.5mm 3mm; height: 14mm; }
+  #fiche-impression .dmosp-verso-entete .dmosp-logo-s { width: 9mm; height: 9mm; font-size: 16pt; }
+  #fiche-impression .dmosp-verso-entete td.dmosp-titre { font-size: 12pt; }
+  #fiche-impression .dmosp-verso-rappel {
+    margin-top: 1mm;
+    font-size: 7.5pt;
+    font-weight: 400;
+    color: #444444;
+  }
+
+  #fiche-impression .dmosp-verso-diag {
+    padding: 2mm;
+    border-bottom: 0.25mm solid #1d2733;
+    background: #ffffff;
+  }
+
+  #fiche-impression svg.dmosp-diagramme {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #ffffff;
+  }
+
+  #fiche-impression .dmosp-verso-lecture {
+    padding: 3mm;
+    font-size: 8.5pt;
+    line-height: 1.4;
+    border-bottom: 0.25mm solid #1d2733;
+  }
+
+  #fiche-impression .dmosp-verso-lecture p { margin: 0 0 1.6mm; }
+
+  #fiche-impression .dmosp-verso-pied {
+    padding: 2mm;
+    font-size: 7pt;
+    line-height: 1.35;
+    text-align: center;
+    color: #333333;
   }
 }

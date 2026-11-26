@@ -765,8 +765,42 @@ table {
 
 .pdf-action {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: var(--sp-2) var(--sp-4);
   padding-top: var(--sp-2);
+}
+
+/* Nombre de passes du DMOS-P (décision #36), à gauche du bouton. */
+.pdf-action__passes {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--texte-doux);
+  font-size: 0.92rem;
+}
+
+.pdf-action__passes select {
+  width: auto;
+  min-width: 4.5rem;
+}
+
+.pdf-action__note {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+/* Hôte hors écran : le diagramme du verso y est construit (getBBox() exige
+   un SVG rendu) avant d'être déplacé dans la fiche imprimable. */
+.dmosp-hote-mesure {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 760px;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* Fiche imprimable : jamais visible à l'écran, seulement en @media print

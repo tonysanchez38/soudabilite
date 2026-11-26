@@ -40,9 +40,9 @@
     />
     <script src="https://cdn.jsdelivr.net/npm/choices.js@10.2.0/public/assets/scripts/choices.min.js"></script>
 
-    <link rel="stylesheet" href="assets/css/main.css?v=20261102-revendeurs" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261126-dmos-p" />
     <!-- Fiche imprimable (window.print + @media print - DECISIONS.md #25). -->
-    <link rel="stylesheet" href="assets/css/print.css?v=20261102-fiche-dmos" media="print" />
+    <link rel="stylesheet" href="assets/css/print.css?v=20261126-dmos-p" media="print" />
 
     <!-- Analytics GoatCounter, proxifié en first-party via Cloudflare Worker
          (soudabilite.com/gc/*) pour éviter le blocage DNS de gc.zgo.at par
@@ -53,8 +53,8 @@
       src="/gc/count.js"
     ></script>
     <link rel="preload" href="assets/i18n/fr.json" as="fetch" crossorigin="anonymous" />
-    <link rel="preload" href="assets/css/main.css?v=20261102-revendeurs" as="style" />
-    <script type="module" src="assets/js/parametres.js?v=20261104-usage-apports"></script>
+    <link rel="preload" href="assets/css/main.css?v=20261126-dmos-p" as="style" />
+    <script type="module" src="assets/js/parametres.js?v=20261126-dmos-p"></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -85,11 +85,6 @@
       @media (max-width:720px){
         .nav__lien{font-size:.86rem}
       }
-    </style>
-    <!-- Titre de la fiche imprimable : balise p (et non h1) pour que la page
-         ne porte qu'un seul h1. Reprend la regle .fiche-entete h1 de print.css. -->
-    <style media="print">
-      .fiche-entete .fiche-titre{margin:0 0 2mm;font-size:15pt;font-weight:700}
     </style>
   </head>
   <body>
@@ -439,7 +434,11 @@
             <!-- Génération de la fiche placée au point logique du parcours :
                  après lecture du diagramme, avant comparaison des apports. -->
             <div class="pdf-action">
-              <button type="button" id="btn-pdf" class="btn-primaire" data-i18n="fiche.bouton">Générer la fiche d'aide au DMOS préparatoire</button>
+              <label class="pdf-action__passes" for="dmosp-passes"><span data-i18n="dmosp.passes_label">Nombre de passes du DMOS-P</span>
+                <select id="dmosp-passes"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+              </label>
+              <button type="button" id="btn-pdf" class="btn-primaire" data-i18n="fiche.bouton">Générer le DMOS préliminaire (DMOS-P)</button>
+              <p class="note pdf-action__note" data-i18n="dmosp.note_recto_verso">Pour un recto-verso, choisissez « Recto verso » dans la fenêtre d'impression.</p>
             </div>
 
             <!-- CARTE 2 - Sélection des 7 apports les plus robustes -->
@@ -524,123 +523,11 @@
     <div class="infobulle" data-infobulle hidden></div>
 
     <!-- ============ Fiche imprimable (masquée à l'écran) =============== -->
-    <!-- Peuplée par remplirFicheImpression() juste avant window.print() ;
+    <!-- Peuplée par genererDmosP() (parametres.js, décision #36) juste avant window.print() ;
          visible uniquement via assets/css/print.css (media print). -->
     <section id="fiche-impression" aria-hidden="true">
-      <div class="fiche-page">
-        <header class="fiche-entete">
-        <p class="fiche-titre" data-i18n="fiche.titre"></p>
-        <p class="fiche-meta">
-          <span data-i18n="fiche.date"></span> :
-          <strong data-fiche="date"></strong>
-          &nbsp;&nbsp;-&nbsp;&nbsp;
-          <span data-i18n="fiche.repere"></span> : ________________________
-        </p>
-        <p class="fiche-disclaimer" data-i18n="footer.disclaimer"></p>
-        </header>
-
-      <section class="fiche-section">
-        <h2 data-i18n="parametres.section_metaux"></h2>
-        <table class="fiche-table">
-          <thead>
-            <tr>
-              <th></th>
-              <th data-i18n="analyse.col_designation"></th>
-              <th data-i18n="parametres.eq_creq"></th>
-              <th data-i18n="parametres.eq_nieq"></th>
-              <th data-i18n="fiche.col_epaisseur"></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th data-i18n="analyse.val_metalA"></th>
-              <td data-fiche="a-designation"></td>
-              <td data-fiche="a-creq"></td>
-              <td data-fiche="a-nieq"></td>
-              <td data-fiche="a-epaisseur"></td>
-            </tr>
-            <tr>
-              <th data-i18n="analyse.val_metalB"></th>
-              <td data-fiche="b-designation"></td>
-              <td data-fiche="b-creq"></td>
-              <td data-fiche="b-nieq"></td>
-              <td data-fiche="b-epaisseur"></td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section class="fiche-section">
-        <h2 data-i18n="parametres.section_procede"></h2>
-        <dl class="fiche-dl">
-          <div><dt data-i18n="parametres.label_procede"></dt><dd data-fiche="procede"></dd></div>
-          <div><dt data-i18n="parametres.label_tungstene"></dt><dd data-fiche="tungstene"></dd></div>
-          <div><dt data-i18n="parametres.label_position"></dt><dd data-fiche="position"></dd></div>
-          <div><dt data-i18n="parametres.label_assemblage"></dt><dd data-fiche="assemblage"></dd></div>
-          <div><dt data-i18n="parametres.label_chanfrein"></dt><dd data-fiche="chanfrein"></dd></div>
-        </dl>
-      </section>
-
-      <section class="fiche-section">
-        <h2 data-i18n="parametres.section_resultats"></h2>
-        <dl class="fiche-dl">
-          <div><dt data-i18n="parametres.res_intensite"></dt><dd data-fiche="I"></dd></div>
-          <div><dt data-i18n="parametres.res_tension"></dt><dd data-fiche="U"></dd></div>
-          <div><dt data-i18n="parametres.res_vitesse"></dt><dd data-fiche="Vs"></dd></div>
-          <div><dt data-i18n="parametres.res_en"></dt><dd data-fiche="En"></dd></div>
-          <div><dt data-i18n="parametres.res_eq"></dt><dd data-fiche="Q"></dd></div>
-          <div><dt data-i18n="parametres.res_rendement"></dt><dd data-fiche="k"></dd></div>
-          <div class="fiche-dl__large"><dt data-i18n="fiche.fenetre_q">Fenêtre Q ±25 %</dt><dd data-fiche="Q-fenetre"></dd></div>
-        </dl>
-      </section>
-
-      <section class="fiche-section">
-        <h2 data-i18n="parametres.section_dilution"></h2>
-        <dl class="fiche-dl">
-          <div><dt data-i18n="parametres.label_da"></dt><dd data-fiche="dA"></dd></div>
-          <div><dt data-i18n="parametres.label_db"></dt><dd data-fiche="dB"></dd></div>
-          <div><dt data-i18n="parametres.label_dc"></dt><dd data-fiche="dC"></dd></div>
-        </dl>
-      </section>
-
-      <section class="fiche-section">
-        <h2 data-i18n="fiche.section_apport"></h2>
-        <p data-fiche="apport"></p>
-      </section>
-
-        <footer class="fiche-pied">
-          <a data-i18n="fiche.signature_pied" data-i18n-attr="href:presentation.linkedin_url" href="https://www.linkedin.com/in/tonysanchez38/">Tony SANCHEZ - BTS CRCI - Pôle Formation UIMM de Savoie</a>
-        </footer>
-      </div>
-
-      <div class="fiche-page fiche-page--diagramme">
-        <section class="fiche-section fiche-diagramme">
-          <h2 data-i18n="analyse.carte_diagramme">Diagramme de Schaeffler</h2>
-          <img id="schaeffler-print" alt="Diagramme de Schaeffler" />
-        </section>
-
-        <section class="fiche-section">
-          <h2 data-i18n="fiche.section_prechauffe">Préchauffage</h2>
-          <p data-fiche="prechauffe-methode"></p>
-          <dl class="fiche-dl fiche-dl--une-colonne" data-fiche-liste="prechauffe"></dl>
-        </section>
-
-        <section class="fiche-section">
-          <h2 data-i18n="fiche.section_completer">Rubriques à compléter pour le DMOS (EN ISO 15609-1)</h2>
-          <dl class="fiche-dl fiche-dl--saisie">
-            <div><dt data-i18n="fiche.groupe_a">Groupe ISO/TR 15608, métal A</dt><dd>__________</dd></div>
-            <div><dt data-i18n="fiche.groupe_b">Groupe ISO/TR 15608, métal B</dt><dd>__________</dd></div>
-            <div><dt data-i18n="fiche.classe_h">Classe hydrogène de l'apport</dt><dd>__________</dd></div>
-            <div><dt data-i18n="fiche.entre_passes">Température entre passes maxi</dt><dd>______ °C</dd></div>
-            <div><dt data-i18n="fiche.ref_qmos">Repère QMOS (EN ISO 15614-1)</dt><dd>__________</dd></div>
-            <div><dt data-i18n="fiche.ref_soudeur">Qualification soudeur (EN ISO 9606-1)</dt><dd>__________</dd></div>
-          </dl>
-        </section>
-
-        <footer class="fiche-pied">
-          <a data-i18n="fiche.signature_pied" data-i18n-attr="href:presentation.linkedin_url" href="https://www.linkedin.com/in/tonysanchez38/">Tony SANCHEZ - BTS CRCI - Pôle Formation UIMM de Savoie</a>
-        </footer>
-      </div>
+      <div class="dmosp dmosp-page" data-dmosp="recto"></div>
+      <div class="dmosp dmosp-page dmosp-page--verso" data-dmosp="verso"></div>
     </section>
 
     <!-- Cloudflare Web Analytics  - complémentaire à GoatCounter, ne règle

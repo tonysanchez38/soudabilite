@@ -25,7 +25,8 @@ import { dilutionValide, dilutionParDefaut } from "./core/dilution.js?v=20260825
 import { crEqSchaeffler, niEqSchaeffler } from "./core/equivalents.js";
 import { ceIIW } from "./core/carbone_eq.js";
 import { MODE_REGLAGES, propagerReglages, recommanderTungstene } from "./core/reglages.js";
-import { initAnalyse, majAnalyse, resumeApportPourImpression } from "./vue_analyse.js?v=20261104-usage-apports";
+import { initAnalyse, majAnalyse, donneesDmosP } from "./vue_analyse.js?v=20261126-dmos-p";
+import { construireDmosP } from "./ui/dmos_p_rendu.js?v=20261126-dmos-p";
 
 let BANQUE = { metaux_base: [], metaux_apport: [], electrodes_tungstene: [] };
 let ZONES = {};
@@ -523,10 +524,10 @@ function valeursParDefaut() {
   appliquerSuggestionDilution();
 }
 
-// --- Fiche imprimable (window.print + @media print - DECISIONS.md #25) ----
-// Peuple #fiche-impression à partir de l'état courant du formulaire et de
-// l'apport retenu (Analyse), juste avant window.print(). Pas de dépendance
-// externe (remplace le plan initial jsPDF, cf. DECISIONS.md).
+// --- DMOS-P imprimable (window.print + @media print - décisions #25, #36) --
+// Recto : DMOS-P au gabarit publié. Verso : annexe diagramme de Schaeffler.
+// Données relues dans le formulaire et l'analyse tels qu'affichés (zéro
+// écart écran / fiche, décision #9) ; rendu dans ui/dmos_p_rendu.js.
 function libelleSelect(id) {
   const opt = document.getElementById(id)?.selectedOptions?.[0];
   // Option placeholder (valeur vide, ex. "Rechercher une électrode…") : pas
@@ -534,166 +535,53 @@ function libelleSelect(id) {
   return opt && opt.value !== "" ? opt.textContent : "";
 }
 
-function remplirFicheImpression() {
-  const fiche = document.getElementById("fiche-impression");
-  if (!fiche) return;
-  const vide = t("fiche.non_applicable");
-  const poserFiche = (cle, valeur) => {
-    const el = fiche.querySelector(`[data-fiche="${cle}"]`);
-    if (el) el.textContent = valeur;
-  };
-
-  poserFiche("date", new Date().toLocaleDateString("fr-FR"));
-
-  const etat = collecterEtat();
-  ["a", "b"].forEach((role) => {
-    const donnees = role === "a" ? etat.A : etat.B;
-    const comp = donnees.composition;
-    const designation =
-      (donnees.designation || t("analyse.saisie_libre")) +
-      (donnees.saisieLibre ? ` ${t("analyse.saisie_libre")}` : "");
-    poserFiche(`${role}-designation`, comp ? designation : vide);
-    poserFiche(`${role}-creq`, comp ? crEqSchaeffler(comp).toFixed(2) : vide);
-    poserFiche(`${role}-nieq`, comp ? niEqSchaeffler(comp).toFixed(2) : vide);
-    const ep = role === "a" ? etat.epA : etat.epB;
-    poserFiche(`${role}-epaisseur`, Number.isFinite(ep) ? `${ep} mm` : vide);
-  });
-
-  poserFiche("procede", libelleSelect("procede") || vide);
-  poserFiche("tungstene", etat.procede === "141" ? libelleSelect("tungstene") || vide : vide);
-  poserFiche("position", libelleSelect("position") || vide);
-  poserFiche("assemblage", libelleSelect("assemblage") || vide);
-  poserFiche("chanfrein", libelleSelect("chanfrein") || vide);
-
-  const RES_VIDE = t("parametres.res_vide");
-  const lireRes = (cle) => document.querySelector(`[data-res="${cle}"]`)?.textContent ?? RES_VIDE;
-  const avecUnite = (cle, unite) => {
-    const v = lireRes(cle);
-    return v === RES_VIDE ? v : `${v} ${unite}`;
-  };
-  poserFiche("I", avecUnite("I", t("parametres.unite_a")));
-  poserFiche("U", avecUnite("U", t("parametres.unite_v")));
-  poserFiche("Vs", avecUnite("Vs", t("parametres.unite_cmmin")));
-  poserFiche("En", avecUnite("En", t("parametres.unite_kjcm")));
-  poserFiche("Q", avecUnite("Q", t("parametres.unite_kjcm")));
-  poserFiche("k", lireRes("k"));
-  // Repère ±25 % autour de Q : limites d'énergie de la QMOS
-  // (EN ISO 15614-1) quand des exigences de résilience (borne haute) ou de
-  // dureté (borne basse) s'appliquent. Simple rappel, aucun verdict.
-  const q = Number.parseFloat(String(lireRes("Q")).replace(",", "."));
-  poserFiche(
-    "Q-fenetre",
-    Number.isFinite(q) && q > 0
-      ? `${(q * 0.75).toFixed(2)} ${t("fiche.intervalle_a")} ${(q * 1.25).toFixed(2)} ${t("parametres.unite_kjcm")} (${t("fiche.fenetre_q_note")})`
-      : vide
-  );
-  remplirPrechauffeFiche(fiche, poserFiche);
-  const carteDiagramme = document.querySelector('[data-carte="diagramme"]');
-  fiche
-    .querySelector(".fiche-diagramme")
-    ?.classList.toggle("fiche-diagramme--masque", Boolean(carteDiagramme?.hidden));
-
-  poserFiche("dA", Number.isFinite(etat.dA) ? `${etat.dA} %` : vide);
-  poserFiche("dB", Number.isFinite(etat.dB) ? `${etat.dB} %` : vide);
-  poserFiche("dC", Number.isFinite(etat.dC) ? `${etat.dC} %` : vide);
-
-  const apport = resumeApportPourImpression();
-  poserFiche(
-    "apport",
-    apport
-      ? `${apport.designation}${apport.saisieLibre ? ` ${t("analyse.saisie_libre")}` : ""} - ` +
-          `${t("parametres.eq_creq")} ${apport.crEq.toFixed(2)} / ${t("parametres.eq_nieq")} ${apport.niEq.toFixed(2)} - ` +
-          `${Number.isFinite(apport.ferrite) ? `${apport.ferrite.toFixed(1)} ${t("analyse.lbl_ferrite")}` : t("analyse.ferrite_hors_domaine")} - ${apport.verdictLabel}`
-      : t("fiche.apport_vide")
-  );
-
-}
-
-// Préchauffage de la fiche : relu dans la carte « Analyse thermique »
-// (vue_analyse.js, majCarbone) telle qu'affichée, pour garantir zéro écart
-// entre l'écran et la fiche (décision #9). Aucun calcul refait ici.
-function remplirPrechauffeFiche(fiche, poserFiche) {
-  const liste = fiche.querySelector('[data-fiche-liste="prechauffe"]');
-  if (liste) liste.replaceChildren();
+// Préchauffage relu dans la carte « Analyse thermique » (vue_analyse.js,
+// majCarbone) : méthode affichée et Tp par métal de base. Aucun calcul refait.
+function lirePrechauffeEcran() {
   const carte = document.querySelector('[data-carte="carbone"]');
-
-  if (carte && !carte.hidden) {
-    const bloc = carte.querySelector("[data-methode-bloc]:not([hidden])");
-    const methode = bloc?.dataset.methodeBloc;
-    poserFiche("prechauffe-methode", methode ? t(`fiche.prechauffe_${methode}`) : t("fiche.non_applicable"));
-    const ce = [...carte.querySelectorAll('[data-liste="carbone-ce"] dd')].map((dd) => dd.textContent);
-    bloc?.querySelectorAll("tbody tr").forEach((ligne, i) => {
-      const cellules = ligne.querySelectorAll("td");
-      if (!liste || cellules.length < 4) return;
-      const div = document.createElement("div");
-      const dt = document.createElement("dt");
-      dt.textContent = cellules[0].textContent;
-      const dd = document.createElement("dd");
-      dd.textContent = [ce[i], `Tp ${cellules[3].textContent}`].filter(Boolean).join(" - ");
-      div.append(dt, dd);
-      liste.appendChild(div);
-    });
-    return;
-  }
-
-  const analyseVide = document.querySelector('[data-analyse="vide"]');
-  if (analyseVide && !analyseVide.hidden) {
-    poserFiche("prechauffe-methode", t("fiche.non_applicable"));
-    return;
-  }
-  const noteHeterogene = document.querySelector("[data-heterogene-note]");
-  const heterogene = noteHeterogene && !noteHeterogene.hidden;
-  poserFiche("prechauffe-methode", t(heterogene ? "fiche.prechauffe_heterogene" : "fiche.prechauffe_inox"));
+  if (!carte || carte.hidden) return null;
+  const bloc = carte.querySelector("[data-methode-bloc]:not([hidden])");
+  if (!bloc) return null;
+  const lignes = [...bloc.querySelectorAll("tbody tr")].map((ligne) => {
+    const cellules = ligne.querySelectorAll("td");
+    if (cellules.length < 4) return null;
+    const tpTexte = cellules[3].textContent.trim();
+    const tp = Number.parseFloat(tpTexte);
+    return { designation: cellules[0].textContent.trim(), tpTexte, tp: Number.isFinite(tp) ? tp : null };
+  }).filter(Boolean);
+  return { methode: bloc.dataset.methodeBloc, lignes };
 }
 
-// Capture le diagramme #schaeffler tel qu'affiché à l'écran (couleurs
-// inline fill/stroke, dark mode inclus - voulu, fidélité au site) en PNG
-// via un <canvas>, à résolution x2 pour la netteté d'impression. Injecte
-// le résultat dans #schaeffler-print (visible seulement en @media print).
-// callback() n'est appelé qu'une fois l'image PNG chargée - appeler
-// window.print() avant produirait une page blanche (image pas encore prête).
-function capturerDiagrammeEnImage(callback) {
-  const svg = document.getElementById("schaeffler");
-  const cible = document.getElementById("schaeffler-print");
-  if (!svg || !cible) return callback();
-
-  const rect = svg.getBoundingClientRect();
-  const echelle = 2;
-  const largeur = Math.round(rect.width * echelle);
-  const hauteur = Math.round(rect.height * echelle);
-  if (!largeur || !hauteur) return callback();
-
-  const clone = svg.cloneNode(true);
-  clone.setAttribute("width", String(largeur));
-  clone.setAttribute("height", String(hauteur));
-  const source = new XMLSerializer().serializeToString(clone);
-  const donneesSvg = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(source)))}`;
-
-  // Fond figé avant clonage : le clone sérialisé (XMLSerializer) est rendu
-  // en document SVG isolé, sans accès à main.css - le fond posé en CSS sur
-  // .schaeffler-svg (background: var(--fond)) ne s'applique donc jamais à
-  // l'image capturée (transparent par défaut). Sans ce correctif, les
-  // remplissages semi-transparents des zones (fill-opacity zone neutre/
-  // A+M+F) se composent sur transparent -> blanc de la page imprimée au
-  // lieu du fond sombre affiché à l'écran, ce qui change leur contraste
-  // visible entre l'écran et la fiche PDF.
-  const fond = getComputedStyle(svg).backgroundColor || "#0F172A";
-
-  const image = new Image();
-  image.onload = () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = largeur;
-    canvas.height = hauteur;
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = fond;
-    ctx.fillRect(0, 0, largeur, hauteur);
-    ctx.drawImage(image, 0, 0, largeur, hauteur);
-    cible.onload = () => callback();
-    cible.onerror = () => callback();
-    cible.src = canvas.toDataURL("image/png");
-  };
-  image.onerror = () => callback(); // repli silencieux : fiche imprimée sans le diagramme
-  image.src = donneesSvg;
+async function genererDmosP() {
+  const fiche = document.getElementById("fiche-impression");
+  const analyse = donneesDmosP();
+  if (!fiche || !analyse) return false;
+  const etat = collecterEtat();
+  const r = etat.reglages || {};
+  const nombre = (x) => (x == null || x === "" ? NaN : Number(x));
+  await construireDmosP(fiche, {
+    date: new Date().toLocaleDateString("fr-FR"),
+    procede: etat.procede,
+    position: etat.position,
+    assemblage: etat.assemblage,
+    assemblageLabel: libelleSelect("assemblage"),
+    chanfrein: etat.chanfrein,
+    chanfreinLabel: libelleSelect("chanfrein"),
+    epA: etat.epA,
+    epB: etat.epB,
+    enrobage: etat.procede === "111" ? etat.enrobage : null,
+    diametreEE: num("#diametre"),
+    diametreFil: num("#diametre-fil"),
+    tungstene: etat.procede === "141" ? libelleSelect("tungstene") : "",
+    nbPasses: Number($("#dmosp-passes")?.value) || 2,
+    I: nombre(r.intensite),
+    U: nombre(r.tension),
+    Vs: nombre(r.vitesse),
+    reglages: r,
+    prechauffe: lirePrechauffeEcran(),
+    ...analyse,
+  }, analyse.zones);
+  return true;
 }
 
 // --- Initialisation -----------------------------------------------------
@@ -720,7 +608,12 @@ async function init() {
       if (e.target.matches("[data-reglage]")) onReglageInput(e.target);
       else recalculer();
     });
+    // Les champs texte et numériques sont déjà recalculés à chaque frappe
+    // (événement input). Les recalculer encore à la sortie du champ
+    // (événement change) redessinait le tableau des apports sous le
+    // pointeur : le premier clic sur un apport après une saisie était perdu.
     $("#form-dmos").addEventListener("change", (e) => {
+      if (e.target.matches("input[type=number], input[type=text]")) return;
       if (!e.target.matches("[data-reglage], #mode-reglages, #procede")) recalculer();
     });
     $("#procede").addEventListener("change", onProcedeChange);
@@ -769,8 +662,11 @@ async function init() {
       // L'impression navigateur peut être annulée : on mesure donc la demande,
       // pas un téléchargement dont l'achèvement serait impossible à confirmer.
       envoyerEvenement("pdf-demande", "Demande de fiche PDF");
-      remplirFicheImpression();
-      capturerDiagrammeEnImage(() => window.print());
+      // Impression seulement si le DMOS-P est construit : pas de page vide
+      // ni de document à moitié rempli.
+      genererDmosP()
+        .then((pret) => { if (pret) window.print(); })
+        .catch((err) => console.error(err));
     });
 
     recalculer();

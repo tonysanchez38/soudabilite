@@ -23,7 +23,7 @@
 // contenu se propagent seules grâce aux règles 1 et 3.
 // =========================================================================
 
-const VERSION = "sdb-2026-11-05b";
+const VERSION = "sdb-2026-11-26-dmosp";
 const CACHE = `soudabilite-${VERSION}`;
 
 // Délai d'attente du réseau avant de servir la copie locale (atelier,
@@ -56,6 +56,7 @@ const PRECACHE = [
   "/assets/js/core/carbone_eq.js",
   "/assets/js/core/config.js",
   "/assets/js/core/dilution.js",
+  "/assets/js/core/dmos_p.js",
   "/assets/js/core/energie.js",
   "/assets/js/core/equivalents.js",
   "/assets/js/core/iso_ferrite_schaeffler.js",
@@ -69,6 +70,7 @@ const PRECACHE = [
   "/assets/js/ui/analytics.js",
   "/assets/js/ui/combobox.js",
   "/assets/js/ui/compteur.js",
+  "/assets/js/ui/dmos_p_rendu.js",
   "/assets/js/ui/etat_dmos.js",
   "/assets/js/ui/i18n.js",
   "/assets/js/ui/revendeurs.js",

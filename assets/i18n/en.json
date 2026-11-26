@@ -542,5 +542,9 @@
     "ref_qmos": "WPQR reference (EN ISO 15614-1)",
     "ref_soudeur": "Welder qualification (EN ISO 9606-1)",
     "intervalle_a": "to"
+  },
+  "dmosp": {
+    "passes_label": "Number of passes on the pWPS",
+    "note_recto_verso": "For double-sided printing, choose “Two-sided” in the print dialog. The pWPS is issued in French (NF EN ISO 15609-1 template)."
   }
 }
