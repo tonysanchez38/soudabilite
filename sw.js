@@ -201,10 +201,10 @@ async function chercherEnCache(cache, request, url) {
 }
 
 // Réseau avec délai : rejette si le réseau tarde ou échoue.
-function reseauAvecDelai(request) {
+function reseauAvecDelai(request, options) {
   return new Promise((resoudre, rejeter) => {
     const minuterie = setTimeout(() => rejeter(new Error("delai")), DELAI_RESEAU_MS);
-    fetch(request).then(
+    fetch(request, options).then(
       (reponse) => { clearTimeout(minuterie); resoudre(reponse); },
       (erreur) => { clearTimeout(minuterie); rejeter(erreur); }
     );
@@ -221,7 +221,18 @@ async function mettreEnCache(cache, request, reponse) {
 async function servirPage(request, url) {
   const cache = await caches.open(CACHE);
   try {
-    const reponse = await reseauAvecDelai(request);
+    // « no-cache » : la page est revalidée auprès du serveur à chaque
+    // visite (réponse 304 légère si rien n'a changé). Sans cela, le cache
+    // HTTP de l'hébergeur (max-age=600) pouvait resservir pendant
+    // 10 minutes une page antérieure à une mise en ligne, avec ses anciens
+    // numéros de version de scripts.
+    const reponse = await reseauAvecDelai(url.href, {
+      cache: "no-cache",
+      credentials: "same-origin",
+    });
+    // Adresse redirigée (ex. /en -> /en/) : le navigateur doit suivre la
+    // redirection lui-même, sinon les liens relatifs de la page cassent.
+    if (reponse.redirected) return Response.redirect(reponse.url, 301);
     if (reponse.ok) {
       const cle = url.origin + url.pathname;
       await cache.put(cle, reponse.clone());
