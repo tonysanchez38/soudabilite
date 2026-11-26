@@ -715,6 +715,8 @@
     "methode_seferian": "Séférian",
     "methode_bwra": "BWRA",
     "passes_groupe": "Passes {a} à {b}",
-    "schema_envers_gaz": "envers sous gaz"
+    "schema_envers_gaz": "envers sous gaz",
+    "schema_groupe_deux": "{a} et {b}",
+    "schema_groupe_plage": "{a} à {b}"
   }
 }

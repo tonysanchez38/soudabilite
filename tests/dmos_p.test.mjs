@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import {
   numeroDmosP, rolesPasses, dilutionsParPasse, analysePasses, seuilBascule,
-  energiesJcm, champsProcede, regleControles, estAustenitique, PASSES_MAX,
+  energiesJcm, champsProcede, regleControles, estAustenitique, PASSES_MAX, couchesAngle,
 } from "../assets/js/core/dmos_p.js";
 import { dilutionParDefaut } from "../assets/js/core/dilution.js";
 import { intensiteTIG, tension, energieNominale, energieCorrigee } from "../assets/js/core/energie.js";
@@ -27,6 +27,11 @@ assert.deepEqual(rolesPasses(1), ["unique"]);
 assert.deepEqual(rolesPasses(2), ["racine", "finition"]);
 assert.deepEqual(rolesPasses(5), ["racine", "remplissage", "remplissage", "remplissage", "finition"]);
 assert.equal(rolesPasses(9).length, PASSES_MAX);
+// Angle : rôle par couche de cordons juxtaposés (1 ; 2-3 ; ...).
+assert.deepEqual(rolesPasses(3, "FW"), ["racine", "finition", "finition"]);
+assert.deepEqual(rolesPasses(5, "FW"), ["racine", "remplissage", "remplissage", "finition", "finition"]);
+assert.deepEqual(couchesAngle(4), [1, 3]);
+assert.equal(dilutionsParPasse("141", 0.2, 0.1, 3, "FW")[2].role, "finition");
 
 // Dilution : passe 1 = saisie (suggestion bords droits TIG = 15/15/70),
 // passes suivantes = borne basse 141 (15 % total), partage A/B conservé.

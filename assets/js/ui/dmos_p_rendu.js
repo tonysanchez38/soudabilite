@@ -15,9 +15,9 @@ import { melangeBases } from "../core/dilution.js?v=20260825-plage-dilution-1";
 import { crEqSchaeffler, niEqSchaeffler } from "../core/equivalents.js";
 import { ceIIW } from "../core/carbone_eq.js";
 import {
-  PASSES_MAX, numeroDmosP, dilutionsParPasse, analysePasses, seuilBascule,
+  PASSES_MAX, numeroDmosP, dilutionsParPasse, analysePasses, seuilBascule, couchesAngle,
   energiesJcm, champsProcede, regleControles,
-} from "../core/dmos_p.js?v=20261126-dmos-p";
+} from "../core/dmos_p.js?v=20261126-dmos-p3";
 
 let L = null; // libellés du bloc dmosp (fr.json)
 
@@ -165,31 +165,43 @@ function couchesBW(d, n) {
   return { couches, haut: interfaces[n], bas: interfaces[0] };
 }
 
+// Cordon d'angle : coin (198,78), semelle MB1 vers +x, âme MB2 vers le
+// haut. Une couche j est la bande entre deux cordes à 45° (x' + y' = r) ;
+// ses cordons se partagent la corde de la semelle vers l'âme. La face
+// extérieure de chaque cordon est bombée : la surface finale est festonnée,
+// comme un angle réellement soudé en plusieurs cordons.
 function couchesFW(n) {
-  // Angle : coin (198,78), jambes de 40 sur MB1 (horizontale) et MB2
-  // (verticale). Couches successives depuis le coin, face finale bombée.
   const x0 = 198, y0 = 78, jambe = 40;
-  const interfaces = [];
-  for (let k = 0; k <= n; k++) {
-    const l = (jambe * k) / n;
-    const fleche = k === n ? 6 : k === 0 ? 0 : 3;
-    // Point milieu de la corde, décalé vers l'extérieur (diagonale +x / -y).
-    interfaces.push({
-      a: [x0 + l, y0], b: [x0, y0 - l],
-      c: [x0 + l / 2 + fleche * 1.4, y0 - l / 2 - fleche * 1.4],
-    });
+  const tailles = couchesAngle(n);
+  const nbCouches = tailles.length;
+  // Racine un peu plus petite que les couches suivantes.
+  const poids = tailles.map((_, j) => (j === 0 ? 0.8 : 1));
+  const total = poids.reduce((a, b) => a + b, 0);
+  const rayons = [0];
+  poids.forEach((w) => rayons.push(rayons.at(-1) + (jambe * w) / total));
+  const P = (r, t) => [x0 + r * (1 - t), y0 - r * t];
+  const N = [Math.SQRT1_2, -Math.SQRT1_2]; // normale extérieure de la corde
+  const cordons = [];
+  for (let j = 0; j < nbCouches; j++) {
+    const m = tailles[j];
+    const rIn = rayons[j], rOut = rayons[j + 1];
+    for (let i = 0; i < m; i++) {
+      const ta = i / m, tb = (i + 1) / m;
+      // Les cordons se chevauchent légèrement le long de la corde.
+      const ta2 = Math.max(0, ta - 0.04), tb2 = Math.min(1, tb + 0.04);
+      const [ax, ay] = P(rOut, ta2), [bx, by] = P(rOut, tb2);
+      const corde = Math.hypot(bx - ax, by - ay);
+      const bombe = Math.max(3, corde * 0.32);
+      const cx = (ax + bx) / 2 + N[0] * bombe, cy = (ay + by) / 2 + N[1] * bombe;
+      const [ix, iy] = P(rIn, ta2), [jx, jy] = P(rIn, tb2);
+      const chemin = j === 0
+        ? `M ${x0} ${y0} L ${ax} ${ay} Q ${cx} ${cy} ${bx} ${by} Z`
+        : `M ${ix} ${iy} L ${ax} ${ay} Q ${cx} ${cy} ${bx} ${by} L ${jx} ${jy} Z`;
+      const [mx, my] = P((rIn + rOut) / 2 + bombe * 0.25, (ta + tb) / 2);
+      cordons.push({ chemin, x: mx, y: my + 2.5, sommet: [cx - N[0] * bombe * 0.5, cy - N[1] * bombe * 0.5], couche: j });
+    }
   }
-  const couches = [];
-  for (let i = 0; i < n; i++) {
-    const bas = interfaces[i], haut = interfaces[i + 1];
-    const chemin = i === 0
-      ? `M ${x0} ${y0} L ${haut.a[0]} ${haut.a[1]} Q ${haut.c[0]} ${haut.c[1]} ${haut.b[0]} ${haut.b[1]} Z`
-      : `M ${bas.a[0]} ${bas.a[1]} L ${haut.a[0]} ${haut.a[1]} Q ${haut.c[0]} ${haut.c[1]} ${haut.b[0]} ${haut.b[1]} `
-        + `L ${bas.b[0]} ${bas.b[1]} Q ${bas.c[0]} ${bas.c[1]} ${bas.a[0]} ${bas.a[1]} Z`;
-    const l = (jambe * (i + 0.55)) / n;
-    couches.push({ chemin, x: x0 + l / 2 + 1, y: y0 - l / 2 + 3 });
-  }
-  return { couches, haut: interfaces[n] };
+  return { couches: cordons, haut: { c: cordons.at(-1).sommet }, nbCouches };
 }
 
 function svgPasses(d, passes) {
@@ -197,18 +209,27 @@ function svgPasses(d, passes) {
   const fw = d.assemblage === "FW";
   const p = plaques(d.chanfrein, d.assemblage);
   const geo = fw ? couchesFW(n) : couchesBW(d, n);
-  // Racine bleue, finition verte, remplissages en bleu-vert intermédiaire.
-  const teinte = (i) => (i === 0 ? ["#a8d4f2", "#1a75bb"] : i === n - 1 ? ["#a6e0c8", "#0d8c6e"] : ["#c5e3ea", "#3f8fa0"]);
+  // Couleur selon le rôle de la passe : racine bleue, finition verte,
+  // remplissage bleu-vert intermédiaire.
+  const TEINTES = {
+    unique: ["#a8d4f2", "#1a75bb"], racine: ["#a8d4f2", "#1a75bb"],
+    remplissage: ["#c5e3ea", "#3f8fa0"], finition: ["#a6e0c8", "#0d8c6e"],
+  };
   const corps = geo.couches.map((c, i) => {
-    const [fond, trait] = n === 1 ? ["#a8d4f2", "#1a75bb"] : teinte(i);
-    const taille = n > 3 && !fw ? 6.5 : 8;
+    const [fond, trait] = TEINTES[passes[i].role] || TEINTES.remplissage;
+    const taille = n > 3 ? 6.5 : 8;
     return `<path d="${c.chemin}" fill="${fond}" stroke="${trait}" stroke-width="0.8" stroke-linejoin="round"/>
     <text x="${c.x}" y="${c.y}" class="tp" text-anchor="middle" font-size="${taille}">${i + 1}</text>`;
   }).join("");
   const role = (r) => L[`role_${r}`];
   const gazEnvers = passes[0] && champsProcede(d.procede, { type: d.type, assemblage: d.assemblage }).supportEnvers;
   const premier = `1 : ${role(passes[0].role)}${!fw && gazEnvers ? `, ${L.schema_envers_gaz}` : ""}`;
-  const dernier = n > 1 ? `${n} : ${role(passes[n - 1].role)}` : "";
+  // Finition : toutes les passes de ce rôle (en angle, plusieurs cordons).
+  const fin = passes.map((x, i) => (x.role === "finition" ? i + 1 : null)).filter(Boolean);
+  const numerosFin = fin.length === 2
+    ? modele(L.schema_groupe_deux, { a: fin[0], b: fin[1] })
+    : fin.length > 2 ? modele(L.schema_groupe_plage, { a: fin[0], b: fin.at(-1) }) : String(fin[0] ?? "");
+  const dernier = fin.length ? `${numerosFin} : ${role("finition")}` : "";
   // Lignes de rappel : racine sous le cordon, finition au sommet du bombé.
   let rappels;
   if (fw) {
@@ -579,7 +600,7 @@ export async function construireDmosP(fiche, d, zones) {
   const recto = fiche.querySelector('[data-dmosp="recto"]');
   const verso = fiche.querySelector('[data-dmosp="verso"]');
   const avecVerso = d.type !== "carbone";
-  const dilutions = dilutionsParPasse(d.procede, d.dA, d.dB, d.nbPasses);
+  const dilutions = dilutionsParPasse(d.procede, d.dA, d.dB, d.nbPasses, d.assemblage);
   const passes = d.C ? analysePasses(d.A.comp, d.B.comp, d.C.comp, dilutions, zones) : [];
   const a = {
     pages: avecVerso ? 2 : 1,

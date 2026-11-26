@@ -301,6 +301,11 @@ catalogue, cet outil intègre en une interface unique :
     - Préchauffage : relu dans la carte Analyse thermique (carbone/carbone),
       NON pour inox, « À compléter » + renvoi NF EN 1011-2 pour hétérogène
       (décision #34 inchangée).
+    - Coupe des passes : bout à bout en couches bombées (pénétration de
+      racine, surépaisseur de finition) ; angle (FW) en cordons juxtaposés
+      par couche, semelle puis âme (`couchesAngle` : 1 ; 1+1 ; 1+2 ; 1+3 ;
+      1+2+2). En angle, le rôle suit la couche : tous les cordons de la
+      dernière couche sont des passes de finition.
     - Le document est toujours en français (bloc `dmosp` de fr.json), y
       compris depuis la page anglaise.
     Fichiers : `core/dmos_p.js` (pur, `tests/dmos_p.test.mjs`),

@@ -33,11 +33,29 @@ export function estAustenitique(comp) {
   return estInox(comp) && v(comp, "Ni") >= 8;
 }
 
+// Cordon d'angle multipasse : cordons juxtaposés par couche, du fond de
+// l'angle vers l'extérieur ; dans chaque couche, d'abord sur la semelle
+// (MB1, à plat) puis contre l'âme (MB2). Nombre de cordons par couche selon
+// le nombre de passes (séquence indicative, à adapter par le rédacteur).
+const COUCHES_ANGLE = { 1: [1], 2: [1, 1], 3: [1, 2], 4: [1, 3], 5: [1, 2, 2] };
+
+export function couchesAngle(n) {
+  const nb = Math.min(Math.max(Math.round(Number(n) || 1), 1), PASSES_MAX);
+  return COUCHES_ANGLE[nb];
+}
+
 // Rôle de chaque passe : 1 passe = unique ; sinon racine, remplissage(s),
-// finition.
-export function rolesPasses(n) {
+// finition. En angle (FW), le rôle suit la couche : tous les cordons de la
+// dernière couche sont des passes de finition.
+export function rolesPasses(n, assemblage = "BW") {
   const nb = Math.min(Math.max(Math.round(Number(n) || 1), 1), PASSES_MAX);
   if (nb === 1) return ["unique"];
+  if (assemblage === "FW") {
+    const couches = couchesAngle(nb);
+    return couches.flatMap((taille, j) =>
+      Array(taille).fill(j === 0 ? "racine" : j === couches.length - 1 ? "finition" : "remplissage")
+    );
+  }
   return Array.from({ length: nb }, (_, i) =>
     i === 0 ? "racine" : i === nb - 1 ? "finition" : "remplissage"
   );
@@ -48,8 +66,8 @@ export function rolesPasses(n) {
 // (décision #9). Passes suivantes : borne basse de la plage du procédé
 // (PLAGES_DILUTION, dilution.js), partage A/B conservé (décision #34). Si
 // la saisie est déjà sous cette borne, elle est reprise telle quelle.
-export function dilutionsParPasse(procede, dA, dB, nbPasses) {
-  const roles = rolesPasses(nbPasses);
+export function dilutionsParPasse(procede, dA, dB, nbPasses, assemblage = "BW") {
+  const roles = rolesPasses(nbPasses, assemblage);
   const total = Math.max(0, (Number(dA) || 0) + (Number(dB) || 0));
   const partA = total > 0 ? (Number(dA) || 0) / total : 0.5;
   const { min } = plageDilution(procede);

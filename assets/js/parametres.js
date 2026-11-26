@@ -26,7 +26,7 @@ import { crEqSchaeffler, niEqSchaeffler } from "./core/equivalents.js";
 import { ceIIW } from "./core/carbone_eq.js";
 import { MODE_REGLAGES, propagerReglages, recommanderTungstene } from "./core/reglages.js";
 import { initAnalyse, majAnalyse, donneesDmosP } from "./vue_analyse.js?v=20261126-dmos-p";
-import { construireDmosP } from "./ui/dmos_p_rendu.js?v=20261126-dmos-p2";
+import { construireDmosP } from "./ui/dmos_p_rendu.js?v=20261126-dmos-p3";
 
 let BANQUE = { metaux_base: [], metaux_apport: [], electrodes_tungstene: [] };
 let ZONES = {};
