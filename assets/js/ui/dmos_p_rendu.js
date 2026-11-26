@@ -125,58 +125,114 @@ function svgPreparation(d) {
   </svg>`;
 }
 
-// Tranches horizontales du vide du joint, de la racine (bas) au dessus.
-function tranchesPasses(d, n) {
-  const p = plaques(d.chanfrein, d.assemblage);
-  const tranches = [];
-  if (d.assemblage === "FW") {
-    // Cordon d'angle : triangle (198,78)-(238,78)-(198,38), tranches horizontales.
-    const yBas = 78, yHaut = 38, x0 = 198, larg = 40;
-    for (let i = 0; i < n; i++) {
-      const ya = yBas - ((yBas - yHaut) * i) / n;
-      const yb = yBas - ((yBas - yHaut) * (i + 1)) / n;
-      const xa = x0 + larg * ((ya - yHaut) / (yBas - yHaut));
-      const xb = x0 + larg * ((yb - yHaut) / (yBas - yHaut));
-      tranches.push({ pts: `${x0},${ya} ${xa},${ya} ${xb},${yb} ${x0},${yb}`, cx: x0 + Math.max(6, ((xa + xb) / 2 - x0) / 2), cy: (ya + yb) / 2 + 2.5 });
-    }
-    return { tranches, plaques: p };
+// Coupe du cordon, dessin indicatif : la racine pénètre sous la tôle, la
+// finition forme une surépaisseur bombée, chaque passe est déposée en
+// couche convexe sur la précédente, et la zone fondue mord légèrement sur
+// les bords du chanfrein.
+const PENETRATION = 9; // bombé de la racine sous la tôle (unités SVG)
+const SUREPAISSEUR = 10; // bombé de la finition au-dessus de la tôle
+const MORSURE = 3; // fusion des bords, de chaque côté
+
+function couchesBW(d, n) {
+  const [hg, hd, bg, bd] = plaques(d.chanfrein, d.assemblage).vide;
+  // Bords de la zone fondue à la hauteur y (élargis de MORSURE).
+  const g = (y) => bg + ((hg - bg) * (Y1 - y)) / (Y1 - Y0) - MORSURE;
+  const dr = (y) => bd + ((hd - bd) * (Y1 - y)) / (Y1 - Y0) + MORSURE;
+  const cx = (g(Y1) + dr(Y1) + g(Y0) + dr(Y0)) / 4;
+  // Interfaces de bas en haut : n + 1 courbes. La première est la
+  // pénétration envers, la dernière la surépaisseur ; entre les deux, des
+  // couches convexes (flèche proportionnelle à la largeur).
+  const interfaces = [];
+  for (let k = 0; k <= n; k++) {
+    const y = Y1 - ((Y1 - Y0) * k) / n;
+    const xg = g(y), xd = dr(y);
+    let fleche;
+    if (k === 0) fleche = -PENETRATION; // vers le bas
+    else if (k === n) fleche = SUREPAISSEUR;
+    else fleche = Math.min(6, (xd - xg) * 0.18);
+    interfaces.push({ xg, xd, y, cxc: (xg + xd) / 2, cyc: y - 2 * fleche });
   }
-  const [hg, hd, bg, bd] = p.vide; // x haut gauche/droite, x bas gauche/droite
-  const xAt = (y, haut, bas) => bas + ((haut - bas) * (Y1 - y)) / (Y1 - Y0);
+  const couches = [];
   for (let i = 0; i < n; i++) {
-    const ya = Y1 - ((Y1 - Y0) * i) / n;
-    const yb = Y1 - ((Y1 - Y0) * (i + 1)) / n;
-    const pts = [
-      [xAt(ya, hg, bg), ya], [xAt(ya, hd, bd), ya], [xAt(yb, hd, bd), yb], [xAt(yb, hg, bg), yb],
-    ];
-    tranches.push({
-      pts: pts.map(([x, y]) => `${x},${y}`).join(" "),
-      cx: (xAt((ya + yb) / 2, hg, bg) + xAt((ya + yb) / 2, hd, bd)) / 2,
-      cy: (ya + yb) / 2 + 2.5,
+    const bas = interfaces[i], haut = interfaces[i + 1];
+    const chemin = `M ${bas.xg} ${bas.y} L ${haut.xg} ${haut.y} Q ${haut.cxc} ${haut.cyc} ${haut.xd} ${haut.y} `
+      + `L ${bas.xd} ${bas.y} Q ${bas.cxc} ${bas.cyc} ${bas.xg} ${bas.y} Z`;
+    // Repère au milieu de la couche, sur l'axe du joint.
+    const ySommetBas = i === 0 ? bas.y : bas.y - (bas.y - bas.cyc) / 2;
+    const ySommetHaut = haut.y - (haut.y - haut.cyc) / 2;
+    couches.push({ chemin, x: cx, y: (ySommetBas + ySommetHaut) / 2 + 3 });
+  }
+  return { couches, haut: interfaces[n], bas: interfaces[0] };
+}
+
+function couchesFW(n) {
+  // Angle : coin (198,78), jambes de 40 sur MB1 (horizontale) et MB2
+  // (verticale). Couches successives depuis le coin, face finale bombée.
+  const x0 = 198, y0 = 78, jambe = 40;
+  const interfaces = [];
+  for (let k = 0; k <= n; k++) {
+    const l = (jambe * k) / n;
+    const fleche = k === n ? 6 : k === 0 ? 0 : 3;
+    // Point milieu de la corde, décalé vers l'extérieur (diagonale +x / -y).
+    interfaces.push({
+      a: [x0 + l, y0], b: [x0, y0 - l],
+      c: [x0 + l / 2 + fleche * 1.4, y0 - l / 2 - fleche * 1.4],
     });
   }
-  return { tranches, plaques: p };
+  const couches = [];
+  for (let i = 0; i < n; i++) {
+    const bas = interfaces[i], haut = interfaces[i + 1];
+    const chemin = i === 0
+      ? `M ${x0} ${y0} L ${haut.a[0]} ${haut.a[1]} Q ${haut.c[0]} ${haut.c[1]} ${haut.b[0]} ${haut.b[1]} Z`
+      : `M ${bas.a[0]} ${bas.a[1]} L ${haut.a[0]} ${haut.a[1]} Q ${haut.c[0]} ${haut.c[1]} ${haut.b[0]} ${haut.b[1]} `
+        + `L ${bas.b[0]} ${bas.b[1]} Q ${bas.c[0]} ${bas.c[1]} ${bas.a[0]} ${bas.a[1]} Z`;
+    const l = (jambe * (i + 0.55)) / n;
+    couches.push({ chemin, x: x0 + l / 2 + 1, y: y0 - l / 2 + 3 });
+  }
+  return { couches, haut: interfaces[n] };
 }
 
 function svgPasses(d, passes) {
   const n = passes.length;
-  const { tranches, plaques: p } = tranchesPasses(d, n);
-  const couleurs = ["#a8d4f2", "#a6e0c8"];
-  const corps = tranches.map((tr, i) => `
-    <polygon points="${tr.pts}" fill="${couleurs[i % 2]}" stroke="${i % 2 ? "#0d8c6e" : "#1a75bb"}" stroke-width="0.8"/>
-    <text x="${tr.cx}" y="${tr.cy}" class="tp" text-anchor="middle">${i + 1}</text>`).join("");
-  const role = (r) => L[`role_${r}`];
   const fw = d.assemblage === "FW";
-  const xLeg = fw ? 250 : 236;
-  const premier = `1 : ${role(passes[0].role)}`;
+  const p = plaques(d.chanfrein, d.assemblage);
+  const geo = fw ? couchesFW(n) : couchesBW(d, n);
+  // Racine bleue, finition verte, remplissages en bleu-vert intermédiaire.
+  const teinte = (i) => (i === 0 ? ["#a8d4f2", "#1a75bb"] : i === n - 1 ? ["#a6e0c8", "#0d8c6e"] : ["#c5e3ea", "#3f8fa0"]);
+  const corps = geo.couches.map((c, i) => {
+    const [fond, trait] = n === 1 ? ["#a8d4f2", "#1a75bb"] : teinte(i);
+    const taille = n > 3 && !fw ? 6.5 : 8;
+    return `<path d="${c.chemin}" fill="${fond}" stroke="${trait}" stroke-width="0.8" stroke-linejoin="round"/>
+    <text x="${c.x}" y="${c.y}" class="tp" text-anchor="middle" font-size="${taille}">${i + 1}</text>`;
+  }).join("");
+  const role = (r) => L[`role_${r}`];
+  const gazEnvers = passes[0] && champsProcede(d.procede, { type: d.type, assemblage: d.assemblage }).supportEnvers;
+  const premier = `1 : ${role(passes[0].role)}${!fw && gazEnvers ? `, ${L.schema_envers_gaz}` : ""}`;
   const dernier = n > 1 ? `${n} : ${role(passes[n - 1].role)}` : "";
+  // Lignes de rappel : racine sous le cordon, finition au sommet du bombé.
+  let rappels;
+  if (fw) {
+    // Racine au fond de l'angle : libellé posé à droite du cordon, sans
+    // ligne de rappel (elle traverserait les passes suivantes).
+    rappels = `<text x="252" y="66" class="tb">${esc(premier)}</text>
+      ${dernier ? `<line x1="${geo.haut.c[0]}" y1="${geo.haut.c[1]}" x2="250" y2="26" stroke="#0d8c6e" stroke-width="0.8"/>
+      <text x="252" y="28" class="tg">${esc(dernier)}</text>` : ""}`;
+  } else {
+    const xRacine = geo.bas.cxc;
+    const yRacine = Y1 + PENETRATION - 1;
+    const xCap = geo.haut.xd - 2;
+    const yCap = Y0 - SUREPAISSEUR + 2;
+    rappels = `<line x1="${xRacine + 3}" y1="${yRacine}" x2="${xRacine + 30}" y2="${Y1 + 21}" stroke="#1a75bb" stroke-width="0.8"/>
+      <text x="${xRacine + 32}" y="${Y1 + 24}" class="tb">${esc(premier)}</text>
+      ${dernier ? `<line x1="${xCap}" y1="${yCap}" x2="${xCap + 26}" y2="${Y0 - 22}" stroke="#0d8c6e" stroke-width="0.8"/>
+      <text x="${xCap + 28}" y="${Y0 - 21}" class="tg">${esc(dernier)}</text>` : ""}`;
+  }
   const dilution = passes.map((x, i) => `${i + 1} : ${pct(x.dA)} / ${pct(x.dB)} / ${pct(x.dC)}`)
     .filter((txt, i, arr) => i < 2 || txt.split(" : ")[1] !== arr[i - 1].split(" : ")[1]);
   return `<svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg" class="dmosp-schema">
     <polygon points="${p.mb1}" class="mb1"/><polygon points="${p.mb2}" class="mb2"/>
     ${corps}
-    <text x="${xLeg}" y="${fw ? 96 : Y1 + 18}" class="tb">${esc(premier)}</text>
-    ${dernier ? `<text x="${xLeg}" y="${fw ? 30 : Y0 - 10}" class="tg">${esc(dernier)}</text>` : ""}
+    ${rappels}
     <text x="14" y="113" class="tn">${esc(L.schema_passes_legende)}</text>
     <text x="14" y="124" class="tn">${esc(modele(L.schema_passes_dilution, { liste: dilution.join(" · ") }))}</text>
   </svg>`;

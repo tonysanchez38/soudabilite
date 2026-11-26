@@ -714,6 +714,7 @@
     "pied_signature": "Généré par Tony SANCHEZ · soudabilite.com",
     "methode_seferian": "Séférian",
     "methode_bwra": "BWRA",
-    "passes_groupe": "Passes {a} à {b}"
+    "passes_groupe": "Passes {a} à {b}",
+    "schema_envers_gaz": "envers sous gaz"
   }
 }
