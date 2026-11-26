@@ -28,8 +28,18 @@
       @media (max-width:720px){
         .nav__lien{font-size:.86rem}
       }
-      .mtn{display:flex;align-items:center;justify-content:center;
-        min-height:62vh;padding:2.5rem 1rem}
+      .mtn{display:flex;flex-direction:column;align-items:center;
+        justify-content:center;gap:2.25rem;min-height:62vh;padding:2.5rem 1rem}
+      .dmosp{width:100%;max-width:760px;margin:0;text-align:center}
+      .dmosp__surtitre{font-weight:700;font-size:1.05rem;margin:0 0 1rem}
+      .dmosp__surtitre span{color:#38a9f5}
+      .dmosp__lien{display:block;border-radius:10px;overflow:hidden;
+        border:1px solid rgba(255,255,255,.14);
+        box-shadow:0 10px 30px rgba(0,0,0,.35);background:#fff}
+      .dmosp__img{display:block;width:100%;height:auto;aspect-ratio:1240/1754}
+      .dmosp__legende{font-size:.9rem;line-height:1.55;opacity:.82;
+        margin:1rem auto 0;max-width:640px}
+      .dmosp__telecharger{display:inline-block;margin-top:.7rem;font-weight:600}
       .mtn__carte{width:100%;max-width:620px;text-align:center;
         padding:2.75rem 2rem;border-radius:14px;
         border:1px solid rgba(255,255,255,.10);
@@ -80,6 +90,18 @@
     <!-- ========================= Contenu ============================= -->
     <main class="page">
       <div class="mtn">
+        <figure class="dmosp">
+          <p class="dmosp__surtitre">Exemple de <span>DMOS-P</span> généré par soudabilite.com</p>
+          <a class="dmosp__lien" href="assets/img/dmos/dmos-p-141-het-01-a4-300dpi.jpg" target="_blank" rel="noopener" aria-label="Ouvrir le DMOS-P-141-HET-01 en A4, 300 dpi (nouvel onglet)">
+            <img class="dmosp__img" src="assets/img/dmos/dmos-p-141-het-01.webp" width="1240" height="1754" decoding="async" alt="Descriptif de mode opératoire de soudage préliminaire DMOS-P-141-HET-01 : assemblage hétérogène P265GH et 304L de 3 mm, soudage TIG 141 en deux passes, analyse Schaeffler par passe" />
+          </a>
+          <figcaption class="dmosp__legende">
+            DMOS-P-141-HET-01 : assemblage P265GH et 304L, 3 mm, TIG (141), établi à partir de l'analyse soudabilite.com.
+            Document d'aide à la préparation, non qualifié : il ne vaut ni DMOS ni PV-QMOS.
+            <br /><a class="dmosp__telecharger" href="assets/img/dmos/dmos-p-141-het-01-a4-300dpi.jpg" download>Télécharger en A4 (300 dpi)</a>
+          </figcaption>
+        </figure>
+
         <div class="mtn__carte">
           <p class="mtn__marque">www.<span>soudabilite.com</span></p>
 
