@@ -602,6 +602,16 @@ function majSynthese() {
       : texteFerrite(ferJ),
   ];
   if (analyse) justif.push(texteFerrite(ferJ));
+  // Dilution saisie hors de la plage étudiée : le badge porte sur la plage
+  // du procédé (décision #34), il faut donc signaler le point saisi, qui est
+  // celui de la synthèse et du DMOS-P imprimé (décision #36).
+  const saisie = dA + dB;
+  if (analyse && (saisie < analyse.min - 1e-6 || saisie > analyse.max + 1e-6)) {
+    justif.unshift(texteModele(
+      v.niveau === "hors" ? "analyse.saisie_hors_plage_hors" : "analyse.saisie_hors_plage",
+      { saisie: Math.round(saisie * 100), plage: textePlage(analyse) }
+    ));
+  }
   const risquesCle = {
     austenite_pure: "analyse.risque_austenite",
     martensite: "analyse.risque_martensite",

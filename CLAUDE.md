@@ -306,6 +306,14 @@ catalogue, cet outil intègre en une interface unique :
       par couche, semelle puis âme (`couchesAngle` : 1 ; 1+1 ; 1+2 ; 1+3 ;
       1+2+2). En angle, le rôle suit la couche : tous les cordons de la
       dernière couche sont des passes de finition.
+    - Cohérence écran / DMOS-P (audit du 26/11/2026, 6 cas) : énergies,
+      dilution de racine, Cr/Ni du joint, ferrite, apport, tungstène et
+      position identiques. Le verso trace la plage de dilution du procédé
+      comme l'écran (bande jaune) en plus des points de passe. Une valeur
+      BWRA « dégourdissement » est imprimée Préchauffage NON avec
+      « 25 (dégourdissement) », pas comme un préchauffage. L'écran signale
+      quand la dilution saisie sort de la plage étudiée (le badge reste
+      celui de la plage, décision #34).
     - Le document est toujours en français (bloc `dmosp` de fr.json), y
       compris depuis la page anglaise.
     Fichiers : `core/dmos_p.js` (pur, `tests/dmos_p.test.mjs`),

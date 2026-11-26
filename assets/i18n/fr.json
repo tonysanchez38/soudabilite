@@ -502,7 +502,9 @@
     "diag_risque_f": "risque de grossissement de grain",
     "evt_analyse": "Analyse effectuée :",
     "revendeurs_titre": "Équivalents",
-    "revendeurs_note": "Liens indicatifs, sans partenariat. Vérifier le certificat ({norme}) avant achat."
+    "revendeurs_note": "Liens indicatifs, sans partenariat. Vérifier le certificat ({norme}) avant achat.",
+    "saisie_hors_plage": "Dilution saisie ({saisie} %) hors de la plage étudiée ({plage}).",
+    "saisie_hors_plage_hors": "Attention : à la dilution saisie ({saisie} %), hors de la plage étudiée ({plage}), le joint sort des zones admises."
   },
   "footer": {
     "disclaimer": "Aide à la préparation du DMOS. Ne se substitue ni à un DMOS qualifié ni à la QMOS. Outil en cours de test, des mises à jour sont prévues prochainement.",
@@ -641,7 +643,8 @@
       "brosse_inox": "Brosse inox dédiée",
       "oui": "OUI",
       "non": "NON",
-      "a_definir": "À définir"
+      "a_definir": "À définir",
+      "degourdissement": "{t} (dégourdissement)"
     },
     "thermique": {
       "prechauffage": "Préchauffage OUI/NON :",
@@ -708,7 +711,7 @@
     "verso_titre": "Annexe : diagramme de Schaeffler",
     "verso_rappel": "Rattaché au {numero} du {date}",
     "verso_lecture": "Lecture",
-    "verso_points": "Points : MB1, MB2, dilution MB1+MB2, apport, et un triangle par passe (P1 = racine).",
+    "verso_points": "Points : MB1, MB2, dilution MB1+MB2 et apport. Bande jaune : plage de dilution du procédé ({plage}), comme à l'écran. Triangles : passes à leur dilution (P1 = racine, dilution saisie).",
     "verso_zones": "Zones : bleu = idéale (5 à 15 % de ferrite), vert = acceptable, pointillé = corridor de sécurité, gris = A+M+F.",
     "verso_sans_apport": "Aucun apport retenu : seuls les métaux de base et leur dilution sont placés.",
     "pied_signature": "Généré par Tony SANCHEZ · soudabilite.com",
@@ -717,6 +720,7 @@
     "passes_groupe": "Passes {a} à {b}",
     "schema_envers_gaz": "envers sous gaz",
     "schema_groupe_deux": "{a} et {b}",
-    "schema_groupe_plage": "{a} à {b}"
+    "schema_groupe_plage": "{a} à {b}",
+    "note_degourdissement": "dégourdissement"
   }
 }

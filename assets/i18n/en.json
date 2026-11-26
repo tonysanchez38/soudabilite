@@ -502,7 +502,9 @@
     "diag_risque_f": "grain growth risk",
     "evt_analyse": "Analysis done:",
     "revendeurs_titre": "Equivalent",
-    "revendeurs_note": "Indicative links, no partnership. Check the certificate ({norme}) before buying."
+    "revendeurs_note": "Indicative links, no partnership. Check the certificate ({norme}) before buying.",
+    "saisie_hors_plage": "Entered dilution ({saisie} %) is outside the studied range ({plage}).",
+    "saisie_hors_plage_hors": "Warning: at the entered dilution ({saisie} %), outside the studied range ({plage}), the weld leaves the accepted zones."
   },
   "footer": {
     "disclaimer": "Welding preparation aid. It does not replace a qualified WPS or a WPQR. The tool is being tested, updates are planned.",

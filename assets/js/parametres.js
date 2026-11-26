@@ -25,8 +25,8 @@ import { dilutionValide, dilutionParDefaut } from "./core/dilution.js?v=20260825
 import { crEqSchaeffler, niEqSchaeffler } from "./core/equivalents.js";
 import { ceIIW } from "./core/carbone_eq.js";
 import { MODE_REGLAGES, propagerReglages, recommanderTungstene } from "./core/reglages.js";
-import { initAnalyse, majAnalyse, donneesDmosP } from "./vue_analyse.js?v=20261126-dmos-p";
-import { construireDmosP } from "./ui/dmos_p_rendu.js?v=20261126-dmos-p3";
+import { initAnalyse, majAnalyse, donneesDmosP } from "./vue_analyse.js?v=20261126-dmos-p4";
+import { construireDmosP } from "./ui/dmos_p_rendu.js?v=20261126-dmos-p4";
 
 let BANQUE = { metaux_base: [], metaux_apport: [], electrodes_tungstene: [] };
 let ZONES = {};
@@ -547,7 +547,9 @@ function lirePrechauffeEcran() {
     if (cellules.length < 4) return null;
     const tpTexte = cellules[3].textContent.trim();
     const tp = Number.parseFloat(tpTexte);
-    return { designation: cellules[0].textContent.trim(), tpTexte, tp: Number.isFinite(tp) ? tp : null };
+    // 5e colonne (BWRA) : note de méthode, ex. « dégourdissement ».
+    const note = cellules[4]?.textContent.trim() || "";
+    return { designation: cellules[0].textContent.trim(), tpTexte, tp: Number.isFinite(tp) ? tp : null, note };
   }).filter(Boolean);
   return { methode: bloc.dataset.methodeBloc, lignes };
 }

@@ -11,7 +11,7 @@
 
 import { t } from "./i18n.js";
 import { creerDiagramme } from "./schaeffler_svg.js?v=20260825-lecture-apport-3";
-import { melangeBases } from "../core/dilution.js?v=20260825-plage-dilution-1";
+import { melangeBases, joint, plageDilution } from "../core/dilution.js?v=20260825-plage-dilution-1";
 import { crEqSchaeffler, niEqSchaeffler } from "../core/equivalents.js";
 import { ceIIW } from "../core/carbone_eq.js";
 import {
@@ -408,6 +408,8 @@ const estInoxLike = (comp) => {
 };
 
 // --- Synthèses (alerte thermique, bandeau) --------------------------------------
+const estDegourdissement = (ligne) => new RegExp(L.note_degourdissement, "i").test(ligne.note || "");
+
 function synthesePrechauffe(d) {
   const V = L.val;
   if (d.type === "inox") return { oui: V.non, tmini: V.sans_objet, duree: V.sans_objet };
@@ -416,6 +418,12 @@ function synthesePrechauffe(d) {
   const tps = lignes.map((l) => l.tp).filter(Number.isFinite);
   if (!lignes.length) return { oui: null, tmini: null, duree: null };
   const max = tps.length ? Math.max(...tps) : null;
+  // Valeur de « dégourdissement » (BWRA hors tableau) : mise hors froid et
+  // hors humidité, pas un préchauffage au sens de NF EN 1011-2.
+  const degourdissement = lignes.every((l) => !Number.isFinite(l.tp) || estDegourdissement(l));
+  if (max != null && max > 0 && degourdissement) {
+    return { oui: V.non, tmini: modele(V.degourdissement, { t: Math.round(max) }), duree: V.sans_objet };
+  }
   return max != null && max > 0
     ? { oui: V.oui, tmini: String(Math.round(max)), duree: null }
     : { oui: V.non, tmini: V.sans_objet, duree: V.sans_objet };
@@ -431,7 +439,7 @@ function texteAlerte(d, a) {
     morceaux.push(esc(lignes.length
       ? modele(N.carbone, {
         methode: L[`methode_${d.prechauffe.methode}`] || d.prechauffe.methode || "",
-        liste: lignes.map((l) => `${nomSchema(l.designation)} ${l.tpTexte}`).join(" ; "),
+        liste: lignes.map((l) => `${nomSchema(l.designation)} ${l.tpTexte}${estDegourdissement(l) ? ` (${L.note_degourdissement})` : ""}`).join(" ; "),
       })
       : N.carbone_vide));
   }
@@ -546,6 +554,15 @@ function construireDiagrammeVerso(d, a, zones) {
     const pC = pos(d.C.comp);
     points.push({ cr: pC[0], ni: pC[1], forme: "cercle", couleur: "#c084fc", etiquette: "Apport", etiquetteTaille: 9 });
     lignes.push({ de: pD, a: pC, couleur: "#e9d5ff", epaisseur: 1.6, opacite: 0.9, arrondi: true });
+    // Plage de dilution du procédé (partage A/B conservé), tracée comme à
+    // l'écran. Teintes choisies pour rester jaunes après paletteImpression.
+    const { min, max } = plageDilution(d.procede);
+    const total = d.dA + d.dB;
+    const partA = total > 0 ? d.dA / total : 0.5;
+    const bout = (t) => pos(joint(d.A.comp, d.B.comp, d.C.comp, t * partA, t * (1 - partA), 1 - t));
+    const [p0, p1] = [bout(min), bout(max)];
+    lignes.push({ de: p0, a: p1, couleur: "#f5c518", epaisseur: 14, opacite: 0.35, arrondi: true });
+    lignes.push({ de: p0, a: p1, couleur: "#d99a06", epaisseur: 3.2, opacite: 0.95, arrondi: true });
     const vus = new Map();
     a.passes.forEach((p, i) => {
       const cle = `${p.cr.toFixed(3)}|${p.ni.toFixed(3)}`;
@@ -584,7 +601,7 @@ function construireVerso(conteneur, d, a, zones) {
     <div class="dmosp-verso-lecture">
       <p><b>${esc(L.verso_lecture)} :</b> ${esc(passesTexte)}</p>
       ${a.alerteTexte ? `<p>${a.alerte}</p>` : ""}
-      <p>${esc(L.verso_points)}</p>
+      <p>${esc(modele(L.verso_points, { plage: (() => { const { min, max } = plageDilution(d.procede); return `${pct(min)} à ${pct(max)} %`; })() }))}</p>
       <p>${esc(L.verso_zones)}</p>
     </div>
     <div class="dmosp-verso-pied">${esc(L.avertissement)}<br>${esc(L.pied_signature)}</div></div>`;
