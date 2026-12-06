@@ -9,16 +9,16 @@
     <!-- build:signature Tony SANCHEZ / TS-SDB-2026 -->
     <meta name="author" content="Tony SANCHEZ" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Calculer la température de préchauffage avant soudage : carbone équivalent, méthodes Séférian et BWRA, cas chiffré sur une bride P355NL1 de 20 mm." />
-    <title>Calcul du préchauffage en soudage | Soudabilite.com</title>
+    <meta name="description" content="Quelle température de préchauffage avant soudage ? Carbone équivalent, méthodes Séférian et BWRA, exemple sur une bride P355NL1 de 20 mm. Calcul gratuit." />
+    <title>Calcul du préchauffage en soudage : température, CE, Séférian</title>
     <link rel="canonical" href="https://soudabilite.com/calcul-prechauffage-soudage.html" />
     <link rel="alternate" hreflang="fr" href="https://soudabilite.com/calcul-prechauffage-soudage.html" />
     <link rel="alternate" hreflang="en" href="https://soudabilite.com/welding-preheat-calculation.html" />
     <link rel="alternate" hreflang="x-default" href="https://soudabilite.com/calcul-prechauffage-soudage.html" />
     <meta property="og:type" content="article" />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:title" content="Calcul du préchauffage en soudage" />
-    <meta property="og:description" content="Calculer la température de préchauffage avant soudage : carbone équivalent, méthodes Séférian et BWRA, cas chiffré sur une bride P355NL1 de 20 mm." />
+    <meta property="og:title" content="Calcul du préchauffage en soudage : température, CE, Séférian" />
+    <meta property="og:description" content="Quelle température de préchauffage avant soudage ? Carbone équivalent, méthodes Séférian et BWRA, exemple sur une bride P355NL1 de 20 mm. Calcul gratuit." />
     <meta property="og:url" content="https://soudabilite.com/calcul-prechauffage-soudage.html" />
     <meta property="og:image" content="https://soudabilite.com/apercu-social-github.png" />
     <meta property="og:image:width" content="1280" />
@@ -236,6 +236,12 @@ Tp   = 350 × √(0,443 − 0,25) = 350 × √0,193 ≈ 154 °C</div>
             <p>Séférian corrige l'épaisseur dans le carbone équivalent. BWRA la traite comme un axe de table séparé. Les deux mécanismes ne se mélangent pas : le calculateur n'affiche qu'une méthode à la fois, avec la justification de son choix.</p>
           </section>
 
+          <section id="par-nuance" aria-labelledby="t-par-nuance">
+            <h2 id="t-par-nuance">Le préchauffage nuance par nuance</h2>
+            <p>Chaque fiche reprend le carbone équivalent de la nuance et la température Séférian à 10, 20 et 30 mm, calculés par le moteur du site.</p>
+            <ul class="liste-nuances"><li><a href="/nuances/s235jr.html">S235JR (1.0038)</a></li><li><a href="/nuances/s275jr.html">S275JR (1.0044)</a></li><li><a href="/nuances/s355j0.html">S355J0 (1.0553)</a></li><li><a href="/nuances/s355k2.html">S355K2 (1.0596)</a></li><li><a href="/nuances/p235gh.html">P235GH (1.0345)</a></li><li><a href="/nuances/p265gh.html">P265GH (1.0425)</a></li><li><a href="/nuances/p295gh.html">P295GH (1.0481)</a></li><li><a href="/nuances/p275nl1.html">P275NL1 (1.0488)</a></li><li><a href="/nuances/p355n.html">P355N (1.0562)</a></li><li><a href="/nuances/p355nl1.html">P355NL1 (1.0566)</a></li><li><a href="/nuances/p460nl1.html">P460NL1 (1.8915)</a></li><li><a href="/nuances/16mo3.html">16Mo3 (1.5415)</a></li><li><a href="/nuances/13crmo4-5.html">13CrMo4-5 (1.7335)</a></li><li><a href="/nuances/10crmo9-10.html">10CrMo9-10 (1.7380)</a></li></ul>
+          </section>
+
           <section id="limites" aria-labelledby="t-limites">
             <h2 id="t-limites">Ce que le calcul ne couvre pas</h2>
             <p><strong>Un chiffre juste dans un cadre étroit vaut mieux qu'un chiffre flou dans un cadre large.</strong> Voici le cadre.</p>
@@ -282,6 +288,7 @@ Tp   = 350 × √(0,443 − 0,25) = 350 × √0,193 ≈ 154 °C</div>
     <!-- ==================== Pied de page permanent =================== -->
     <footer class="pied">
       <div class="conteneur pied__inner">
+        <nav class="pied__liens" aria-label="Plan du site" data-pied-liens><ul><li><a href="/analyse-thermique-metallurgique.html">Calculateur de soudabilité</a></li><li><a href="/diagramme-schaeffler-en-ligne.html">Diagramme de Schaeffler</a></li><li><a href="/calcul-energie-soudage.html">Énergie de soudage</a></li><li><a href="/calcul-prechauffage-soudage.html">Préchauffage</a></li><li><a href="/guide-metallurgique.html">Guide métallurgique</a></li><li><a href="/nuances/">Fiches nuances</a></li><li><a href="/bibliotheque-materiaux.html">Bibliothèque des matériaux</a></li><li><a href="/reglementation-dmos.html">DMOS et QMOS</a></li><li><a href="/en/" hreflang="en">English</a></li></ul></nav>
         <p class="pied__disclaimer" data-i18n="footer.disclaimer">Aide à la préparation du DMOS. Ne se substitue ni à un DMOS qualifié ni à la QMOS. Outil en cours de test, des mises à jour sont prévues prochainement.</p>
         <div class="pied__compteurs">
           <p class="pied__compteur" data-compteur hidden></p>

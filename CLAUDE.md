@@ -439,6 +439,28 @@ catalogue, cet outil intègre en une interface unique :
       social des pages bibliothèque complété, Open Graph et JSON-LD Article
       sur Réglementation DMOS.
 
+40. **Lot SEO du 06/12/2026 (données Search Console, 90 jours)** : 4 681
+    impressions, 81 clics, CTR 1,7 %. Pages à fort volume et CTR faible :
+    préchauffage EN (1 090 impressions, position 13), énergie FR (785, position
+    5,4), heat input EN (612, position 19), guide (451).
+    - **Titres et descriptions** réécrits sur les requêtes réelles
+      (`outils/seo/meta.py`, idempotent) : « soudabilité », « diagramme de
+      Schaeffler », « calcul énergie de soudage », « apport de chaleur »,
+      « préchauffage soudage », « heat input formula / kJ/mm / kJ/in »,
+      « preheat temperature carbon steel ».
+    - **Fiches nuances** : 15 → 21 (P265GH, P275NL1, P355N, P460NL1,
+      10CrMo9-10, 301 ; 310S écarté, classement d'apports incohérent). Titre
+      avec le numéro EN (requêtes « 1.4571 », « 316ti »), bloc « Nuances
+      proches et guides », dateModified à jour.
+    - **Maillage** : liens de pied de page communs FR / EN
+      (`outils/seo/maillage.py`), listes de fiches dans les guides préchauffage
+      et Schaeffler, renvois énergie → DMOS / QMOS, guide → fiches et
+      réglementation.
+    - **Données structurées** : BreadcrumbList sur calculateur, bibliothèque,
+      guide, réglementation et pages EN équivalentes ; WebSite sur /en/.
+    - **Sitemap** régénéré (`outils/seo/sitemap.py`, 36 URL, paires hreflang),
+      llms.txt à jour. Heat input EN : conversion kJ/in (codes AWS).
+
 ## Séquence de construction — 11 étapes
 
 1. Fond et architecture (CLAUDE.md, arborescence, spec.md, data.json)

@@ -320,6 +320,73 @@
   "heteroAvec": "316L"
  },
  {
+  "slug": "p265gh",
+  "nom": "P265GH",
+  "designation": "P265GH (A42 CP)",
+  "num": "1.0425",
+  "norme": "NF EN 10028-2",
+  "famille": "acier non allié pour appareils à pression",
+  "composition": {
+   "C": 0.12,
+   "Mn": 0.668,
+   "Si": 0.12,
+   "Cr": 0.107,
+   "Ni": 0.35,
+   "Mo": 0.013
+  },
+  "crEq": 0.3,
+  "niEq": 4.28,
+  "zone": "M",
+  "type": "carbone",
+  "ceIIW": 0.279,
+  "cet": 0.202,
+  "ceqSef": 0.227,
+  "tp": [
+   {
+    "e": 10,
+    "ceqc": 0.238,
+    "tp": null
+   },
+   {
+    "e": 20,
+    "ceqc": 0.249,
+    "tp": null
+   },
+   {
+    "e": 30,
+    "ceqc": 0.261,
+    "tp": 36
+   }
+  ],
+  "hetero": [
+   {
+    "designation": "INERTROD 309L Si",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 11.8,
+    "cr": 23.08,
+    "ni": 12.97
+   },
+   {
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "niveau": "acceptable",
+    "ideal": 68,
+    "ferrite": 7.5,
+    "cr": 20.85,
+    "ni": 12.33
+   },
+   {
+    "designation": "INERTROD 309L Mo",
+    "niveau": "acceptable",
+    "ideal": 58,
+    "ferrite": 16.8,
+    "cr": 24.7,
+    "ni": 12.88
+   }
+  ],
+  "heteroAvec": "316L"
+ },
+ {
   "slug": "p295gh",
   "nom": "P295GH",
   "designation": "P295GH (A48 CP)",
@@ -383,6 +450,144 @@
     "ferrite": 16.7,
     "cr": 24.73,
     "ni": 12.94
+   }
+  ],
+  "heteroAvec": "316L"
+ },
+ {
+  "slug": "p275nl1",
+  "nom": "P275NL1",
+  "designation": "P275NL1 (A42 FP)",
+  "num": "1.0488",
+  "norme": "NF EN 10028-3",
+  "famille": "acier à grains fins normalisé pour appareils à pression",
+  "composition": {
+   "C": 0.16,
+   "Mn": 1.15,
+   "Si": 0.4,
+   "Cr": 0.3,
+   "Ni": 0.5,
+   "Mo": 0.08,
+   "Nb": 0.05,
+   "Ti": 0.03
+  },
+  "crEq": 1.01,
+  "niEq": 5.88,
+  "zone": "M",
+  "type": "carbone",
+  "ceIIW": 0.461,
+  "cet": 0.311,
+  "ceqSef": 0.355,
+  "tp": [
+   {
+    "e": 10,
+    "ceqc": 0.373,
+    "tp": 123
+   },
+   {
+    "e": 20,
+    "ceqc": 0.391,
+    "tp": 131
+   },
+   {
+    "e": 30,
+    "ceqc": 0.408,
+    "tp": 139
+   }
+  ],
+  "hetero": [
+   {
+    "designation": "INERTROD 309L Si",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 11.5,
+    "cr": 23.13,
+    "ni": 13.09
+   },
+   {
+    "designation": "INERTROD 309L Mo",
+    "niveau": "acceptable",
+    "ideal": 68,
+    "ferrite": 16.6,
+    "cr": 24.75,
+    "ni": 13
+   },
+   {
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "niveau": "acceptable",
+    "ideal": 58,
+    "ferrite": 7.3,
+    "cr": 20.9,
+    "ni": 12.45
+   }
+  ],
+  "heteroAvec": "316L"
+ },
+ {
+  "slug": "p355n",
+  "nom": "P355N",
+  "designation": "P355N (A510AP)",
+  "num": "1.0562",
+  "norme": "NF EN 10028-3",
+  "famille": "acier à grains fins normalisé pour appareils à pression",
+  "composition": {
+   "C": 0.18,
+   "Mn": 1.4,
+   "Si": 0.5,
+   "Cr": 0.3,
+   "Ni": 0.5,
+   "Mo": 0.08,
+   "Nb": 0.05,
+   "Ti": 0.03
+  },
+  "crEq": 1.15,
+  "niEq": 6.6,
+  "zone": "AM",
+  "type": "carbone",
+  "ceIIW": 0.523,
+  "cet": 0.355,
+  "ceqSef": 0.403,
+  "tp": [
+   {
+    "e": 10,
+    "ceqc": 0.423,
+    "tp": 146
+   },
+   {
+    "e": 20,
+    "ceqc": 0.443,
+    "tp": 154
+   },
+   {
+    "e": 30,
+    "ceqc": 0.463,
+    "tp": 162
+   }
+  ],
+  "hetero": [
+   {
+    "designation": "INERTROD 309L Si",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 11.4,
+    "cr": 23.15,
+    "ni": 13.14
+   },
+   {
+    "designation": "INERTROD 309L Mo",
+    "niveau": "acceptable",
+    "ideal": 71,
+    "ferrite": 16.4,
+    "cr": 24.76,
+    "ni": 13.05
+   },
+   {
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "niveau": "acceptable",
+    "ideal": 55,
+    "ferrite": 7.2,
+    "cr": 20.91,
+    "ni": 12.5
    }
   ],
   "heteroAvec": "316L"
@@ -452,6 +657,75 @@
     "ferrite": 7.2,
     "cr": 20.91,
     "ni": 12.5
+   }
+  ],
+  "heteroAvec": "316L"
+ },
+ {
+  "slug": "p460nl1",
+  "nom": "P460NL1",
+  "designation": "P460NL1 (A550FP1)",
+  "num": "1.8915",
+  "norme": "NF EN 10028-3",
+  "famille": "acier à grains fins normalisé pour appareils à pression",
+  "composition": {
+   "C": 0.2,
+   "Mn": 1.4,
+   "Si": 0.6,
+   "Cr": 0.3,
+   "Ni": 0.8,
+   "Mo": 0.1,
+   "Nb": 0.05,
+   "Ti": 0.03
+  },
+  "crEq": 1.32,
+  "niEq": 7.5,
+  "zone": "AM",
+  "type": "carbone",
+  "ceIIW": 0.567,
+  "cet": 0.385,
+  "ceqSef": 0.441,
+  "tp": [
+   {
+    "e": 10,
+    "ceqc": 0.463,
+    "tp": 162
+   },
+   {
+    "e": 20,
+    "ceqc": 0.485,
+    "tp": 170
+   },
+   {
+    "e": 30,
+    "ceqc": 0.507,
+    "tp": 178
+   }
+  ],
+  "hetero": [
+   {
+    "designation": "INERTROD 309L Si",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 11.1,
+    "cr": 23.16,
+    "ni": 13.21
+   },
+   {
+    "designation": "INERTROD 309L Mo",
+    "niveau": "acceptable",
+    "ideal": 74,
+    "ferrite": 16.2,
+    "cr": 24.77,
+    "ni": 13.12
+   },
+   {
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "niveau": "acceptable",
+    "ideal": 48,
+    "ferrite": 7,
+    "cr": 20.93,
+    "ni": 12.57
    }
   ],
   "heteroAvec": "316L"
@@ -587,6 +861,145 @@
    }
   ],
   "heteroAvec": "316L"
+ },
+ {
+  "slug": "10crmo9-10",
+  "nom": "10CrMo9-10",
+  "designation": "10CrMo9-10 (10CD9-10)",
+  "num": "1.7380",
+  "norme": "NF EN 10028-2",
+  "famille": "acier faiblement allié au chrome-molybdène pour appareils à pression",
+  "composition": {
+   "C": 0.15,
+   "Mn": 0.62,
+   "Si": 0.3,
+   "Cr": 2.06,
+   "Ni": 0.2,
+   "Mo": 1
+  },
+  "crEq": 3.51,
+  "niEq": 5.01,
+  "zone": "M",
+  "type": "carbone",
+  "ceIIW": 0.879,
+  "cet": 0.42,
+  "ceqSef": 0.537,
+  "tp": [
+   {
+    "e": 10,
+    "ceqc": 0.564,
+    "tp": 196
+   },
+   {
+    "e": 20,
+    "ceqc": 0.59,
+    "tp": 204
+   },
+   {
+    "e": 30,
+    "ceqc": 0.617,
+    "tp": 212
+   }
+  ],
+  "hetero": [
+   {
+    "designation": "ALTIG 309L - EN ISO 14343 : W 23 12 L",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 8.6,
+    "cr": 22.81,
+    "ni": 13.74
+   },
+   {
+    "designation": "INERTROD 309L Si",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 12.4,
+    "cr": 23.32,
+    "ni": 13.02
+   },
+   {
+    "designation": "TIG 309L (ER309L) - soudage hétérogène",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 8.8,
+    "cr": 22.9,
+    "ni": 13.74
+   }
+  ],
+  "heteroAvec": "316L"
+ },
+ {
+  "slug": "301",
+  "nom": "301",
+  "designation": "301 ( X 12 Cr Ni 17 7 )",
+  "num": "1.4310",
+  "norme": "NF EN 10088-2",
+  "famille": "acier inoxydable austénitique au chrome-nickel",
+  "composition": {
+   "C": 0.12,
+   "Mn": 2,
+   "Si": 0.75,
+   "Cr": 17,
+   "Ni": 8
+  },
+  "crEq": 18.13,
+  "niEq": 12.6,
+  "zone": "A",
+  "type": "inox",
+  "homo": [
+   {
+    "designation": "SELECTARC 20/10MNB TIG (ER318)",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 8.4,
+    "cr": 22.35,
+    "ni": 13.41
+   },
+   {
+    "designation": "INERTROD 318",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 8,
+    "cr": 22.12,
+    "ni": 13.32
+   },
+   {
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 9,
+    "cr": 21.97,
+    "ni": 12.85
+   }
+  ],
+  "hetero": [
+   {
+    "designation": "INERTROD 309L Si",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 11.2,
+    "cr": 22.88,
+    "ni": 12.95
+   },
+   {
+    "designation": "INERTROD 309L Mo",
+    "niveau": "acceptable",
+    "ideal": 71,
+    "ferrite": 16.4,
+    "cr": 24.5,
+    "ni": 12.86
+   },
+   {
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "niveau": "hors",
+    "ideal": 45,
+    "ferrite": 7,
+    "cr": 20.65,
+    "ni": 12.31
+   }
+  ],
+  "heteroAvec": "S235JR"
  },
  {
   "slug": "304",

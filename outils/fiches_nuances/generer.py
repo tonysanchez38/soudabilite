@@ -7,7 +7,8 @@ import json, re, sys, html
 R = sys.argv[1]
 D = json.load(open(f"{R}/outils/fiches_nuances/donnees.json", encoding="utf-8"))
 TPL = open(f"{R}/calcul-energie-soudage.html", encoding="utf-8").read()
-DATE = "2026-11-01"
+DATE_PUB = "2026-11-01"
+DATE = "2026-12-06"
 B = "https://soudabilite.com"
 
 def f(x, n=2):
@@ -38,7 +39,7 @@ def page(titre, desc, url, h1_crumb, article, ld_extra=None):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "TechArticle", "headline": titre.split(" | ")[0], "inLanguage": "fr",
          "author": {"@type": "Person", "name": "Tony SANCHEZ"}, "publisher": {"@type": "Organization", "name": "Soudabilite.com"},
-         "mainEntityOfPage": url, "datePublished": DATE, "dateModified": DATE},
+         "mainEntityOfPage": url, "datePublished": DATE_PUB, "dateModified": DATE},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}]}
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False, indent=2) + '\n    </script>', s, count=1, flags=re.S)
     s = re.sub(r'(<a class="langues__lien" href=")[^"]*(")', r'\1/en/\2', s, count=1)
@@ -62,6 +63,26 @@ def table_compo(c):
 def table_apports(rows):
     l = "".join(f'<tr><td>{i+1}</td><td>{html.escape(r["designation"])}</td><td>{VERDICT[r["niveau"]]}</td><td>{r["ideal"]} %</td></tr>\n                  ' for i, r in enumerate(rows))
     return f'<div class="defile">\n              <table>\n                <thead><tr><th>Rang</th><th>Apport</th><th>Verdict sur 15 à 30 %</th><th>Part en zone idéale</th></tr></thead>\n                <tbody>\n                  {l.strip()}\n                </tbody>\n              </table>\n            </div>'
+
+def proches(d):
+    # Maillage : nuances de la même famille, puis les guides de calcul.
+    meme = [x for x in D if x["type"] == d["type"] and x["slug"] != d["slug"]]
+    rang = [x["slug"] for x in D].index(d["slug"])
+    meme.sort(key=lambda x: abs([y["slug"] for y in D].index(x["slug"]) - rang))
+    liens = "".join(f'<li><a href="/nuances/{x["slug"]}.html">{x["nom"]} ({x["num"]})</a></li>' for x in meme[:5])
+    guides = ('<li><a href="/calcul-prechauffage-soudage.html">Calcul du préchauffage en soudage</a></li>'
+              '<li><a href="/calcul-energie-soudage.html">Calcul de l\'énergie de soudage</a></li>'
+              '<li><a href="/diagramme-schaeffler-en-ligne.html">Diagramme de Schaeffler en ligne</a></li>'
+              '<li><a href="/nuances/">Toutes les fiches nuances</a></li>')
+    return f'''
+          <section id="proches" aria-labelledby="t-proches">
+            <h2 id="t-proches">Nuances proches et guides</h2>
+            <div class="duo">
+              <ul>{liens}</ul>
+              <ul>{guides}</ul>
+            </div>
+          </section>
+'''
 
 def fiche(d):
     n = d["nom"]; carbone = d["type"] == "carbone"
@@ -158,7 +179,7 @@ def fiche(d):
             <a class="cta" href="/analyse-thermique-metallurgique.html">Analyser mon assemblage avec le {n}</a>
           </header>
 {corps}
-
+{proches(d)}
           <section id="limites" aria-labelledby="t-limites">
             <h2 id="t-limites">Ce que cette fiche ne couvre pas</h2>
             <ul>
@@ -181,7 +202,8 @@ def fiche(d):
         </article>
 '''
     # Titres courts (moins de 60 caractères) : Google tronque au-delà.
-    titre = f"{n} : soudabilité et préchauffage | Soudabilite.com" if carbone else f"{n} : soudabilité et métal d'apport | Soudabilite.com"
+    # Le numéro EN (1.4571...) est une requête à part entière dans la Search Console.
+    titre = f"{n} ({d['num']}) : soudabilité et préchauffage | Soudabilite.com" if carbone else f"{n} ({d['num']}) : soudabilité et métal d'apport | Soudabilite.com"
     return page(titre, desc, url, n, art)
 
 for d in D:

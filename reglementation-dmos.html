@@ -8,14 +8,14 @@
     <meta name="author" content="Tony SANCHEZ" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="index, follow" />
-    <meta name="description" content="Du DMOS-P au DMOS de production : les cinq voies de qualification (ISO 15607), le contenu d'un DMOS (ISO 15609-1) et la qualification du soudeur (ISO 9606-1)." />
-    <title>Réglementation et DMOS : qualification et contenu | Soudabilite.com</title>
+    <meta name="description" content="Du DMOS-P au DMOS de production : PV QMOS, les cinq voies de qualification (ISO 15607), contenu d&#x27;un DMOS (ISO 15609-1), soudeur ISO 9606-1." />
+    <title>DMOS, QMOS et qualification du soudeur : la réglementation</title>
     <link rel="canonical" href="https://soudabilite.com/reglementation-dmos.html" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Soudabilite.com" />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:title" content="Réglementation et DMOS : qualification et contenu" />
-    <meta property="og:description" content="Du DMOS-P au DMOS de production : les cinq voies de qualification (ISO 15607), le contenu d'un DMOS (ISO 15609-1) et la qualification du soudeur (ISO 9606-1)." />
+    <meta property="og:title" content="DMOS, QMOS et qualification du soudeur : la réglementation" />
+    <meta property="og:description" content="Du DMOS-P au DMOS de production : PV QMOS, les cinq voies de qualification (ISO 15607), contenu d&#x27;un DMOS (ISO 15609-1), soudeur ISO 9606-1." />
     <meta property="og:url" content="https://soudabilite.com/reglementation-dmos.html" />
     <meta property="og:image" content="https://soudabilite.com/assets/img/dmos/dmos-p-141-het-01.webp" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -45,6 +45,26 @@
     ></script>
     <!-- Navigation : libelles en dur (pas de data-i18n) pour qu'ils
          s'affichent sans dependre du chargement de fr.json. -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://soudabilite.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Réglementation et DMOS",
+      "item": "https://soudabilite.com/reglementation-dmos.html"
+    }
+  ]
+}
+    </script>
   </head>
   <body>
     <!-- ===================== Barre de navigation ===================== -->
@@ -95,7 +115,7 @@
 
           <h2 id="contenu">3. Ce que contient un DMOS</h2>
           <p>Pour le soudage à l'arc, le contenu du DMOS est fixé par la NF EN ISO 15609-1. On y retrouve l'identification du fabricant et du PV associé, les métaux de base avec leur groupe ISO/TR 15608, les épaisseurs et diamètres, le procédé (code ISO 4063), le type de joint et sa préparation, la position (ISO 6947), le métal d'apport et son étuvage, le gaz (ISO 14175) et son débit, le courant et sa polarité, l'intensité, la tension, la vitesse d'avance et l'énergie, puis le préchauffage, la température entre passes et l'éventuel traitement après soudage.</p>
-          <p>Le DMOS-P généré par le <a href="analyse-thermique-metallurgique.html?mode=coordinateur">calculateur en mode Coordinateur</a> suit cette grille. Ce que l'outil ne calcule pas reste marqué « À compléter », et les cases de contrôle restent vides : c'est au coordinateur de décider du programme d'essais.</p>
+          <p>Le DMOS-P généré par le <a href="analyse-thermique-metallurgique.html?mode=coordinateur">calculateur en mode Coordinateur</a> suit cette grille. Les valeurs qu'il reporte se calculent avec les guides <a href="/calcul-energie-soudage.html">énergie de soudage</a> et <a href="/calcul-prechauffage-soudage.html">préchauffage</a>, et les <a href="/nuances/">fiches nuances</a> donnent le groupe ISO/TR 15608 des aciers courants. Ce que l'outil ne calcule pas reste marqué « À compléter », et les cases de contrôle restent vides : c'est au coordinateur de décider du programme d'essais.</p>
 
           <h2 id="soudeur">4. La qualification du soudeur</h2>
           <p>Le soudeur se qualifie selon la NF EN ISO 9606-1, qui a remplacé l'EN 287-1. Les métaux d'apport y sont rangés en groupes FM1 à FM6, et le certificat couvre un procédé, un type de joint, une position, une plage d'épaisseurs et un groupe d'apport. Le coordinateur confirme tous les six mois que le soudeur a soudé dans le domaine de son certificat. La qualification du mode opératoire et celle du soudeur restent deux dossiers distincts : un bon DMOS ne qualifie personne, un bon soudeur ne qualifie pas un DMOS.</p>
@@ -138,6 +158,7 @@
     <!-- ==================== Pied de page permanent =================== -->
     <footer class="pied">
       <div class="conteneur pied__inner">
+        <nav class="pied__liens" aria-label="Plan du site" data-pied-liens><ul><li><a href="/analyse-thermique-metallurgique.html">Calculateur de soudabilité</a></li><li><a href="/diagramme-schaeffler-en-ligne.html">Diagramme de Schaeffler</a></li><li><a href="/calcul-energie-soudage.html">Énergie de soudage</a></li><li><a href="/calcul-prechauffage-soudage.html">Préchauffage</a></li><li><a href="/guide-metallurgique.html">Guide métallurgique</a></li><li><a href="/nuances/">Fiches nuances</a></li><li><a href="/bibliotheque-materiaux.html">Bibliothèque des matériaux</a></li><li><a href="/reglementation-dmos.html">DMOS et QMOS</a></li><li><a href="/en/" hreflang="en">English</a></li></ul></nav>
         <p class="pied__disclaimer" data-i18n="footer.disclaimer">Aide à la préparation du DMOS. Ne se substitue ni à un DMOS qualifié ni à la QMOS. Outil en cours de test, des mises à jour sont prévues prochainement.</p>
         <div class="pied__compteurs">
           <p class="pied__compteur" data-compteur hidden></p>

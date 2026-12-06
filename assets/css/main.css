@@ -1977,3 +1977,8 @@ body[data-mode-ui="atelier"] [data-i18n="parametres.reglages_note"] { display: n
 .nav { display: flex; flex-wrap: wrap; gap: .25rem .5rem; justify-content: center; }
 .nav__lien { white-space: nowrap; }
 @media (max-width: 720px) { .nav__lien { font-size: .86rem; } }
+
+/* Liens de pied de page (maillage interne, outils/seo/maillage.py). */
+.pied__liens ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2) var(--sp-4); list-style: none; margin: 0 0 var(--sp-4); padding: 0; }
+.pied__liens a { color: var(--texte-doux); font-size: var(--fs-sm); text-decoration: none; }
+.pied__liens a:hover { color: var(--bleu); text-decoration: underline; }
