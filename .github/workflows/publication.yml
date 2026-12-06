@@ -6,13 +6,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Tant que la publication classique de GitHub Pages tourne aussi, elle
-  # repasserait la version brute par-dessus. Relancer après elle garantit
-  # que la version réduite est toujours la dernière publiée.
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
-    branches: [main]
 
 permissions:
   contents: read
@@ -52,5 +45,20 @@ jobs:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
+      # Tant que la source GitHub Pages est « Deploy from a branch », la
+      # publication classique sert aussi le dépôt brut. On attend qu'elle ait
+      # fini pour passer la version réduite en dernier.
+      - name: Attendre la publication classique
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 40); do
+            type=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || echo inconnu)
+            [ "$type" = "workflow" ] && break
+            etat=$(gh api "repos/${{ github.repository }}/pages/builds/latest" --jq '.status + " " + .commit' 2>/dev/null || echo absent)
+            echo "Publication classique : $etat"
+            case "$etat" in "built $GITHUB_SHA"|"errored $GITHUB_SHA"|absent) break ;; esac
+            sleep 15
+          done
       - id: deploiement
         uses: actions/deploy-pages@v4
