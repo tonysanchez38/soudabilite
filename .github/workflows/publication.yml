@@ -62,3 +62,13 @@ jobs:
           done
       - id: deploiement
         uses: actions/deploy-pages@v4
+      # IndexNow : prévient Bing, Yandex, Seznam et Naver des pages publiées.
+      # La clé est publique par construction (fichier à la racine du site).
+      - name: Signaler les pages à IndexNow
+        continue-on-error: true
+        run: |
+          sleep 30
+          urls=$(curl -s https://soudabilite.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | python3 -c 'import json,sys;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          curl -s -o /dev/null -w "IndexNow : HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"soudabilite.com\",\"key\":\"23e2948cbedb0969b0dc7b64ed3d699c\",\"keyLocation\":\"https://soudabilite.com/23e2948cbedb0969b0dc7b64ed3d699c.txt\",\"urlList\":$urls}"
