@@ -200,10 +200,18 @@ export function creerDiagramme(svg, zones, fenetre, options = {}) {
   defs.appendChild(clip);
 
   const zoneAF = zones.zones.find((z) => z.id === "AF");
+  // Domaine des bandes : ancien contour A+F (taille d'origine) plus le
+  // corridor de sécurité, dont la pointe haute dépasse ce contour. Le tout
+  // reste limité à la zone A+F actuelle (second découpage).
   const clipAF = el("clipPath", { id: `clip-af-${idSvg}` });
-  // Découpe des bandes : ancien contour A+F, pour garder leur taille d'origine.
   if (zoneAF) clipAF.appendChild(el("polygon", { points: pts(zoneAF.domaine_bandes || zoneAF.polygone) }));
+  if (Array.isArray(zones.zone_s) && zones.zone_s.length >= 3) {
+    clipAF.appendChild(el("path", { d: courbeFermee(zones.zone_s.map(([cr, ni]) => [X(cr), Y(ni)])) }));
+  }
   defs.appendChild(clipAF);
+  const clipAFZone = el("clipPath", { id: `clip-af-zone-${idSvg}` });
+  if (zoneAF) clipAFZone.appendChild(el("polygon", { points: pts(zoneAF.polygone) }));
+  defs.appendChild(clipAFZone);
 
   const crWallX = Math.min(Math.max(X(25), padL), padL + plotW);
   const clipSigma = el("clipPath", { id: `clip-sigma-${idSvg}` });
@@ -376,8 +384,10 @@ export function creerDiagramme(svg, zones, fenetre, options = {}) {
   // iso-ferrite, clippée à la zone AF ET au mur Cr_eq ≤ 25 (inchangé).
   // La bande bleue (idéale) est l'élément le plus saturé du diagramme et se
   // dessine par-dessus la verte (acceptable).
+  const gBandesZone = el("g", { "clip-path": `url(#clip-af-zone-${idSvg})` });
   const gBandesAF = el("g", { "clip-path": `url(#clip-af-${idSvg})` });
   const gBandesSigma = el("g", { "clip-path": `url(#clip-sigma-${idSvg})` });
+  gBandesZone.appendChild(gBandesAF);
   gBandesAF.appendChild(gBandesSigma);
   const bandeAcceptable = bandePolygon(0, 20);
   const bandeIdeale = bandePolygon(5, 15);
@@ -393,7 +403,7 @@ export function creerDiagramme(svg, zones, fenetre, options = {}) {
       stroke: "#93C5FD", "stroke-width": 1.5,
     }));
   }
-  gPlan.appendChild(gBandesAF);
+  gPlan.appendChild(gBandesZone);
 
   // Étiquettes posées sur les bandes. L'ancre n'est pas déduite d'une
   // formule au repère fixe (risque de tomber hors de la zone réellement

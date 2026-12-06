@@ -578,11 +578,11 @@
     "ni": 12.32
    },
    {
-    "designation": "INERTROD 309L Mo",
+    "designation": "SELECTARC 20/10MNB TIG (ER318)",
     "niveau": "acceptable",
-    "ideal": 48,
-    "ferrite": 17.2,
-    "cr": 24.81,
+    "ideal": 71,
+    "ferrite": 7.3,
+    "cr": 21.34,
     "ni": 12.88
    }
   ],
@@ -608,6 +608,14 @@
   "type": "inox",
   "homo": [
    {
+    "designation": "INERTROD 318",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 8.6,
+    "cr": 22.27,
+    "ni": 13.25
+   },
+   {
     "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
     "niveau": "ideal",
     "ideal": 100,
@@ -616,20 +624,12 @@
     "ni": 12.78
    },
    {
-    "designation": "ALTIG 316L - EN ISO 14343 : W 19 12 3 L",
+    "designation": "INERTROD 316L - EN 12072 : W 19 12 3 L",
     "niveau": "ideal",
     "ideal": 100,
-    "ferrite": 7.7,
-    "cr": 21.31,
-    "ni": 12.7
-   },
-   {
-    "designation": "ALTIG 316L",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 7,
-    "cr": 21.14,
-    "ni": 12.78
+    "ferrite": 7.9,
+    "cr": 21.97,
+    "ni": 13.25
    }
   ],
   "hetero": [
@@ -680,6 +680,14 @@
   "type": "inox",
   "homo": [
    {
+    "designation": "INERTROD 318",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 8.8,
+    "cr": 22.26,
+    "ni": 13.17
+   },
+   {
     "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
     "niveau": "ideal",
     "ideal": 100,
@@ -688,20 +696,12 @@
     "ni": 12.7
    },
    {
-    "designation": "SELECTARC INOX 16 TIG (ER316L)",
+    "designation": "INERTROD 316L - EN 12072 : W 19 12 3 L",
     "niveau": "ideal",
     "ideal": 100,
-    "ferrite": 7.8,
-    "cr": 21.53,
-    "ni": 12.87
-   },
-   {
-    "designation": "ALTIG 316L - EN ISO 14343 : W 19 12 3 L",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 7.9,
-    "cr": 21.3,
-    "ni": 12.61
+    "ferrite": 8.1,
+    "cr": 21.96,
+    "ni": 13.17
    }
   ],
   "hetero": [
@@ -722,12 +722,12 @@
     "ni": 12.79
    },
    {
-    "designation": "INERTROD 318",
+    "designation": "SELECTARC 20/10MNB TIG (ER318)",
     "niveau": "acceptable",
-    "ideal": 39,
-    "ferrite": 6.4,
-    "cr": 20.87,
-    "ni": 12.7
+    "ideal": 52,
+    "ferrite": 6.9,
+    "cr": 21.1,
+    "ni": 12.79
    }
   ],
   "heteroAvec": "S235JR"
@@ -761,20 +761,20 @@
     "ni": 12.03
    },
    {
+    "designation": "SELECTARC 20/10NBS TIG (ER347Si)",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 8.7,
+    "cr": 21.03,
+    "ni": 12.12
+   },
+   {
     "designation": "SELECTARC INOX 8 TIG (ER308L)",
     "niveau": "ideal",
     "ideal": 100,
     "ferrite": 8,
     "cr": 20.5,
     "ni": 11.86
-   },
-   {
-    "designation": "ALTIG 308L - EN ISO 14343 : W 19 9 L",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 9.1,
-    "cr": 20.56,
-    "ni": 11.56
    }
   ],
   "hetero": [
@@ -797,7 +797,7 @@
    {
     "designation": "INERTROD 309L Si",
     "niveau": "hors",
-    "ideal": 65,
+    "ideal": 97,
     "ferrite": 10.8,
     "cr": 23.05,
     "ni": 13.2
@@ -826,28 +826,28 @@
   "type": "inox",
   "homo": [
    {
-    "designation": "SELECTARC 20/10S TIG (ER308LSi)",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 11,
-    "cr": 21.38,
-    "ni": 11.73
-   },
-   {
-    "designation": "SELECTARC 20/10NBS TIG (ER347Si)",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 9.8,
-    "cr": 21.13,
-    "ni": 11.82
-   },
-   {
-    "designation": "ALTIG 347 - EN ISO 14343 : W 19 9 Nb Si",
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
     "niveau": "ideal",
     "ideal": 100,
     "ferrite": 9.5,
-    "cr": 20.96,
-    "ni": 11.77
+    "cr": 22.4,
+    "ni": 13.05
+   },
+   {
+    "designation": "INERTROD 316L - EN 12072 : W 19 12 3 L",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 7.8,
+    "cr": 22.25,
+    "ni": 13.52
+   },
+   {
+    "designation": "SELECTARC INOX 16 TIG (ER316L)",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 7.6,
+    "cr": 21.83,
+    "ni": 13.22
    }
   ],
   "hetero": [
@@ -973,6 +973,14 @@
   "type": "inox",
   "homo": [
    {
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 9.1,
+    "cr": 22.25,
+    "ni": 13.05
+   },
+   {
     "designation": "SELECTARC 20/10S TIG (ER308LSi)",
     "niveau": "ideal",
     "ideal": 100,
@@ -987,14 +995,6 @@
     "ferrite": 9.4,
     "cr": 20.98,
     "ni": 11.82
-   },
-   {
-    "designation": "ALTIG 347 - EN ISO 14343 : W 19 9 Nb Si",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 9.1,
-    "cr": 20.81,
-    "ni": 11.77
    }
   ],
   "hetero": [
