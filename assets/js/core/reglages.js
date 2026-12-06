@@ -70,7 +70,7 @@ export function candidatsTungstene(electrodes, { intensite, matiere, polarite } 
 // lanthané aux moyens/forts ; diamètre contraint par la plage de la banque.
 export function recommanderTungstene(electrodes, contexte = {}) {
   const candidats = candidatsTungstene(electrodes, contexte);
-  // Décision #37 (Tony, 06/12/2026) : priorité au tungstène lanthané WL20
+  // Priorité au tungstène lanthané WL20
   // (bleu), Ø1,6 jusqu'à 3 mm d'épaisseur, Ø2,0 au-delà. Retenu tant que
   // l'intensité ne dépasse pas le haut de sa plage (banque) ; en dessous du
   // bas de plage, l'arc reste exploitable en pratique d'atelier.
@@ -96,8 +96,7 @@ export function recommanderTungstene(electrodes, contexte = {}) {
 }
 
 // Diamètre d'électrode enrobée conseillé selon l'épaisseur la plus mince
-// de l'assemblage. Règle de pratique d'atelier (décision #37, Tony,
-// 06/12/2026), non normative et modifiable par l'utilisateur :
+// de l'assemblage. Règle de pratique d'atelier, non normative et modifiable par l'utilisateur :
 // e ≤ 2 mm : 2,0 ; e ≤ 3 : 2,5 ; e ≤ 6 : 3,2 ; e ≤ 12 : 4,0 ; au-delà : 5,0.
 export function diametreEEConseille(epaisseur) {
   const e = Number(epaisseur);

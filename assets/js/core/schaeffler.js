@@ -77,7 +77,7 @@ export function msWalkerGooch(comp) {
 // deux iso-ferrite (5-15 % idéal, 0-20 % acceptable), restreint à la zone AF
 // et à Cr_eq ≤ 25 (mur sigma) - même définition géométrique que le rendu
 // (schaeffler_svg.js), pour zéro divergence écran/verdict (DECISIONS.md #9).
-// Cascade de priorité (validée Tony) : ideal > acceptable > zone_s (dernier
+// Cascade de priorité : ideal > acceptable > zone_s (dernier
 // recours, overlay digitalisé du diagramme papier de référence) > hors. Le
 // classement des 7 apports (distance au centre) n'utilise pas cette cascade.
 export function niveauIdeal(crEq, niEq, zones, zoneS) {
@@ -102,12 +102,11 @@ export function verdictSchaeffler(crEq, niEq, comp, zones, zoneS) {
 
   const zone = classifieZone(crEq, niEq, zones);
   const risques = [];
-  // Les zones validées par Tony ne portent pas d'alerte de fissuration.
+  // Les zones idéale et acceptable ne portent pas d'alerte de fissuration.
   // Hors de ces zones, le type de risque vient de la zone métallurgique,
   // sans extrapoler la ferrite ni utiliser Ms comme verdict autonome.
-  // Décision #37 (Tony, 06/12/2026) : vigilance sous 5 % de ferrite en zone
-  // acceptable. Le rapport Métallurgie (05/12/2026, §3.2) classe le mode de
-  // solidification AF (< 3 FN) en sensibilité élevée à la fissuration à
+  // Vigilance sous 5 % de ferrite en zone acceptable : la littérature
+  // classe le mode de solidification AF (< 3 FN) en sensibilité élevée à la fissuration à
   // chaud et vise 3 à 15 FN. Le niveau et le classement restent inchangés :
   // seule une ligne de vigilance s'ajoute au verdict.
   if (niveau === "acceptable") {

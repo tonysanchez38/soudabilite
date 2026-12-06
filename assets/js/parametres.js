@@ -118,8 +118,7 @@ function prefillComp(role) {
 }
 
 // --- Construction des listes -------------------------------------------
-// Nuances les plus utilisées en tête de liste (décision #37, Tony,
-// 06/12/2026) : aciers de construction, aciers pour appareils à pression,
+// Nuances les plus utilisées en tête de liste : aciers de construction, aciers pour appareils à pression,
 // inox 304L et 316L. Ordre d'affichage seulement, la banque est inchangée.
 const NUANCES_COURANTES = [
   /^S 235 JR/, /^S275JR/, /^S 355 JO/, /^S 355 K2/,
@@ -618,9 +617,11 @@ function lirePrechauffeEcran() {
     if (cellules.length < 4) return null;
     const tpTexte = cellules[3].textContent.trim();
     const tp = Number.parseFloat(tpTexte);
-    // 5e colonne (BWRA) : note de méthode, ex. « dégourdissement ».
+    // 5e colonne (BWRA) : note de méthode. Le dégourdissement est repéré par
+    // un attribut posé à l'affichage, valable quelle que soit la langue.
     const note = cellules[4]?.textContent.trim() || "";
-    return { designation: cellules[0].textContent.trim(), tpTexte, tp: Number.isFinite(tp) ? tp : null, note };
+    const degourdissement = ligne.dataset.degourdissement === "1";
+    return { designation: cellules[0].textContent.trim(), tpTexte, tp: Number.isFinite(tp) ? tp : null, note, degourdissement };
   }).filter(Boolean);
   return { methode: bloc.dataset.methodeBloc, lignes };
 }

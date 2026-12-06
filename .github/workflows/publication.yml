@@ -1,0 +1,45 @@
+# Publication du site : tests, construction de la version réduite (_site),
+# puis mise en ligne sur GitHub Pages.
+name: Publication
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests
+        run: for t in tests/*.test.mjs; do node "$t" || exit 1; done
+      - name: Construction
+        run: |
+          npm install --no-save --no-package-lock esbuild@0.24.2
+          node outils/publication/construire.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

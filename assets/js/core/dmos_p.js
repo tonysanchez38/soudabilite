@@ -152,19 +152,20 @@ export function champsProcede(procede, { type, assemblage } = {}) {
 }
 
 // Contrôles prévus sur l'assemblage de qualification (NF EN ISO 15614-1).
-// Décision #38 (Tony, 06/12/2026) : aucune case OUI / NON n'est remplie
-// automatiquement. Le coordinateur décide sur papier selon le type
-// d'assemblage (bout à bout ou angle) et le code d'application. Le document
-// ne donne que les références de méthode, sans quantité ni tableau de norme.
-// Seule information factuelle conservée en observation : la magnétoscopie
-// est inapplicable sur un métal de base austénitique (amagnétique).
+// Aucune case OUI / NON n'est remplie : le coordinateur choisit selon le type
+// d'assemblage et le code d'application. On ne donne que les normes de méthode.
+// Magnétoscopie : inapplicable si les deux bases sont austénitiques. En
+// hétérogène, le métal fondu reste austénitique (amagnétique) mais la base
+// ferritique se contrôle : on le dit plutôt que de cocher « non applicable ».
 export function regleControles({ compA, compB } = {}) {
-  const amagnetique = estAustenitique(compA) || estAustenitique(compB);
+  const austA = estAustenitique(compA);
+  const austB = estAustenitique(compB);
+  const magneto = austA && austB ? "obs_magneto_na" : austA || austB ? "obs_magneto_het" : "obs_magneto";
   return [
     { id: "visuel", oui: null, obs: "obs_visuel" },
     { id: "radio", oui: null, obs: "obs_radio" },
     { id: "ressuage", oui: null, obs: "obs_ressuage" },
-    { id: "magneto", oui: null, obs: amagnetique ? "obs_magneto_na" : "obs_magneto" },
+    { id: "magneto", oui: null, obs: magneto },
     { id: "macro", oui: null, obs: "obs_macro" },
     { id: "traction", oui: null, obs: "obs_traction" },
     { id: "pliage", oui: null, obs: "obs_pliage" },

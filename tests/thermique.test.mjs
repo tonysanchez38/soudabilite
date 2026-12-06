@@ -88,3 +88,15 @@ assert.ok(trouve, "aucun point acceptable sous 5 % de ferrite trouvé");
 assert.deepEqual(verdictSchaeffler(22.5, 13, {}, zones.zones, zones.zone_s).risques, []);
 
 console.log("thermique.test.mjs : OK");
+
+// Soudure d'angle : la pièce traversante compte deux fois dans le TSN
+// (trois chemins de chaleur). 20 + 20 + 20 = 60 mm → TSN 10 au lieu de 6,7.
+{
+  const { tsn } = await import("../assets/js/core/bwra.js");
+  assert.equal(tsn([20, 20, 20]), 10);
+  const bout = tpBWRA(0.38, "rutile", [20, 20], 3.2);
+  const angle = tpBWRA(0.38, "rutile", [20, 20, 20], 3.2);
+  assert.ok(angle.valeur >= bout.valeur, "l'angle ne doit jamais demander moins de préchauffage");
+  assert.equal(tpBWRA(0.10, "rutile", [3, 3], 3.2).cas, "degourdissement");
+  console.log("thermique.test.mjs (angle) : OK");
+}

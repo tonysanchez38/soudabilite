@@ -27,6 +27,7 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="stylesheet" href="assets/css/main.css?v=20261206-lot1" />
+    <link rel="stylesheet" href="assets/css/guide.css" />
     <script
       data-goatcounter="https://soudabilite.com/gc/count"
       async
@@ -84,7 +85,7 @@
           "name": "À partir de quel carbone équivalent faut-il préchauffer ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Le calculateur retient 0,42 % comme repère sur le CE de l'IIW. Au-dessus, le préchauffage doit être examiné. C'est un seuil de tri, pas une règle : l'épaisseur, le bridage et l'hydrogène comptent aussi."
+            "text": "Le calculateur range le CE de l'IIW sur une échelle indicative en cinq classes, de soudabilité excellente (sous 0,35) à médiocre (au-dessus de 0,50). Cette échelle trie, elle ne chiffre pas : l'épaisseur, le bridage et l'hydrogène comptent aussi."
           }
         },
         {
@@ -117,90 +118,6 @@
 }
     </script>
     <!-- Navigation : libelles en dur (pas de data-i18n). -->
-    <style>
-      .nav{display:flex;flex-wrap:wrap;gap:.25rem .5rem;justify-content:center}
-      .nav__lien{white-space:nowrap}
-      @media (max-width:720px){
-        .nav__lien{font-size:.86rem}
-      }
-
-      /* ================= Guide métallurgique ================= */
-      .gm{display:flex;flex-direction:column;align-items:center;gap:var(--sp-5)}
-      .gm__sommaire{font-size:var(--fs-sm);width:100%;text-align:center;margin-top:var(--sp-4)}
-      .gm__sommaire p{margin:0 0 var(--sp-2);color:var(--texte-faible);font-weight:600}
-      .gm__sommaire ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
-      .gm__sommaire a{display:block;padding:.35rem .8rem;color:var(--texte-doux);line-height:1.35;border:1px solid var(--gris-bordure);border-radius:999px}
-      .gm__sommaire a:hover{color:var(--encre);text-decoration:none;border-color:var(--bleu)}
-      .gm__corps{min-width:0;width:100%;max-width:760px}
-      .gm__tete{margin-bottom:var(--sp-5);text-align:center}
-      .gm__tete p{text-align:left}
-      .gm__tete .gm__chapo{text-align:center}
-      .gm__tete h1{font-size:var(--fs-2xl);line-height:1.2;margin:0 0 var(--sp-4);letter-spacing:-.015em}
-      .gm__chapo{font-size:var(--fs-lg);line-height:1.6;color:var(--encre);margin:0 0 var(--sp-3)}
-      .gm section{padding-top:var(--sp-6);margin-top:var(--sp-6);border-top:1px solid var(--gris-bordure);scroll-margin-top:var(--sp-4)}
-      .gm h2{font-size:var(--fs-xl);line-height:1.25;margin:0 0 var(--sp-4);color:var(--bleu);text-align:center}
-      .gm h3{font-size:var(--fs-lg);margin:var(--sp-5) 0 var(--sp-2);color:var(--encre)}
-      .gm p,.gm li{line-height:1.65}
-      .gm p{margin:0 0 var(--sp-3)}
-      .gm ul{margin:0 0 var(--sp-4);padding-left:1.2rem}
-      .gm li{margin-bottom:.35rem}
-      .gm strong{color:var(--encre)}
-      .gm__doux{color:var(--texte-doux);font-size:var(--fs-sm)}
-      .fil{margin:var(--sp-5) 0 var(--sp-4);width:100%;height:auto;display:block;aspect-ratio:760/180}
-      .fil text{font-family:var(--font-sans)}
-      .duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin:var(--sp-4) 0}
-      .fiche{background:var(--surface);border:1px solid var(--gris-bordure);border-radius:var(--radius);padding:var(--sp-4) var(--sp-5)}
-      .fiche h3{margin-top:0}
-      .fiche dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:.4rem var(--sp-3);font-size:var(--fs-sm)}
-      .fiche dt{color:var(--texte-faible)}
-      .fiche dd{margin:0;line-height:1.5}
-      .fiche__nuances{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--texte-doux);margin:0 0 var(--sp-3)}
-      .encart{border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);margin:var(--sp-4) 0;border-left:3px solid}
-      .encart p:last-child,.encart ul:last-child{margin-bottom:0}
-      .encart__titre{font-weight:700;margin:0 0 .35rem}
-      .encart--alerte{background:var(--ambre-voile);border-color:var(--ambre)}
-      .encart--alerte .encart__titre{color:var(--ambre)}
-      .encart--pratique{background:var(--vert-voile);border-color:var(--vert)}
-      .encart--pratique .encart__titre{color:var(--vert)}
-      .encart--outil{background:var(--bleu-voile);border-color:var(--bleu)}
-      .encart--outil .encart__titre{color:var(--bleu)}
-      .formule{font-family:var(--font-mono);font-size:.95rem;background:var(--fond);border:1px solid var(--gris-bordure);border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);margin:var(--sp-3) 0 var(--sp-4);overflow-x:auto;white-space:nowrap;line-height:1.9}
-      .formule sub{font-size:.75em}
-      .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .3em}
-      .frac>span:first-child{border-bottom:1px solid var(--encre);padding:0 .3em}
-      .frac>span:last-child{padding:0 .3em}
-      .defile{overflow-x:auto;margin:var(--sp-4) 0;border:1px solid var(--gris-bordure);border-radius:var(--radius-sm)}
-      .gm table{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
-      .gm th,.gm td{padding:.6rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--gris-bordure);line-height:1.5}
-      .gm th{background:var(--gris-fond);color:var(--encre);font-weight:600}
-      .gm tr:last-child td{border-bottom:0}
-      .gm td:first-child{font-weight:600;color:var(--encre)}
-      .schema{margin:var(--sp-4) 0;text-align:center}
-      .schema svg{width:100%;height:auto;display:block;margin:0 auto}
-      .schema figcaption{font-size:var(--fs-xs);color:var(--texte-faible);margin-top:var(--sp-2)}
-      .schema--triangle svg{max-width:460px;aspect-ratio:460/330}
-      .schema--coupe svg{max-width:560px;aspect-ratio:560/210}
-      .zones{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3);margin:var(--sp-4) 0}
-      .zone{border:1px solid var(--gris-bordure);border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4)}
-      .zone h3{font-size:var(--fs-base);margin:0 0 .3rem}
-      .zone p{font-size:var(--fs-sm);margin:0;color:var(--texte-doux)}
-      .zone--cible{border-color:var(--bleu-bordure);background:var(--bleu-voile)}
-      .check{list-style:none;padding:0;counter-reset:etape}
-      .check li{counter-increment:etape;position:relative;padding:var(--sp-3) var(--sp-4) var(--sp-3) 3rem;border:1px solid var(--gris-bordure);border-radius:var(--radius-sm);margin-bottom:var(--sp-2)}
-      .check li::before{content:counter(etape);position:absolute;left:var(--sp-4);top:var(--sp-3);font-weight:700;color:var(--bleu);font-family:var(--font-mono)}
-      .cta{display:table;margin-left:auto;margin-right:auto;margin-top:var(--sp-2);padding:.55rem 1rem;border-radius:var(--radius-sm);background:var(--bleu-fonce);color:var(--blanc);font-weight:600;font-size:var(--fs-sm)}
-      .cta:hover{background:var(--bleu);color:var(--fond);text-decoration:none}
-      .cta:focus-visible,.gm a:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
-      .gm__cloture{font-size:var(--fs-lg);font-weight:600;color:var(--encre);margin-top:var(--sp-5);text-align:center}
-      .sources{font-size:var(--fs-sm);color:var(--texte-doux)}
-      @media (max-width:640px){
-        .duo,.zones{grid-template-columns:1fr}
-        .gm__tete h1{font-size:1.65rem}
-        .fiche dl{grid-template-columns:1fr}
-        .fiche dt{margin-top:.3rem}
-      }
-      @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-    </style>
   </head>
   <body>
     <!-- ===================== Barre de navigation ===================== -->
@@ -263,12 +180,12 @@
             <p><strong>Avant de chiffrer une température, on se demande s'il faut en chiffrer une.</strong></p>
             <p>Le carbone équivalent ramène tous les éléments qui durcissent l'acier à une seule valeur, exprimée comme un pourcentage de carbone. Le calculateur utilise la formule de l'IIW :</p>
             <div class="formule">CE = %C + <span class="frac"><span>%Mn</span><span>6</span></span> + <span class="frac"><span>%Cr + %Mo + %V</span><span>5</span></span> + <span class="frac"><span>%Ni + %Cu</span><span>15</span></span></div>
-            <p>Sous 0,42 %, l'acier est réputé soudable sans préchauffage dans des conditions courantes. Au-dessus, le préchauffage doit être examiné. Pour la bride P355NL1 :</p>
+            <p>Le calculateur range ce CE sur une échelle indicative en cinq classes : excellente sous 0,35, très bonne jusqu'à 0,40, bonne jusqu'à 0,45, moyenne jusqu'à 0,50, médiocre au-delà. Plus la classe baisse, plus le préchauffage mérite d'être examiné. Pour la bride P355NL1 :</p>
             <div class="formule">CE = 0,18 + 1,4/6 + (0,3 + 0,08)/5 + 0,5/15 = 0,18 + 0,233 + 0,076 + 0,033 = 0,523</div>
-            <p>0,523 : on est au-dessus du repère. Le calcul de température s'impose.</p>
+            <p>0,523 : classe médiocre. Le calcul de température s'impose.</p>
             <div class="encart encart--outil">
               <p class="encart__titre">Le seuil trie, il ne chiffre pas</p>
-              <p>0,42 est un repère de dégrossissage, pas une règle. L'épaisseur, le bridage et la classe d'hydrogène du consommable pèsent aussi sur la décision.</p>
+              <p>L'échelle est indicative et non normative. L'épaisseur, le bridage et la classe d'hydrogène du consommable pèsent aussi sur la décision.</p>
             </div>
           </section>
 
@@ -304,7 +221,7 @@ Tp   = 350 × √(0,443 − 0,25) = 350 × √0,193 ≈ 154 °C</div>
             <p>Dix millimètres de plus, huit degrés de plus. L'épaisseur pèse, mais la composition pèse davantage. À 20 mm, un S355J0 demande 115 °C et un 42CrMo4 en demande 217.</p>
             <div class="encart encart--alerte">
               <p class="encart__titre">Quand les deux indicateurs divergent</p>
-              <p>Le S355J0 de la bibliothèque affiche un CE de 0,403, sous le repère de 0,42. Séférian lui donne pourtant 115 °C à 20 mm. Les deux indicateurs ne répondent pas à la même question : le premier trie, le second chiffre. Quand ils divergent, c'est le signal pour ouvrir la NF EN 1011-2, pas pour retenir le chiffre qui arrange.</p>
+              <p>Le S355J0 de la bibliothèque affiche un CE de 0,403, classé « bonne soudabilité ». Séférian lui donne pourtant 115 °C à 20 mm. Les deux indicateurs ne répondent pas à la même question : le premier trie, le second chiffre. Quand ils divergent, c'est le signal pour ouvrir la NF EN 1011-2, pas pour retenir le chiffre qui arrange.</p>
             </div>
           </section>
 
@@ -337,7 +254,7 @@ Tp   = 350 × √(0,443 − 0,25) = 350 × √0,193 ≈ 154 °C</div>
           <section id="questions" aria-labelledby="t-questions">
             <h2 id="t-questions">Questions fréquentes</h2>
             <h3>À partir de quel carbone équivalent faut-il préchauffer ?</h3>
-            <p>Le calculateur retient 0,42 % comme repère sur le CE de l'IIW. Au-dessus, le préchauffage doit être examiné. C'est un seuil de tri, pas une règle : l'épaisseur, le bridage et l'hydrogène comptent aussi.</p>
+            <p>Le calculateur range le CE de l'IIW sur une échelle indicative en cinq classes, de soudabilité excellente (sous 0,35) à médiocre (au-dessus de 0,50). Cette échelle trie, elle ne chiffre pas : l'épaisseur, le bridage et l'hydrogène comptent aussi.</p>
             <h3>Quelle différence entre Séférian et BWRA ?</h3>
             <p>Séférian calcule une température par formule, en corrigeant le carbone équivalent par l'épaisseur. BWRA lit la température dans une table, à partir d'un indice de soudabilité, de l'indice de sévérité thermique et du diamètre d'électrode. Le calculateur retient BWRA pour l'électrode enrobée quand l'enrobage est renseigné.</p>
             <h3>L'épaisseur change-t-elle la température de préchauffage ?</h3>

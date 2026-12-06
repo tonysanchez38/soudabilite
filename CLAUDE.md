@@ -397,6 +397,38 @@ catalogue, cet outil intègre en une interface unique :
       MIG/MAG ; Réglementation DMOS en ligne (cycle DMOS-P / PV-QMOS / DMOS,
       cinq voies ISO 15607, contenu ISO 15609-1, soudeur ISO 9606-1).
 
+39. **Lot 2 du 06/12/2026 : fiabilité, propreté du code, ergonomie, SEO** :
+    - **BWRA en soudure d'angle** : trois chemins de chaleur, la pièce la plus
+      épaisse compte deux fois dans le TSN (`epaisseursTSN`, `vue_analyse.js`).
+      S355K2 20 mm rutile : 138 °C en bout à bout, 175 °C en angle. Notes BWRA
+      rendues par i18n (`cas` neutre renvoyé par `tpBWRA`), dégourdissement
+      repéré par `data-degourdissement` pour le DMOS-P.
+    - **DMOS-P, magnétoscopie** : « non applicable » seulement si les deux bases
+      sont austénitiques ; en hétérogène, `obs_magneto_het` (ressuage conseillé,
+      magnétoscopie possible côté ferritique).
+    - **0,42 retiré** des guides de préchauffage FR / EN et des fiches nuances
+      (`generer.py`) au profit de l'échelle en cinq classes.
+    - **DeLong** : « N inconnu » quand la banque ne donne pas l'azote, au lieu
+      de recopier Schaeffler. Synthèse avec le nom des nuances.
+    - **Publication** : `.github/workflows/publication.yml` lance les tests puis
+      `outils/publication/construire.mjs` (esbuild) : JS et CSS minifiés sans
+      commentaires, HTML sans commentaires, JSON compacté, empreinte de contenu
+      `?v=` sur chaque appel local (fin des modules chargés deux fois). GitHub
+      Pages publie `_site`. Les `?v=` écrits à la main dans les sources restent
+      pour le travail en local, la construction les remplace.
+    - **Nettoyage** : `etat_dmos.js` et `selection_apport_carbone.js` supprimés ;
+      styles en ligne déplacés dans `guide.css`, `reglementation.css`,
+      `erreur.css` et `main.css` ; commentaires sans mention à la troisième
+      personne.
+    - **Ergonomie** : boutons sur `--bleu-action` #0369A1 (5,9:1), notes en
+      #8494AB (4,7:1) ; positions en codes ISO 6947 avec libellé sous les puces.
+    - **Bibliothèque** : détail de composition créé au clic, contenu pré-rendu
+      régénéré par `outils/prerendu_bibliotheque.mjs` (738 Ko → 104 Ko,
+      2 500 éléments au lieu de 15 000), procédés 111 et 141 seulement.
+    - **SEO** : descriptions à jour (5 apports, 303 apports affichés), aperçu
+      social des pages bibliothèque complété, Open Graph et JSON-LD Article
+      sur Réglementation DMOS.
+
 ## Séquence de construction — 11 étapes
 
 1. Fond et architecture (CLAUDE.md, arborescence, spec.md, data.json)

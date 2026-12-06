@@ -68,9 +68,8 @@ export function tpSeferian(ceqCompense) {
 }
 
 // Échelle indicative de soudabilité selon CE_IIW (non normative).
-// Source : Calcformula, « Carbon Equivalent Calculator », reprise par le
-// rapport Métallurgie du 05/12/2026 (R2 §3.1). Décision Tony du 06/12/2026 :
-// remplace l'ancien seuil unique 0,42, qu'aucune source ne donnait.
+// Source : Calcformula, « Carbon Equivalent Calculator ».
+// Elle remplace l'ancien seuil unique 0,42, qu'aucune source ne donnait.
 export const ECHELLE_CE_IIW = Object.freeze([
   { max: 0.35, cle: "excellente" },
   { max: 0.40, cle: "tres_bonne" },

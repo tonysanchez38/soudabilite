@@ -83,7 +83,7 @@ function ligneMetal(metal) {
   const cr = crEqSchaeffler(metal.composition);
   const ni = niEqSchaeffler(metal.composition);
   const tr = document.createElement("tr");
-  // Groupe ISO/TR 15608 en colonne (décision #38) ; « - » pour les apports.
+  // Groupe ISO/TR 15608 en colonne ; « - » pour les apports.
   const valeurs = [metal.designation, metal.groupe_iso_15608 ?? t("banque.non_applicable"), fmt(cr), fmt(ni)];
   const labels = [t("banque.col_designation"), t("banque.col_groupe_iso"), t("banque.col_creq"), t("banque.col_nieq")];
   valeurs.forEach((val, i) => {
@@ -93,13 +93,16 @@ function ligneMetal(metal) {
     tr.appendChild(td);
   });
 
-  const trDetail = ligneDetail(metal);
+  // Ligne de détail créée au premier clic : 470 nuances × 11 champs
+  // alourdissaient la page de plus de 10 000 éléments jamais ouverts.
+  let trDetail = null;
   const tdBouton = document.createElement("td");
   const bouton = document.createElement("button");
   bouton.type = "button";
   bouton.className = "btn-lien";
   bouton.textContent = t("banque.detail_ajouter");
   bouton.addEventListener("click", () => {
+    if (!trDetail) { trDetail = ligneDetail(metal); tr.after(trDetail); }
     const ouverture = trDetail.hidden;
     trDetail.hidden = !ouverture;
     bouton.textContent = t(ouverture ? "banque.detail_retirer" : "banque.detail_ajouter");
@@ -109,9 +112,7 @@ function ligneMetal(metal) {
 
   // Recherche insensible à la casse et aux espaces (« 304l » = « 304 L »).
   tr.dataset.recherche = cleRecherche(metal.designation);
-  const frag = document.createDocumentFragment();
-  frag.append(tr, trDetail);
-  return frag;
+  return tr;
 }
 
 function construireTable(corpsId, metaux) {

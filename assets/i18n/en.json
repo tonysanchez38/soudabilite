@@ -85,7 +85,7 @@
   },
   "banque": {
     "titre": "Reference materials database",
-    "note_indicative": "Typical compositions (middle of the range given by the standard, or a typical supplier value). They do not give the composition of a real heat. Use the material certificate (3.1 or 3.2) for a qualified file.",
+    "note_indicative": "Indicative compositions: typical supplier value or upper end of the standard range, a cautious choice for preheat. They do not replace the composition of a real heat: for a qualified file, use the material certificate (3.1 or 3.2).",
     "titre_base": "Base metals",
     "titre_apport": "Filler metals",
     "groupe_111": "111 - Covered electrode (MMA)",
@@ -514,7 +514,13 @@
     "verdict_titre": "In one sentence",
     "verdict_apport": "Recommended filler metal: {apport}, {verdict}.",
     "verdict_carbone": "Carbon steel on both sides: read the indicative preheat below.",
-    "verdict_rappel": "Preparation aid. The WPQR (EN ISO 15614-1) remains the deciding test."
+    "verdict_rappel": "Preparation aid. The WPQR (EN ISO 15614-1) remains the deciding test.",
+    "bwra_degourdissement": "warm-up only (outside the table, low index and TSN)",
+    "bwra_palier": "TSN {tsn}, index {indice}.",
+    "bwra_interpole": "Average of TSN {lo} ({vlo} °C) and TSN {hi} ({vhi} °C).",
+    "bwra_angle": "Fillet weld: three heat paths, the thicker part counts twice in the TSN.",
+    "delong_sans_n": "N unknown",
+    "delong_note": "DeLong adds 30 × %N to the Ni eq. The library has no nitrogen value for this grade: enter it in the manual composition (3.1 certificate) to get the DeLong value."
   },
   "footer": {
     "disclaimer": "Welding preparation aid. It does not replace a qualified WPS or a WPQR. The tool is being tested, updates are planned.",

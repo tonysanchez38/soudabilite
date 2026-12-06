@@ -85,7 +85,7 @@
   },
   "banque": {
     "titre": "Base de données des métaux de référence",
-    "note_indicative": "Compositions indicatives (milieu de fourchette normative ou valeur typique fournisseur) - ne garantissent pas la composition d'une coulée réelle. Se référer au certificat matière (3.1/3.2) pour un dossier qualifié.",
+    "note_indicative": "Compositions indicatives : valeur typique fournisseur ou haut de fourchette normative, choix prudent pour le préchauffage. Elles ne remplacent pas la composition d'une coulée réelle : pour un dossier qualifié, se référer au certificat matière (3.1 ou 3.2).",
     "titre_base": "Métaux de base",
     "titre_apport": "Métaux d'apport",
     "groupe_111": "111 - Électrode enrobée",
@@ -514,7 +514,13 @@
     "verdict_titre": "En une phrase",
     "verdict_apport": "Apport conseillé : {apport}, {verdict}.",
     "verdict_carbone": "Acier carbone des deux côtés : lisez le préchauffage indicatif ci-dessous.",
-    "verdict_rappel": "Aide à la préparation. La QMOS (NF EN ISO 15614-1) reste l'essai qui tranche."
+    "verdict_rappel": "Aide à la préparation. La QMOS (NF EN ISO 15614-1) reste l'essai qui tranche.",
+    "bwra_degourdissement": "dégourdissement (hors tableau, indice et TSN faibles)",
+    "bwra_palier": "TSN {tsn}, indice {indice}.",
+    "bwra_interpole": "Moyenne entre TSN {lo} ({vlo} °C) et TSN {hi} ({vhi} °C).",
+    "bwra_angle": "Soudure d'angle : trois chemins de chaleur, la pièce la plus épaisse compte deux fois dans le TSN.",
+    "delong_sans_n": "N inconnu",
+    "delong_note": "DeLong ajoute 30 × %N au Ni éq. La banque ne donne pas l'azote de cette nuance : saisissez-le en composition manuelle (certificat 3.1) pour obtenir la valeur DeLong."
   },
   "footer": {
     "disclaimer": "Aide à la préparation du DMOS. Ne se substitue ni à un DMOS qualifié ni à la QMOS. Outil en cours de test, des mises à jour sont prévues prochainement.",
@@ -698,7 +704,8 @@
       "obs_traction": "NF EN ISO 4136.",
       "obs_pliage": "NF EN ISO 5173.",
       "obs_pliage_het": "NF EN ISO 5173 (pliage longitudinal envisageable, joint hétérogène).",
-      "obs_autre": "Selon les exigences du code d'application et du coordinateur en soudage."
+      "obs_autre": "Selon les exigences du code d'application et du coordinateur en soudage.",
+      "obs_magneto_het": "Métal fondu austénitique, amagnétique : ressuage conseillé. NF EN ISO 17638 possible côté ferritique seulement."
     },
     "redacteur": "Rédacteur",
     "coordinateur": "Coordinateur en soudage (NF EN ISO 14731)",

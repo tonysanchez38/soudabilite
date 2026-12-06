@@ -408,7 +408,7 @@ const estInoxLike = (comp) => {
 };
 
 // --- Synthèses (alerte thermique, bandeau) --------------------------------------
-const estDegourdissement = (ligne) => new RegExp(L.note_degourdissement, "i").test(ligne.note || "");
+const estDegourdissement = (ligne) => ligne.degourdissement === true;
 
 function synthesePrechauffe(d) {
   const V = L.val;
