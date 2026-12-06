@@ -83,7 +83,10 @@ export function msWalkerGooch(comp) {
 export function niveauIdeal(crEq, niEq, zones, zoneS) {
   if (crEq <= 25) {
     const af = (zones || []).find((z) => z.id === "AF");
-    if (af && pointDansPolygone([crEq, niEq], af.polygone)) {
+    // Les bandes restent découpées par l'ancien contour A+F (domaine_bandes) :
+    // la frontière recalée sur l'iso 0 % ne les agrandit pas.
+    const domaine = af?.domaine_bandes || af?.polygone;
+    if (domaine && pointDansPolygone([crEq, niEq], domaine)) {
       const fer = ferriteSchaeffler(crEq, niEq);
       if (fer != null && fer >= 5 && fer <= 15) return "ideal";
       if (fer != null && fer >= 0 && fer <= 20) return "acceptable";

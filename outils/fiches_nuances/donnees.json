@@ -45,20 +45,20 @@
     "ni": 13.05
    },
    {
-    "designation": "TIG 309L (ER309L) - soudage hétérogène",
+    "designation": "INERTROD 309L Mo",
     "niveau": "acceptable",
-    "ideal": 87,
-    "ferrite": 8.2,
-    "cr": 22.67,
-    "ni": 13.77
+    "ideal": 65,
+    "ferrite": 16.6,
+    "cr": 24.71,
+    "ni": 12.96
    },
    {
-    "designation": "ALTIG 309L - EN ISO 14343 : W 23 12 L",
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
     "niveau": "acceptable",
-    "ideal": 81,
-    "ferrite": 8,
-    "cr": 22.59,
-    "ni": 13.77
+    "ideal": 58,
+    "ferrite": 7.3,
+    "cr": 20.87,
+    "ni": 12.41
    }
   ],
   "heteroAvec": "316L"
@@ -109,20 +109,20 @@
     "ni": 13.1
    },
    {
-    "designation": "TIG 309L (ER309L) - soudage hétérogène",
-    "niveau": "acceptable",
-    "ideal": 77,
-    "ferrite": 8,
-    "cr": 22.66,
-    "ni": 13.82
-   },
-   {
-    "designation": "ALTIG 309L - EN ISO 14343 : W 23 12 L",
+    "designation": "INERTROD 309L Mo",
     "niveau": "acceptable",
     "ideal": 71,
-    "ferrite": 7.8,
-    "cr": 22.57,
-    "ni": 13.82
+    "ferrite": 16.4,
+    "cr": 24.7,
+    "ni": 13.02
+   },
+   {
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "niveau": "acceptable",
+    "ideal": 52,
+    "ferrite": 7.1,
+    "cr": 20.85,
+    "ni": 12.46
    }
   ],
   "heteroAvec": "316L"
@@ -173,20 +173,20 @@
     "ni": 13.08
    },
    {
-    "designation": "TIG 309L (ER309L) - soudage hétérogène",
+    "designation": "INERTROD 309L Mo",
     "niveau": "acceptable",
-    "ideal": 84,
-    "ferrite": 8.1,
-    "cr": 22.68,
-    "ni": 13.8
+    "ideal": 68,
+    "ferrite": 16.5,
+    "cr": 24.72,
+    "ni": 13
    },
    {
-    "designation": "ALTIG 309L - EN ISO 14343 : W 23 12 L",
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
     "niveau": "acceptable",
-    "ideal": 77,
-    "ferrite": 7.9,
-    "cr": 22.6,
-    "ni": 13.8
+    "ideal": 55,
+    "ferrite": 7.3,
+    "cr": 20.88,
+    "ni": 12.44
    }
   ],
   "heteroAvec": "316L"
@@ -237,20 +237,20 @@
     "ni": 13.15
    },
    {
-    "designation": "TIG 309L (ER309L) - soudage hétérogène",
-    "niveau": "acceptable",
-    "ideal": 74,
-    "ferrite": 7.9,
-    "cr": 22.7,
-    "ni": 13.88
-   },
-   {
     "designation": "INERTROD 309L Mo",
     "niveau": "acceptable",
     "ideal": 74,
     "ferrite": 16.3,
     "cr": 24.74,
     "ni": 13.07
+   },
+   {
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "niveau": "acceptable",
+    "ideal": 48,
+    "ferrite": 7.1,
+    "cr": 20.89,
+    "ni": 12.52
    }
   ],
   "heteroAvec": "316L"
@@ -301,20 +301,20 @@
     "ni": 13.04
    },
    {
-    "designation": "TIG 309L (ER309L) - soudage hétérogène",
+    "designation": "INERTROD 309L Mo",
     "niveau": "acceptable",
-    "ideal": 84,
-    "ferrite": 8.2,
-    "cr": 22.66,
-    "ni": 13.76
+    "ideal": 68,
+    "ferrite": 16.6,
+    "cr": 24.7,
+    "ni": 12.95
    },
    {
-    "designation": "ALTIG 309L - EN ISO 14343 : W 23 12 L",
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
     "niveau": "acceptable",
-    "ideal": 81,
-    "ferrite": 8,
-    "cr": 22.57,
-    "ni": 13.76
+    "ideal": 58,
+    "ferrite": 7.3,
+    "cr": 20.85,
+    "ni": 12.4
    }
   ],
   "heteroAvec": "316L"
@@ -369,20 +369,20 @@
     "ni": 13.03
    },
    {
-    "designation": "TIG 309L (ER309L) - soudage hétérogène",
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
     "niveau": "acceptable",
-    "ideal": 90,
-    "ferrite": 8.3,
-    "cr": 22.69,
-    "ni": 13.75
+    "ideal": 65,
+    "ferrite": 7.4,
+    "cr": 20.88,
+    "ni": 12.39
    },
    {
-    "designation": "ALTIG 309L - EN ISO 14343 : W 23 12 L",
+    "designation": "INERTROD 309L Mo",
     "niveau": "acceptable",
-    "ideal": 87,
-    "ferrite": 8.1,
-    "cr": 22.6,
-    "ni": 13.75
+    "ideal": 61,
+    "ferrite": 16.7,
+    "cr": 24.73,
+    "ni": 12.94
    }
   ],
   "heteroAvec": "316L"
@@ -438,20 +438,20 @@
     "ni": 13.14
    },
    {
-    "designation": "TIG 309L (ER309L) - soudage hétérogène",
+    "designation": "INERTROD 309L Mo",
     "niveau": "acceptable",
-    "ideal": 81,
-    "ferrite": 8,
-    "cr": 22.72,
-    "ni": 13.86
+    "ideal": 71,
+    "ferrite": 16.4,
+    "cr": 24.76,
+    "ni": 13.05
    },
    {
-    "designation": "ALTIG 309L - EN ISO 14343 : W 23 12 L",
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
     "niveau": "acceptable",
-    "ideal": 74,
-    "ferrite": 7.8,
-    "cr": 22.64,
-    "ni": 13.86
+    "ideal": 55,
+    "ferrite": 7.2,
+    "cr": 20.91,
+    "ni": 12.5
    }
   ],
   "heteroAvec": "316L"
@@ -504,20 +504,20 @@
     "ni": 13.03
    },
    {
-    "designation": "TIG 309L (ER309L) - soudage hétérogène",
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
     "niveau": "acceptable",
-    "ideal": 94,
-    "ferrite": 8.3,
-    "cr": 22.71,
-    "ni": 13.75
+    "ideal": 65,
+    "ferrite": 7.5,
+    "cr": 20.9,
+    "ni": 12.39
    },
    {
-    "designation": "ALTIG 309L - EN ISO 14343 : W 23 12 L",
+    "designation": "INERTROD 309L Mo",
     "niveau": "acceptable",
-    "ideal": 87,
-    "ferrite": 8.1,
-    "cr": 22.62,
-    "ni": 13.75
+    "ideal": 61,
+    "ferrite": 16.8,
+    "cr": 24.75,
+    "ni": 12.95
    }
   ],
   "heteroAvec": "316L"
@@ -570,20 +570,20 @@
     "ni": 12.96
    },
    {
-    "designation": "ALTIG 309L - EN ISO 14343 : W 23 12 L",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 8.4,
-    "cr": 22.68,
-    "ni": 13.68
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "niveau": "acceptable",
+    "ideal": 84,
+    "ferrite": 7.9,
+    "cr": 20.96,
+    "ni": 12.32
    },
    {
-    "designation": "TIG 309L (ER309L) - soudage hétérogène",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 8.6,
-    "cr": 22.77,
-    "ni": 13.68
+    "designation": "INERTROD 309L Mo",
+    "niveau": "acceptable",
+    "ideal": 48,
+    "ferrite": 17.2,
+    "cr": 24.81,
+    "ni": 12.88
    }
   ],
   "heteroAvec": "316L"
@@ -608,27 +608,27 @@
   "type": "inox",
   "homo": [
    {
-    "designation": "SELECTARC 20/10MNB TIG (ER318)",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 9,
-    "cr": 22.5,
-    "ni": 13.33
-   },
-   {
-    "designation": "INERTROD 318",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 8.6,
-    "cr": 22.27,
-    "ni": 13.25
-   },
-   {
     "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
     "niveau": "ideal",
     "ideal": 100,
     "ferrite": 9.6,
     "cr": 22.12,
+    "ni": 12.78
+   },
+   {
+    "designation": "ALTIG 316L - EN ISO 14343 : W 19 12 3 L",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 7.7,
+    "cr": 21.31,
+    "ni": 12.7
+   },
+   {
+    "designation": "ALTIG 316L",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 7,
+    "cr": 21.14,
     "ni": 12.78
    }
   ],
@@ -642,20 +642,20 @@
     "ni": 12.91
    },
    {
-    "designation": "TIG 309L (ER309L) - soudage hétérogène",
+    "designation": "INERTROD 309L Mo",
     "niveau": "acceptable",
-    "ideal": 87,
-    "ferrite": 8.2,
-    "cr": 22.53,
-    "ni": 13.63
+    "ideal": 65,
+    "ferrite": 16.7,
+    "cr": 24.57,
+    "ni": 12.83
    },
    {
-    "designation": "ALTIG 309L - EN ISO 14343 : W 23 12 L",
-    "niveau": "acceptable",
-    "ideal": 81,
-    "ferrite": 8,
-    "cr": 22.45,
-    "ni": 13.63
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "niveau": "hors",
+    "ideal": 58,
+    "ferrite": 7.3,
+    "cr": 20.73,
+    "ni": 12.27
    }
   ],
   "heteroAvec": "S235JR"
@@ -680,28 +680,28 @@
   "type": "inox",
   "homo": [
    {
-    "designation": "SELECTARC 20/10MNB TIG (ER318)",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 9.1,
-    "cr": 22.49,
-    "ni": 13.25
-   },
-   {
-    "designation": "INERTROD 318",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 8.8,
-    "cr": 22.26,
-    "ni": 13.17
-   },
-   {
     "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
     "niveau": "ideal",
     "ideal": 100,
     "ferrite": 9.7,
     "cr": 22.11,
     "ni": 12.7
+   },
+   {
+    "designation": "SELECTARC INOX 16 TIG (ER316L)",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 7.8,
+    "cr": 21.53,
+    "ni": 12.87
+   },
+   {
+    "designation": "ALTIG 316L - EN ISO 14343 : W 19 12 3 L",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 7.9,
+    "cr": 21.3,
+    "ni": 12.61
    }
   ],
   "hetero": [
@@ -714,20 +714,20 @@
     "ni": 12.87
    },
    {
-    "designation": "TIG 309L (ER309L) - soudage hétérogène",
+    "designation": "INERTROD 309L Mo",
     "niveau": "acceptable",
-    "ideal": 90,
-    "ferrite": 8.3,
-    "cr": 22.53,
-    "ni": 13.59
+    "ideal": 61,
+    "ferrite": 16.8,
+    "cr": 24.57,
+    "ni": 12.79
    },
    {
-    "designation": "ALTIG 309L - EN ISO 14343 : W 23 12 L",
+    "designation": "INERTROD 318",
     "niveau": "acceptable",
-    "ideal": 84,
-    "ferrite": 8.1,
-    "cr": 22.44,
-    "ni": 13.59
+    "ideal": 39,
+    "ferrite": 6.4,
+    "cr": 20.87,
+    "ni": 12.7
    }
   ],
   "heteroAvec": "S235JR"
@@ -753,39 +753,31 @@
   "type": "inox",
   "homo": [
    {
-    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "designation": "SELECTARC 20/10S TIG (ER308LSi)",
     "niveau": "ideal",
     "ideal": 100,
-    "ferrite": 8.4,
-    "cr": 22.3,
-    "ni": 13.35
+    "ferrite": 9.6,
+    "cr": 21.28,
+    "ni": 12.03
    },
    {
-    "designation": "INERTROD 318",
+    "designation": "SELECTARC INOX 8 TIG (ER308L)",
     "niveau": "ideal",
     "ideal": 100,
-    "ferrite": 7.5,
-    "cr": 22.45,
-    "ni": 13.82
+    "ferrite": 8,
+    "cr": 20.5,
+    "ni": 11.86
    },
    {
-    "designation": "SELECTARC 20/10MNB TIG (ER318)",
+    "designation": "ALTIG 308L - EN ISO 14343 : W 19 9 L",
     "niveau": "ideal",
     "ideal": 100,
-    "ferrite": 7.9,
-    "cr": 22.68,
-    "ni": 13.9
+    "ferrite": 9.1,
+    "cr": 20.56,
+    "ni": 11.56
    }
   ],
   "hetero": [
-   {
-    "designation": "INERTROD 309L Si",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 10.8,
-    "cr": 23.05,
-    "ni": 13.2
-   },
    {
     "designation": "INERTROD 309L Mo",
     "niveau": "acceptable",
@@ -795,12 +787,20 @@
     "ni": 13.11
    },
    {
-    "designation": "TIG 309L (ER309L) - soudage hétérogène",
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
     "niveau": "acceptable",
+    "ideal": 39,
+    "ferrite": 6.7,
+    "cr": 20.82,
+    "ni": 12.56
+   },
+   {
+    "designation": "INERTROD 309L Si",
+    "niveau": "hors",
     "ideal": 65,
-    "ferrite": 7.7,
-    "cr": 22.62,
-    "ni": 13.92
+    "ferrite": 10.8,
+    "cr": 23.05,
+    "ni": 13.2
    }
   ],
   "heteroAvec": "S235JR"
@@ -826,28 +826,28 @@
   "type": "inox",
   "homo": [
    {
-    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "designation": "SELECTARC 20/10S TIG (ER308LSi)",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 11,
+    "cr": 21.38,
+    "ni": 11.73
+   },
+   {
+    "designation": "SELECTARC 20/10NBS TIG (ER347Si)",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 9.8,
+    "cr": 21.13,
+    "ni": 11.82
+   },
+   {
+    "designation": "ALTIG 347 - EN ISO 14343 : W 19 9 Nb Si",
     "niveau": "ideal",
     "ideal": 100,
     "ferrite": 9.5,
-    "cr": 22.4,
-    "ni": 13.05
-   },
-   {
-    "designation": "INERTROD 318",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 8.6,
-    "cr": 22.55,
-    "ni": 13.52
-   },
-   {
-    "designation": "INERTROD 316L - EN 12072 : W 19 12 3 L",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 7.8,
-    "cr": 22.25,
-    "ni": 13.52
+    "cr": 20.96,
+    "ni": 11.77
    }
   ],
   "hetero": [
@@ -860,20 +860,20 @@
     "ni": 13.05
    },
    {
-    "designation": "TIG 309L (ER309L) - soudage hétérogène",
+    "designation": "INERTROD 309L Mo",
     "niveau": "acceptable",
-    "ideal": 87,
-    "ferrite": 8.2,
-    "cr": 22.67,
-    "ni": 13.77
+    "ideal": 65,
+    "ferrite": 16.6,
+    "cr": 24.71,
+    "ni": 12.96
    },
    {
-    "designation": "ALTIG 309L - EN ISO 14343 : W 23 12 L",
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
     "niveau": "acceptable",
-    "ideal": 81,
-    "ferrite": 8,
-    "cr": 22.59,
-    "ni": 13.77
+    "ideal": 58,
+    "ferrite": 7.3,
+    "cr": 20.87,
+    "ni": 12.41
    }
   ],
   "heteroAvec": "S235JR"
@@ -900,28 +900,28 @@
   "type": "inox",
   "homo": [
    {
-    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "designation": "SELECTARC 20/10S TIG (ER308LSi)",
     "niveau": "ideal",
     "ideal": 100,
-    "ferrite": 9,
-    "cr": 22.44,
-    "ni": 13.27
+    "ferrite": 10.2,
+    "cr": 21.42,
+    "ni": 11.96
    },
    {
-    "designation": "INERTROD 318",
+    "designation": "SELECTARC 20/10NBS TIG (ER347Si)",
     "niveau": "ideal",
     "ideal": 100,
-    "ferrite": 8,
-    "cr": 22.59,
-    "ni": 13.74
+    "ferrite": 9.3,
+    "cr": 21.16,
+    "ni": 12.04
    },
    {
-    "designation": "INERTROD 316L - EN 12072 : W 19 12 3 L",
+    "designation": "ALTIG 347 - EN ISO 14343 : W 19 9 Nb Si",
     "niveau": "ideal",
     "ideal": 100,
-    "ferrite": 7.3,
-    "cr": 22.29,
-    "ni": 13.74
+    "ferrite": 8.9,
+    "cr": 20.99,
+    "ni": 12
    }
   ],
   "hetero": [
@@ -934,20 +934,20 @@
     "ni": 13.16
    },
    {
-    "designation": "TIG 309L (ER309L) - soudage hétérogène",
-    "niveau": "acceptable",
-    "ideal": 74,
-    "ferrite": 7.9,
-    "cr": 22.69,
-    "ni": 13.88
-   },
-   {
     "designation": "INERTROD 309L Mo",
     "niveau": "acceptable",
     "ideal": 74,
     "ferrite": 16.3,
     "cr": 24.73,
     "ni": 13.07
+   },
+   {
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "niveau": "acceptable",
+    "ideal": 48,
+    "ferrite": 7,
+    "cr": 20.89,
+    "ni": 12.52
    }
   ],
   "heteroAvec": "S235JR"
@@ -973,28 +973,28 @@
   "type": "inox",
   "homo": [
    {
-    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "designation": "SELECTARC 20/10S TIG (ER308LSi)",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 10.5,
+    "cr": 21.23,
+    "ni": 11.73
+   },
+   {
+    "designation": "SELECTARC 20/10NBS TIG (ER347Si)",
+    "niveau": "ideal",
+    "ideal": 100,
+    "ferrite": 9.4,
+    "cr": 20.98,
+    "ni": 11.82
+   },
+   {
+    "designation": "ALTIG 347 - EN ISO 14343 : W 19 9 Nb Si",
     "niveau": "ideal",
     "ideal": 100,
     "ferrite": 9.1,
-    "cr": 22.25,
-    "ni": 13.05
-   },
-   {
-    "designation": "INERTROD 318",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 8.2,
-    "cr": 22.4,
-    "ni": 13.52
-   },
-   {
-    "designation": "SELECTARC 20/10MNB TIG (ER318)",
-    "niveau": "ideal",
-    "ideal": 100,
-    "ferrite": 8.5,
-    "cr": 22.63,
-    "ni": 13.6
+    "cr": 20.81,
+    "ni": 11.77
    }
   ],
   "hetero": [
@@ -1007,20 +1007,20 @@
     "ni": 13.05
    },
    {
-    "designation": "TIG 309L (ER309L) - soudage hétérogène",
-    "niveau": "acceptable",
-    "ideal": 77,
-    "ferrite": 8,
-    "cr": 22.6,
-    "ni": 13.77
-   },
-   {
-    "designation": "ALTIG 309L - EN ISO 14343 : W 23 12 L",
+    "designation": "INERTROD 309L Mo",
     "niveau": "acceptable",
     "ideal": 71,
-    "ferrite": 7.8,
-    "cr": 22.51,
-    "ni": 13.77
+    "ferrite": 16.4,
+    "cr": 24.64,
+    "ni": 12.96
+   },
+   {
+    "designation": "ALTIG 318 - EN ISO 14343 : W 19 12 3 Nb",
+    "niveau": "acceptable",
+    "ideal": 52,
+    "ferrite": 7.1,
+    "cr": 20.79,
+    "ni": 12.41
    }
   ],
   "heteroAvec": "S235JR"

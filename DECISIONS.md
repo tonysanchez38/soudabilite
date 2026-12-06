@@ -318,6 +318,11 @@ catalogue, cet outil intègre en une interface unique :
       (0-20 %) toujours découpées par la zone AF et Cr_eq ≤ 25. Fiches
       nuances régénérées. Écart restant connu, non traité : l'iso 80 %
       passe dans la zone F au-delà de Cr_eq 31 environ.
+    - **Correctif du 06/12/2026 (Tony : « zones idéale et acceptable bien trop
+      augmentées »)** : les bandes restent découpées par l'ancien contour A+F
+      (`AF.domaine_bandes`), utilisé par `niveauIdeal` et par le rendu SVG.
+      Elles retrouvent leur taille d'origine ; seule la frontière tracée suit
+      l'iso 0 %. 309L sur S235 + 304L : toujours idéal sur 15 à 30 %.
     - **DMOS-P, contrôles** : plus aucune case « OUI » automatique. Les huit
       contrôles sortent vides (`oui: null`, `regleControles`), le coordinateur
       décide sur papier. Les observations ne gardent que la référence de
