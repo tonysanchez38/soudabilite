@@ -376,9 +376,10 @@ catalogue, cet outil intègre en une interface unique :
       Elles retrouvent leur taille d'origine ; seule la frontière tracée suit
       l'iso 0 %. 309L sur S235 + 304L : toujours idéal sur 15 à 30 %.
       Ajout du même jour : la pointe haute du corridor de sécurité, qui dépasse
-      l'ancien contour, fait partie du domaine des bandes (union ancien
-      contour + corridor, limitée à la zone A+F actuelle) et prend la couleur
-      de sa ferrite (idéale vers 7 %).
+      l'ancien contour, fait partie du domaine des bandes et prend la couleur
+      de sa ferrite (idéale vers 7 %). Le bord haut du domaine est arrondi
+      (spline échantillonnée dans `domaine_bandes`, de Cr_eq 18 à 26), sans
+      angle vif ; verdict et dessin lisent le même polygone.
     - **DMOS-P, contrôles** : plus aucune case « OUI » automatique. Les huit
       contrôles sortent vides (`oui: null`, `regleControles`), le coordinateur
       décide sur papier. Les observations ne gardent que la référence de
