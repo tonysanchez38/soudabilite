@@ -26,7 +26,8 @@
       ]
     },
     "construction": "A: alpha+[36,28]+[0,28] | AM: alpha[0..5]+rev(beta2)[1..]+rev(beta)[1..] | M: beta+rev(gamma)[1..]+[0,0] | MF: gamma+delta[1..]+zeta[1..] | AMF: rev(beta2)+delta[1..]+rev(eps)[1..] | AF: alpha[5..]+[36,17]+rev(eta)[1..]+rev(eps)[1..] | F: eta+[36,0]+[24,0]",
-    "frontiere_A_AF_2026_12_06": "Décision #38 (Tony, 06/12/2026) : au-delà de Cr_eq 18, la frontière A / A+F suit l'iso-ferrite 0 % (iso_ferrite_schaeffler.js). Par définition du diagramme, la limite de la zone austénitique est la ligne 0 % de ferrite. L'ancien tracé passait jusqu'à 3,5 points de Ni_eq sous cette ligne et classait « austénite pure » des points estimés à 5-10 % de ferrite (ex. dépôt 309L typique). Cible ferrite du rapport Métallurgie (05/12/2026) : 3 à 15 FN."
+    "frontiere_A_AF_2026_12_06": "Décision #38 (Tony, 06/12/2026) : au-delà de Cr_eq 18, la frontière A / A+F suit l'iso-ferrite 0 % (iso_ferrite_schaeffler.js). Par définition du diagramme, la limite de la zone austénitique est la ligne 0 % de ferrite. L'ancien tracé passait jusqu'à 3,5 points de Ni_eq sous cette ligne et classait « austénite pure » des points estimés à 5-10 % de ferrite (ex. dépôt 309L typique). Cible ferrite du rapport Métallurgie (05/12/2026) : 3 à 15 FN.",
+    "domaine_bandes_2026_12_06": "Les bandes idéale (5-15 %) et acceptable (0-20 %) sont découpées par AF.domaine_bandes, l'ancien contour A+F, et non par la frontière A / A+F recalée sur l'iso-ferrite 0 %. Les bandes gardent leur taille d'origine ; seule la limite de zone tracée change."
   },
   "frontieres": {
     "alpha": [
@@ -420,6 +421,56 @@
         [
           36,
           28
+        ],
+        [
+          36,
+          17
+        ],
+        [
+          33,
+          13
+        ],
+        [
+          30,
+          9
+        ],
+        [
+          27,
+          6
+        ],
+        [
+          25,
+          8
+        ],
+        [
+          22,
+          10.5
+        ]
+      ],
+      "domaine_bandes": [
+        [
+          18,
+          12
+        ],
+        [
+          22,
+          13
+        ],
+        [
+          26,
+          15
+        ],
+        [
+          29,
+          17.5
+        ],
+        [
+          32,
+          20.5
+        ],
+        [
+          36,
+          24
         ],
         [
           36,

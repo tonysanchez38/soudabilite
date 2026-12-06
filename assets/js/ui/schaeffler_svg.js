@@ -201,7 +201,8 @@ export function creerDiagramme(svg, zones, fenetre, options = {}) {
 
   const zoneAF = zones.zones.find((z) => z.id === "AF");
   const clipAF = el("clipPath", { id: `clip-af-${idSvg}` });
-  if (zoneAF) clipAF.appendChild(el("polygon", { points: pts(zoneAF.polygone) }));
+  // Découpe des bandes : ancien contour A+F, pour garder leur taille d'origine.
+  if (zoneAF) clipAF.appendChild(el("polygon", { points: pts(zoneAF.domaine_bandes || zoneAF.polygone) }));
   defs.appendChild(clipAF);
 
   const crWallX = Math.min(Math.max(X(25), padL), padL + plotW);
