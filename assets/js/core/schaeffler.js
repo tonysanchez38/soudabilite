@@ -105,6 +105,15 @@ export function verdictSchaeffler(crEq, niEq, comp, zones, zoneS) {
   // Les zones validées par Tony ne portent pas d'alerte de fissuration.
   // Hors de ces zones, le type de risque vient de la zone métallurgique,
   // sans extrapoler la ferrite ni utiliser Ms comme verdict autonome.
+  // Décision #37 (Tony, 06/12/2026) : vigilance sous 5 % de ferrite en zone
+  // acceptable. Le rapport Métallurgie (05/12/2026, §3.2) classe le mode de
+  // solidification AF (< 3 FN) en sensibilité élevée à la fissuration à
+  // chaud et vise 3 à 15 FN. Le niveau et le classement restent inchangés :
+  // seule une ligne de vigilance s'ajoute au verdict.
+  if (niveau === "acceptable") {
+    const fer = ferriteSchaeffler(crEq, niEq);
+    if (fer != null && fer < 5) risques.push("vigilance_chaud");
+  }
   if (["ideal", "acceptable", "zone_s"].includes(niveau)) return { niveau, risques };
   if (zone === "A") risques.push("austenite_pure");
   if (["AM", "M", "MF", "AMF"].includes(zone)) risques.push("martensite");

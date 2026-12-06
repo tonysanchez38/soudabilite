@@ -37,8 +37,15 @@ assert.match(traductions.analyse.heterogene_note, /Le préchauffage n'est pas ca
 const zoneAMF = zones.zones.find((zone) => zone.id === "AMF");
 assert.equal(zoneAMF?.couleur, "#94A3B8");
 
-// Les étiquettes passent désormais par l'i18n (tr(clé, repli français)).
-for (const etiquette of ["Métal A", "Métal B", "Dilution", "Métal d'apport"]) {
+// Les étiquettes passent par l'i18n (tr(clé, repli français)). Métal A / B :
+// nom court de la nuance, libellé i18n en repli (décision #37).
+for (const etiquette of ["Métal A", "Métal B"]) {
+  assert.ok(
+    new RegExp(`etiquette: nomCourt\\([AB], tr\\("analyse\\.[a-zA-Z_]+", "${etiquette}"\\)\\)`).test(vue),
+    `Étiquette nuance manquante : ${etiquette}`,
+  );
+}
+for (const etiquette of ["Dilution", "Métal d'apport"]) {
   assert.ok(
     new RegExp(`etiquette: tr\\("analyse\\.[a-zA-Z_]+", "${etiquette}"\\)`).test(vue),
     `Étiquette dynamique manquante : ${etiquette}`,
@@ -48,9 +55,9 @@ assert.match(rendu, /AF: \[31\.0, 17\.2\]/);
 assert.match(rendu, /meilleureAncreBande\(15, 20\), tr\("analyse\.diag_label_acceptable", "ACCEPTABLE"\)/);
 assert.match(rendu, /lignes: tr\("analyse\.diag_label_corridor", "CORRIDOR\|DE SÉCURITÉ"\)/);
 assert.match(rendu, /\[10, 15, 20\]\.includes\(pct\)/);
-assert.match(parametres, /vue_analyse\.js\?v=20261126-dmos-p/);
+assert.match(parametres, /vue_analyse\.js\?v=20261206-lot0/);
 assert.match(parametres, /core\/energie\.js\?v=20260824-energie-diagramme-2/);
-assert.match(page, /parametres\.js\?v=20261126-dmos-p/);
+assert.match(page, /parametres\.js\?v=20261206-lot0/);
 // La carte des zones a quitté la page d'analyse pour le guide métallurgique.
 const guide = await readFile(new URL("guide-metallurgique.html", racine), "utf8");
 assert.match(guide, /<section id="zones-metallurgiques"/);

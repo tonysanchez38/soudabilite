@@ -28,8 +28,34 @@ export function creerCombobox(selectEl, items, { placeholder = "" } = {}) {
     searchPlaceholderValue: placeholder,
     noResultsText: tr("parametres.combo_aucun_resultat", "Aucun résultat"),
     noChoicesText: tr("parametres.combo_aucune_option", "Aucune option"),
+    // Recherche aussi dans la désignation compactée et les alias
+    // (décision #37) : « 304L » retrouve « 304 L    (X 2 Cr Ni 19-11) ».
+    searchFields: ["label", "customProperties.recherche"],
+    fuseOptions: { threshold: 0.25, ignoreLocation: true },
   });
+  // Les propriétés de recherche (alias) ne passent pas par le <select>
+  // natif : on recharge les choix en objets, groupes conservés.
+  if (items.some((it) => it.recherche || it.groupeLabel)) chargerChoixRiches(instance, items, placeholder);
   return instance;
+}
+
+function chargerChoixRiches(instance, items, placeholder) {
+  const versChoix = (it) => ({
+    value: it.value, label: it.label,
+    customProperties: { recherche: it.recherche || "" },
+  });
+  const groupes = [];
+  for (const it of items) {
+    const nom = it.groupeLabel || "";
+    let g = groupes.at(-1);
+    if (!g || g.label !== nom) { g = { label: nom, id: groupes.length + 1, disabled: false, choices: [] }; groupes.push(g); }
+    g.choices.push(versChoix(it));
+  }
+  instance.clearStore();
+  if (placeholder) {
+    instance.setChoices([{ value: "", label: placeholder, placeholder: true, disabled: true, selected: true }], "value", "label", false);
+  }
+  instance.setChoices(groupes, "value", "label", false);
 }
 
 // Remplit un <select> natif (utilisé aussi comme repli).
@@ -43,11 +69,25 @@ function remplirSelectNatif(selectEl, items, placeholder) {
     opt.selected = true;
     selectEl.appendChild(opt);
   }
+  // Regroupement optionnel (optgroup) : nuances courantes puis autres.
+  let groupe = null;
+  let groupeLabel = null;
   for (const it of items) {
     const opt = document.createElement("option");
     opt.value = it.value;
     opt.textContent = it.label;
-    selectEl.appendChild(opt);
+    if (it.recherche) opt.dataset.customProperties = JSON.stringify({ recherche: it.recherche });
+    if (it.groupeLabel) {
+      if (it.groupeLabel !== groupeLabel) {
+        groupe = document.createElement("optgroup");
+        groupe.label = it.groupeLabel;
+        groupeLabel = it.groupeLabel;
+        selectEl.appendChild(groupe);
+      }
+      groupe.appendChild(opt);
+    } else {
+      selectEl.appendChild(opt);
+    }
   }
 }
 

@@ -70,14 +70,41 @@ export function candidatsTungstene(electrodes, { intensite, matiere, polarite } 
 // lanthané aux moyens/forts ; diamètre contraint par la plage de la banque.
 export function recommanderTungstene(electrodes, contexte = {}) {
   const candidats = candidatsTungstene(electrodes, contexte);
+  // Décision #37 (Tony, 06/12/2026) : priorité au tungstène lanthané WL20
+  // (bleu), Ø1,6 jusqu'à 3 mm d'épaisseur, Ø2,0 au-delà. Retenu tant que
+  // l'intensité ne dépasse pas le haut de sa plage (banque) ; en dessous du
+  // bas de plage, l'arc reste exploitable en pratique d'atelier.
+  const e = Number(contexte.epaisseur);
+  const i = Number(contexte.intensite);
+  if (Number.isFinite(e) && e > 0 && Number.isFinite(i)) {
+    const cible = e <= 3 ? 1.6 : 2.0;
+    const wl20 = (electrodes || []).find((el) =>
+      String(el.designation || "").toUpperCase().startsWith("WL20") && Number(el.diametre_mm) === cible);
+    const plage = String(wl20?.plage_courant_A || "").match(/([0-9.]+)\s*-\s*([0-9.]+)/);
+    if (wl20 && plage && i <= Number(plage[2])) return wl20;
+  }
   if (candidats.length === 0) return null;
   const preferences = Number(contexte.intensite) <= 150
-    ? ["WC20", "WL20", "WL15", "WR"]
+    ? ["WL20", "WC20", "WL15", "WR"]
     : ["WL20", "WL15", "WR", "WC20"];
-  const rangType = (e) => {
-    const designation = String(e.designation || "").toUpperCase();
+  const rangType = (el) => {
+    const designation = String(el.designation || "").toUpperCase();
     const rang = preferences.findIndex((type) => designation.startsWith(type));
     return rang < 0 ? preferences.length : rang;
   };
   return [...candidats].sort((a, b) => rangType(a) - rangType(b) || a.diametre_mm - b.diametre_mm)[0];
+}
+
+// Diamètre d'électrode enrobée conseillé selon l'épaisseur la plus mince
+// de l'assemblage. Règle de pratique d'atelier (décision #37, Tony,
+// 06/12/2026), non normative et modifiable par l'utilisateur :
+// e ≤ 2 mm : 2,0 ; e ≤ 3 : 2,5 ; e ≤ 6 : 3,2 ; e ≤ 12 : 4,0 ; au-delà : 5,0.
+export function diametreEEConseille(epaisseur) {
+  const e = Number(epaisseur);
+  if (!Number.isFinite(e) || e <= 0) return null;
+  if (e <= 2) return 2.0;
+  if (e <= 3) return 2.5;
+  if (e <= 6) return 3.2;
+  if (e <= 12) return 4.0;
+  return 5.0;
 }

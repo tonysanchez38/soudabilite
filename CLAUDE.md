@@ -151,6 +151,9 @@ catalogue, cet outil intègre en une interface unique :
     `core/selection_apport.js`) — seule la liste de *candidats* apport est
     filtrée. À réactiver en repassant le flag à `true` une fois les iso-FN
     digitalisées.
+    *Mise à jour du 06/12/2026 : `DUPLEX_VISIBLE` et `core/famille_alliage.js`
+    n'existent plus dans le code. La détection duplex passe par `estDuplex()`
+    (`core/perimetre.js`) et bloque le classement (décisions #31 et #34).*
 30. **Risque fissuration à chaud sous 5 % de ferrite, même hors zone A** :
     `verdictSchaeffler()` (`core/schaeffler.js`) ajoute le risque
     `austenite_pure` dès que le % ferrite estimé passe sous 5 % (borne
@@ -321,6 +324,40 @@ catalogue, cet outil intègre en une interface unique :
     Correctif associé : l'événement `change` des champs numériques ne relance
     plus `recalculer()` (déjà fait à chaque frappe) ; il redessinait le
     tableau des apports sous le pointeur et faisait perdre le premier clic.
+
+37. **Lot 0 de l'audit du 05/12/2026 et arbitrages de Tony du 06/12/2026** :
+    - **Table BWRA à bornes jointives** (`core/bwra.js`, `indiceSoudabilite`) :
+      une valeur entre deux paliers prend le palier supérieur. Avant, elle
+      recevait l'indice A (S355 K2 en rutile, 20 mm : 25 °C au lieu de 138 °C).
+      Interpolation entre deux TSN : moyenne conservée (choix de Tony).
+    - **Préchauffage** : méthodes BWRA / Séférian conservées, sans méthode B
+      EN 1011-2 pour l'instant (« au plus simple et cohérent »). Mention
+      `analyse.prechauffe_indicatif` sous la carte. Message BWRA corrigé :
+      la méthode se choisit selon l'enrobage, pas selon une classe d'hydrogène.
+    - **Seuil CE_IIW 0,42 remplacé** par une échelle indicative non normative
+      en 5 classes (`ECHELLE_CE_IIW`, `carbone_eq.js`, source Calcformula via
+      le rapport Métallurgie). CE affiché à 2 décimales, une ligne si A = B.
+    - **Vigilance fissuration à chaud** sous 5 % de ferrite en zone acceptable
+      (`vigilance_chaud`, `verdictSchaeffler`). Niveau et classement des
+      apports inchangés : ligne de vigilance seulement. Amende #34 sur ce point.
+    - **Procédés** : MIG/MAG (131/135) retirés temporairement de la liste ;
+      TIG en premier et par défaut. Tungstène WL20 (bleu) prioritaire,
+      Ø1,6 jusqu'à 3 mm, Ø2,0 au-delà (`recommanderTungstene`). Électrode
+      enrobée : rutile par défaut, diamètre selon l'épaisseur la plus mince
+      (`diametreEEConseille`, règle de pratique : ≤ 2 mm 2,0 ; ≤ 3 : 2,5 ;
+      ≤ 6 : 3,2 ; ≤ 12 : 4,0 ; au-delà 5,0). Le tableau BWRA garde son propre
+      diamètre (3,2 mm par défaut, passe de racine, cas le plus exigeant).
+    - **Nuances** : groupe « Les plus utilisées » en tête (S235, S275, S355,
+      P235GH, P265GH, P295GH, P355N, 304L, 316L) ; recherche insensible aux
+      espaces avec alias (304L, 1.4307, S355K2...).
+    - **Diagramme** : seuls changent les libellés des points et de la
+      légende (nom court de la nuance au lieu de « Métal A / B »). Tracé,
+      zones, bandes et classement inchangés.
+    - **DMOS-P** : 1 à 3 passes.
+    - Dilution MIG/MAG : le rapport Métallurgie (15 à 30 %) fera foi quand le
+      procédé reviendra. Mentions légales : plus tard. Niveau Expertise et
+      périmètre CODAP / DESP / aluminium : reportés (mise en ligne 2027).
+    Tests : `tests/thermique.test.mjs`.
 
 ## Séquence de construction — 11 étapes
 
