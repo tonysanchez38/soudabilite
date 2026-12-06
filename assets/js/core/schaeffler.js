@@ -83,10 +83,14 @@ export function msWalkerGooch(comp) {
 export function niveauIdeal(crEq, niEq, zones, zoneS) {
   if (crEq <= 25) {
     const af = (zones || []).find((z) => z.id === "AF");
-    // Les bandes restent découpées par l'ancien contour A+F (domaine_bandes) :
-    // la frontière recalée sur l'iso 0 % ne les agrandit pas.
+    // Domaine des bandes : ancien contour A+F (domaine_bandes), plus le
+    // corridor de sécurité dont la pointe haute le dépasse, le tout dans la
+    // zone A+F actuelle. Même découpage que le rendu (schaeffler_svg.js).
+    const p = [crEq, niEq];
     const domaine = af?.domaine_bandes || af?.polygone;
-    if (domaine && pointDansPolygone([crEq, niEq], domaine)) {
+    const dansDomaine = domaine && (pointDansPolygone(p, domaine)
+      || (zoneS && pointDansPolygone(p, zoneS) && pointDansPolygone(p, af.polygone)));
+    if (dansDomaine) {
       const fer = ferriteSchaeffler(crEq, niEq);
       if (fer != null && fer >= 5 && fer <= 15) return "ideal";
       if (fer != null && fer >= 0 && fer <= 20) return "acceptable";

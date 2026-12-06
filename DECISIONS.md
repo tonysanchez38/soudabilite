@@ -323,6 +323,10 @@ catalogue, cet outil intègre en une interface unique :
       (`AF.domaine_bandes`), utilisé par `niveauIdeal` et par le rendu SVG.
       Elles retrouvent leur taille d'origine ; seule la frontière tracée suit
       l'iso 0 %. 309L sur S235 + 304L : toujours idéal sur 15 à 30 %.
+      Ajout du même jour : la pointe haute du corridor de sécurité, qui dépasse
+      l'ancien contour, fait partie du domaine des bandes (union ancien
+      contour + corridor, limitée à la zone A+F actuelle) et prend la couleur
+      de sa ferrite (idéale vers 7 %).
     - **DMOS-P, contrôles** : plus aucune case « OUI » automatique. Les huit
       contrôles sortent vides (`oui: null`, `regleControles`), le coordinateur
       décide sur papier. Les observations ne gardent que la référence de
