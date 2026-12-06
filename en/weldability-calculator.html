@@ -52,7 +52,7 @@
     ></script>
     <link rel="preload" href="/assets/i18n/fr.json" as="fetch" crossorigin="anonymous" />
     <link rel="preload" href="/assets/css/main.css?v=20261126-dmos-p" as="style" />
-    <script type="module" src="/assets/js/parametres.js?v=20261126-dmos-p4"></script>
+    <script type="module" src="/assets/js/parametres.js?v=20261206-lot0"></script>
     
     <!-- Navigation : libelles en dur (pas de data-i18n) pour qu'ils
          s'affichent sans dependre du chargement de fr.json. -->
@@ -313,6 +313,7 @@
               <!-- Une seule méthode de préchauffe visible à la fois -
                    choisirMethodePreachauffe() (core/prechauffe.js). -->
               <p class="note" data-methode-message></p>
+              <p class="note" data-i18n="analyse.prechauffe_indicatif">Indicative method: check against EN 1011-2 before drafting any WPS.</p>
 
               <div data-methode-bloc="seferian">
                 <h3 class="bloc__soustitre" data-i18n="analyse.prechauffe_seferian_titre">Preheat - Seferian</h3>
@@ -369,8 +370,8 @@
                 <svg id="schaeffler" class="schaeffler-svg" role="img" aria-label="Diagramme de Schaeffler"></svg>
               </div>
               <ul class="legende">
-                <li><span class="legende__pastille lg-a"></span><span data-i18n="analyse.leg_a">Metal A</span></li>
-                <li><span class="legende__pastille lg-b"></span><span data-i18n="analyse.leg_b">Metal B</span></li>
+                <li><span class="legende__pastille lg-a"></span><span data-i18n="analyse.leg_a" data-legende-metal="a">Metal A</span></li>
+                <li><span class="legende__pastille lg-b"></span><span data-i18n="analyse.leg_b" data-legende-metal="b">Metal B</span></li>
                 <li><span class="legende__pastille legende__pastille--carre lg-d"></span><span data-i18n="analyse.leg_dmelange">Dilution A+B</span></li>
                 <li><span class="legende__pastille lg-c"></span><span data-i18n="analyse.leg_c">Filler metal</span></li>
                 <li><span class="legende__pastille legende__pastille--triangle lg-j"></span><span data-i18n="analyse.leg_joint">Joint</span></li>
@@ -411,7 +412,7 @@
                  après lecture du diagramme, avant comparaison des apports. -->
             <div class="pdf-action">
               <label class="pdf-action__passes" for="dmosp-passes"><span data-i18n="dmosp.passes_label">Number of passes on the pWPS</span>
-                <select id="dmosp-passes"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+                <select id="dmosp-passes"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select>
               </label>
               <button type="button" id="btn-pdf" class="btn-primaire" data-i18n="fiche.bouton">Create the preliminary WPS (pWPS) sheet</button>
               <p class="note pdf-action__note" data-i18n="dmosp.note_recto_verso">For double-sided printing, choose “Two-sided” in the print dialog. The pWPS is issued in French (NF EN ISO 15609-1 template).</p>

@@ -27,8 +27,14 @@ export function tsn(epaisseurs) {
 // table BWRA source).
 export function indiceSoudabilite(ceq, typeElectrode) {
   const table = CEQ_INDICE_TABLE[typeElectrode] || CEQ_INDICE_TABLE.basique;
-  for (const [min, max, lettre] of table) if (ceq > min && ceq <= max) return lettre;
-  return table[0][2];
+  // Bornes jointives (audit du 05/12/2026) : la table du cours est saisie au
+  // centième (0,21-0,23 puis 0,24-0,27...). Une valeur tombée entre deux
+  // paliers (ex. 0,235) recevait l'indice A, le plus favorable. Chaque palier
+  // couvre désormais ]max précédent ; max] : une valeur intermédiaire prend
+  // le palier supérieur, le plus prudent.
+  if (!Number.isFinite(ceq)) return table[0][2];
+  for (const [, max, lettre] of table) if (ceq <= max) return lettre;
+  return table.at(-1)[2];
 }
 
 // Table TSN x indice -> Tp par diamètre (3.2/4/5/6/8), digitalisée depuis

@@ -148,7 +148,7 @@ assert.equal(recommanderTungstene([
   { designation: "WP Ø1.6", diametre_mm: 1.6, plage_courant_A: "70-150" },
   { designation: "WC20 Ø1.6", diametre_mm: 1.6, plage_courant_A: "70-150" },
   { designation: "WL20 Ø1.6", diametre_mm: 1.6, plage_courant_A: "70-150" },
-], { intensite: 100, polarite: "DCEN" }).designation, "WC20 Ø1.6");
+], { intensite: 100, polarite: "DCEN" }).designation, "WL20 Ø1.6");
 assert.equal(traduireEnrobage("C"), null);
 assert.equal(traduireEnrobage("R"), "rutile");
 

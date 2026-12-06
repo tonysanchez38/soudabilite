@@ -10,7 +10,7 @@
 
 import { joint, plageDilution } from "./dilution.js?v=20260825-plage-dilution-1";
 import { crEqSchaeffler, niEqSchaeffler } from "./equivalents.js";
-import { classifieZone, ferriteSchaeffler, niveauIdeal } from "./schaeffler.js?v=20260825-plage-dilution-1";
+import { classifieZone, ferriteSchaeffler, niveauIdeal } from "./schaeffler.js?v=20261206-lot0";
 import { estInox } from "./aiguillage.js?v=20260825-plage-dilution-1";
 import { rendement } from "./energie.js?v=20260824-energie-diagramme-2";
 

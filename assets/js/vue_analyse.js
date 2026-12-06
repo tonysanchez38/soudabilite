@@ -14,11 +14,11 @@ import {
   crEqDeLong, niEqDeLong,
 } from "./core/equivalents.js";
 import { joint, melangeBases, plageDilution } from "./core/dilution.js?v=20260825-plage-dilution-1";
-import { ferriteSchaeffler, verdictSchaeffler, niveauIdeal } from "./core/schaeffler.js?v=20260825-plage-dilution-1";
+import { ferriteSchaeffler, verdictSchaeffler, niveauIdeal } from "./core/schaeffler.js?v=20261206-lot0";
 import { meilleursApports } from "./core/selection_apport.js?v=20260825-plage-dilution-1";
 import { estDuplex, usageAdmis } from "./core/perimetre.js?v=20261104-usage-apports";
 import { aiguille } from "./core/aiguillage.js?v=20260825-plage-dilution-1";
-import { ceIIW, ceqSeferian, tpSeferian } from "./core/carbone_eq.js";
+import { ceIIW, ceqSeferian, tpSeferian, classeSoudabiliteCE } from "./core/carbone_eq.js";
 import { ceqBWRA, tpBWRA } from "./core/bwra.js";
 import { choisirMethodePreachauffe, MESSAGES_METHODE, calculerCeqCompense, traduireEnrobage } from "./core/prechauffe.js";
 
@@ -187,18 +187,23 @@ function majModeAffichage() {
   if (carbone) majCarbone();
 }
 
-// Encart carbone/carbone : CE_IIW de chaque métal de base (rappel du seuil
-// indicatif 0.42), puis préchauffe - une seule méthode affichée à la fois
+// Encart carbone/carbone : CE_IIW de chaque métal de base (échelle
+// indicative en 5 classes, décision #37), puis préchauffe - une seule méthode affichée à la fois
 // (core/prechauffe.js, DECISIONS.md #32).
 function majCarbone() {
   const liste = $("[data-liste=carbone-ce]");
   if (!liste) return;
   liste.replaceChildren();
-  for (const m of [A, B]) {
+  // Assemblage homogène : une seule ligne quand A et B sont identiques.
+  const memeMetal = A.designation === B.designation && JSON.stringify(A.comp) === JSON.stringify(B.comp);
+  for (const m of memeMetal ? [A] : [A, B]) {
     const dt = document.createElement("dt");
     dt.textContent = m.designation + (m.saisieLibre ? ` ${t("analyse.saisie_libre")}` : "");
     const dd = document.createElement("dd");
-    dd.textContent = `${t("analyse.lbl_ce_iiw")} ${ceIIW(m.comp).toFixed(4)} %`;
+    const ce = ceIIW(m.comp);
+    const classe = classeSoudabiliteCE(ce);
+    dd.textContent = `${t("analyse.lbl_ce_iiw")} ${ce.toFixed(2)}` +
+      (classe ? ` · ${t("analyse.ce_classe." + classe)}` : "");
     liste.append(dt, dd);
   }
 
@@ -297,11 +302,26 @@ function initDiagramme() {
   diagPrincipal = creerDiagramme($("#schaeffler"), ZONES, { cr: ZONES._meta.axes.cr_eq, ni: ZONES._meta.axes.ni_eq }, opts);
 }
 
+// Nom court d'une nuance pour le diagramme et sa légende (décision #37) :
+// « 304 L    (X 2 Cr Ni 19-11) » devient « 304 L ».
+function nomCourt(m, repli) {
+  const brut = String(m?.designation || "").split("(")[0].replace(/\s+/g, " ").trim();
+  return brut || repli;
+}
+
+function majLegendeMetaux() {
+  const la = $("[data-legende-metal=a]");
+  const lb = $("[data-legende-metal=b]");
+  if (la) la.textContent = nomCourt(A, tr("analyse.leg_a", "Métal A"));
+  if (lb) lb.textContent = nomCourt(B, tr("analyse.leg_b", "Métal B"));
+}
+
 function majDiagramme() {
+  majLegendeMetaux();
   const points = [
-    { cr: A.pos[0], ni: A.pos[1], forme: "cercle", couleur: "#4ade80", etiquette: tr("analyse.val_metalA", "Métal A"), etiquetteTaille: 8.5, tooltip: tooltip(A) },
+    { cr: A.pos[0], ni: A.pos[1], forme: "cercle", couleur: "#4ade80", etiquette: nomCourt(A, tr("analyse.val_metalA", "Métal A")), etiquetteTaille: 8.5, tooltip: tooltip(A) },
     {
-      cr: B.pos[0], ni: B.pos[1], forme: "cercle", couleur: "#fb923c", etiquette: tr("analyse.val_metalB", "Métal B"),
+      cr: B.pos[0], ni: B.pos[1], forme: "cercle", couleur: "#fb923c", etiquette: nomCourt(B, tr("analyse.val_metalB", "Métal B")),
       etiquetteTaille: 8.5, etiquetteDx: -9, etiquetteDy: -8, etiquetteAncre: "end", tooltip: tooltip(B),
     },
     { cr: D.pos[0], ni: D.pos[1], forme: "carre", couleur: "#cbd5e1", etiquette: tr("analyse.val_dmelange", "Dilution"), etiquetteTaille: 8.5, tooltip: tooltip(D) },
@@ -614,6 +634,7 @@ function majSynthese() {
   }
   const risquesCle = {
     austenite_pure: "analyse.risque_austenite",
+    vigilance_chaud: "analyse.risque_vigilance_chaud",
     martensite: "analyse.risque_martensite",
     sigma: "analyse.risque_sigma",
     grossissement_grain: "analyse.risque_grossissement_grain",

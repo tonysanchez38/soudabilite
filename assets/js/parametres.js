@@ -24,8 +24,8 @@ import { matiereTIG, estInox } from "./core/aiguillage.js";
 import { dilutionValide, dilutionParDefaut } from "./core/dilution.js?v=20260825-plage-dilution-1";
 import { crEqSchaeffler, niEqSchaeffler } from "./core/equivalents.js";
 import { ceIIW } from "./core/carbone_eq.js";
-import { MODE_REGLAGES, propagerReglages, recommanderTungstene } from "./core/reglages.js";
-import { initAnalyse, majAnalyse, donneesDmosP } from "./vue_analyse.js?v=20261126-dmos-p4";
+import { MODE_REGLAGES, propagerReglages, recommanderTungstene, diametreEEConseille } from "./core/reglages.js";
+import { initAnalyse, majAnalyse, donneesDmosP } from "./vue_analyse.js?v=20261206-lot0";
 import { construireDmosP } from "./ui/dmos_p_rendu.js?v=20261126-dmos-p4";
 
 let BANQUE = { metaux_base: [], metaux_apport: [], electrodes_tungstene: [] };
@@ -36,6 +36,7 @@ let comboTungstene = null;
 let modeReglages = MODE_REGLAGES.AUTO;
 let reglagesPersonnalises = null;
 let tungsteneModifieManuel = false;
+let diametreModifieManuel = false;
 
 // Composition manuelle active par rôle. L'apport C est traité dans l'onglet
 // Analyse (résultat Schaeffler), pas ici - cf. DECISIONS.md (architecture Lot 4).
@@ -116,9 +117,50 @@ function prefillComp(role) {
 }
 
 // --- Construction des listes -------------------------------------------
+// Nuances les plus utilisées en tête de liste (décision #37, Tony,
+// 06/12/2026) : aciers de construction, aciers pour appareils à pression,
+// inox 304L et 316L. Ordre d'affichage seulement, la banque est inchangée.
+const NUANCES_COURANTES = [
+  /^S 235 JR/, /^S275JR/, /^S 355 JO/, /^S 355 K2/,
+  /^P235GH/, /^P265GH/, /^P295GH/, /^P355N /,
+  /^304 L/, /^316 L/,
+];
+// Alias de recherche : la saisie « 304L » ou « 1.4307 » retrouve la nuance
+// même si la désignation contient des espaces multiples.
+const ALIAS_NUANCES = [
+  [/^304 L/, "304L 1.4307 X2CrNi18-9 X2CrNi19-11"],
+  [/^304 /, "304 1.4301 X5CrNi18-10"],
+  [/^316 L/, "316L 1.4404 X2CrNiMo17-12-2"],
+  [/^316 Ti/, "316Ti 1.4571"],
+  [/^S 235 JR/, "S235JR 1.0038"],
+  [/^S 355 K2/, "S355K2 S355J2 1.0577"],
+  [/^S 355 JO/, "S355J0 S355JO 1.0553"],
+  [/^P265GH/, "1.0425"],
+];
+
+function itemsMetauxBase(bases) {
+  const items = bases.map((m, i) => {
+    const compacte = m.designation.replace(/\s+/g, "");
+    const alias = ALIAS_NUANCES.filter(([re]) => re.test(m.designation)).map(([, a]) => a).join(" ");
+    const rang = NUANCES_COURANTES.findIndex((re) => re.test(m.designation));
+    return {
+      value: String(i),
+      label: m.designation.replace(/\s{2,}/g, " "),
+      recherche: `${compacte} ${alias}`.trim(),
+      groupe: rang >= 0 ? "courantes" : "autres",
+      rang,
+    };
+  });
+  const courantes = items.filter((it) => it.groupe === "courantes").sort((a, b) => a.rang - b.rang);
+  const autres = items.filter((it) => it.groupe === "autres");
+  return [
+    ...courantes.map((it) => ({ ...it, groupeLabel: t("parametres.groupe_nuances_courantes") })),
+    ...autres.map((it) => ({ ...it, groupeLabel: t("parametres.groupe_nuances_autres") })),
+  ];
+}
 function construireListes() {
   // Selects simples pilotés par fr.json.
-  remplirSelectNatif("procede", t("parametres.procedes"), "111");
+  remplirSelectNatif("procede", t("parametres.procedes"), "141");
   remplirSelectNatif("position", t("parametres.positions"), "PA");
   remplirSelectNatif("assemblage", t("parametres.assemblages"), "BW");
   remplirSelectNatif("chanfrein", t("parametres.chanfreins"), "droit");
@@ -138,13 +180,10 @@ function construireListes() {
     })),
     "1.2"
   );
-  remplirSelectNatif("enrobage", t("parametres.enrobages"), "B");
+  remplirSelectNatif("enrobage", t("parametres.enrobages"), "R");
 
   // Comboboxes à recherche (Choices.js).
-  const basesItems = BANQUE.metaux_base.map((m, i) => ({
-    value: String(i),
-    label: m.designation,
-  }));
+  const basesItems = itemsMetauxBase(BANQUE.metaux_base);
   comboA = creerCombobox($("#metal-a"), basesItems, { placeholder: t("parametres.ph_metal") });
   comboB = creerCombobox($("#metal-b"), basesItems, { placeholder: t("parametres.ph_metal") });
 
@@ -256,23 +295,28 @@ function calculerIntensite(procede) {
       compositionEffective("a").comp,
       compositionEffective("b").comp
     );
-    let eCalcul;
-    if (matiere === "heterogene") {
-      // Épaisseur retenue = celle du côté inox uniquement (pas de moyenne).
-      const aEstInox = estInox(compositionEffective("a").comp);
-      eCalcul = num(aEstInox ? "#ep-a" : "#ep-b");
-    } else {
-      // Cas homogènes (ferritique/inox) : moyenne des épaisseurs A / B.
-      const epaisseurs = [num("#ep-a"), num("#ep-b")].filter(Number.isFinite);
-      eCalcul =
-        epaisseurs.length > 0
-          ? epaisseurs.reduce((s, x) => s + x, 0) / epaisseurs.length
-          : NaN;
-    }
-    return intensiteTIG(eCalcul, matiere, $("#assemblage").value);
+    return intensiteTIG(epaisseurTIG(matiere), matiere, $("#assemblage").value);
   }
-  // MIG/MAG (131/135) - pas de formule d'intensité (spec.md §3.3) : saisie.
+  // MIG/MAG retirés du site (décision #37) : aucune intensité calculée.
   return NaN;
+}
+
+// Épaisseur retenue en TIG : côté inox en hétérogène, sinon moyenne A / B.
+function epaisseurTIG(matiere) {
+  let eCalcul;
+  if (matiere === "heterogene") {
+    // Épaisseur retenue = celle du côté inox uniquement (pas de moyenne).
+    const aEstInox = estInox(compositionEffective("a").comp);
+    eCalcul = num(aEstInox ? "#ep-a" : "#ep-b");
+  } else {
+    // Cas homogènes (ferritique/inox) : moyenne des épaisseurs A / B.
+    const epaisseurs = [num("#ep-a"), num("#ep-b")].filter(Number.isFinite);
+    eCalcul =
+      epaisseurs.length > 0
+        ? epaisseurs.reduce((s, x) => s + x, 0) / epaisseurs.length
+        : NaN;
+  }
+  return eCalcul;
 }
 
 function calculerReglagesAuto(procede) {
@@ -347,7 +391,7 @@ function majTungstene(procede, I) {
   if (!note || procede !== "141") return;
   const matiere = matiereTIG(compositionEffective("a").comp, compositionEffective("b").comp);
   const recommande = recommanderTungstene(BANQUE.electrodes_tungstene, {
-    intensite: I, matiere, polarite: "DCEN",
+    intensite: I, matiere, polarite: "DCEN", epaisseur: epaisseurTIG(matiere),
   });
   if (!recommande) {
     note.textContent = t("parametres.tungstene_indisponible");
@@ -369,8 +413,21 @@ function majAvertissementEnrobage(procede) {
   alerte.hidden = procede !== "111" || ["R", "B"].includes($("#enrobage").value);
 }
 
+// Électrode enrobée : diamètre proposé selon l'épaisseur la plus mince,
+// tant que l'utilisateur ne l'a pas choisi lui-même (décision #37).
+function majDiametreEE(procede) {
+  if (procede !== "111" || diametreModifieManuel) return;
+  const epaisseurs = [num("#ep-a"), num("#ep-b")].filter((e) => Number.isFinite(e) && e > 0);
+  if (!epaisseurs.length) return;
+  const d = diametreEEConseille(Math.min(...epaisseurs));
+  const option = [...$("#diametre").options].find((o) => Number(o.value) === d);
+  if (option) $("#diametre").value = option.value;
+}
+
+
 function recalculer(rafraichirChamps = true) {
   const procede = $("#procede").value;
+  majDiametreEE(procede);
   const vide = t("parametres.res_vide");
   const reglages = valeursReglages(procede);
   if (rafraichirChamps) afficherChampsReglages(reglages);
@@ -602,7 +659,7 @@ async function init() {
     construireListes();
     initAnalyse(BANQUE, ZONES);
     valeursParDefaut();
-    majVisibiliteProcede("111");
+    majVisibiliteProcede($("#procede").value);
 
     // Recalcul à chaque modification. Les cinq réglages personnalisables
     // passent par leur propagation algébrique avant le rendu.
@@ -621,6 +678,7 @@ async function init() {
     $("#procede").addEventListener("change", onProcedeChange);
     $("#mode-reglages").addEventListener("change", onModeReglagesChange);
     $("#tungstene").addEventListener("change", () => { tungsteneModifieManuel = true; });
+    $("#diametre").addEventListener("change", () => { diametreModifieManuel = true; });
 
     // Ouverture / réinitialisation des blocs de composition manuelle.
     $("#form-dmos").addEventListener("click", (e) => {
