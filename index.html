@@ -37,7 +37,7 @@
     />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
-    <link rel="stylesheet" href="assets/css/main.css?v=20261102-revendeurs" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261206-lot1" />
     <!-- Analytics GoatCounter, proxifié en first-party via Cloudflare Worker
          (soudabilite.com/gc/*) pour éviter le blocage DNS de gc.zgo.at par
          les bloqueurs de pub (AdGuard etc.) - DECISIONS.md #22. -->
@@ -47,7 +47,7 @@
       src="/gc/count.js"
     ></script>
     <link rel="preload" href="assets/i18n/fr.json" as="fetch" crossorigin="anonymous" />
-    <link rel="preload" href="assets/css/main.css?v=20261102-revendeurs" as="style" />
+    <link rel="preload" href="assets/css/main.css?v=20261206-lot1" as="style" />
     <script type="module" src="assets/js/app.js"></script>
     <script type="application/ld+json">
     {
@@ -156,27 +156,15 @@
         <section class="hero">
           <h1 class="hero__titre" data-i18n="app.titre">Calculateur de soudabilité en ligne</h1>
           <p class="hero__sous-titre" data-i18n="presentation.sous_titre">Aide à la préparation du DMOS</p>
-          <div class="hero__actions">
-            <a class="btn-primaire hero__cta" href="analyse-thermique-metallurgique.html">Lancer une analyse</a>
-            <p class="hero__aide">
-              Renseignez vos métaux et votre procédé. L'outil choisit
-              automatiquement l'analyse adaptée.
-            </p>
+          <div class="hero__actions hero__actions--double">
+            <a class="btn-primaire hero__cta" href="analyse-thermique-metallurgique.html?mode=atelier">Je soude (Atelier)</a>
+            <a class="btn-secondaire hero__cta" href="analyse-thermique-metallurgique.html?mode=coordinateur">Je prépare un DMOS (Coordinateur)</a>
           </div>
-          <p class="note" data-compteur-page hidden></p>
-        </section>
-
-        <section class="carte presentation-seo" aria-labelledby="titre-outil-soudabilite">
-          <h2 id="titre-outil-soudabilite" class="bloc__titre">
-            Soudabilite.com : un outil d'aide à la préparation du DMOS
-          </h2>
-          <p>
-            Un seul paramétrage suffit pour préparer votre opération de
-            soudage. Selon les matériaux sélectionnés, Soudabilite.com réalise
-            automatiquement une analyse de Schaeffler ou un calcul de
-            préchauffage, puis vous aide à lire les résultats, choisir un métal
-            d'apport et préparer les réglages du poste.
+          <p class="hero__aide">
+            Atelier : réglages proposés et apport conseillé, sans rien paramétrer.
+            Coordinateur : tous les réglages, cinq apports comparés et DMOS-P imprimable.
           </p>
+          <p class="note" data-compteur-page hidden></p>
         </section>
 
         <section class="parcours-outil" aria-labelledby="titre-parcours-outil">
@@ -198,6 +186,72 @@
               <span>Métal d'apport, réglages et impression</span>
             </li>
           </ol>
+        </section>
+
+        <!-- Onglets puis cadre normatif, pleine largeur et centrés (charte v2) -->
+        <div class="grille-presentation grille-presentation--pile">
+          <!-- Sommaire des onglets (rempli par app.js depuis fr.json) -->
+          <section aria-labelledby="titre-sommaire">
+            <h2
+              id="titre-sommaire"
+              class="bloc__titre"
+            >Les rubriques du site</h2>
+            <div class="cartes">
+            <a class="carte carte--onglet" href="analyse-thermique-metallurgique.html">
+              <h3 class="carte__titre">Analyse thermique et métallurgique</h3>
+              <p class="carte__texte">Saisie des métaux de base, du procédé et de la géométrie du joint, puis analyse automatique, sélection des 5 apports les plus robustes et synthèse sur la même page.</p>
+            </a>
+            <a class="carte carte--onglet" href="guide-metallurgique.html">
+              <h3 class="carte__titre">Guide métallurgique</h3>
+              <p class="carte__texte">Acier carbone ou inox, zones métallurgiques, réglages du poste, dilution, choix du métal d'apport, fissuration et préchauffe.</p>
+            </a>
+            <a class="carte carte--onglet" href="bibliotheque-materiaux.html">
+              <h3 class="carte__titre">Bibliothèque des matériaux</h3>
+              <p class="carte__texte">Nuances d'aciers et métaux d'apport de référence, avec saisie libre pour une nuance hors-liste.</p>
+            </a>
+            <a class="carte carte--onglet" href="reglementation-dmos.html">
+              <h3 class="carte__titre">Réglementation et DMOS</h3>
+              <p class="carte__texte">Du DMOS-P au DMOS de production, les cinq voies de qualification, le contenu d'un DMOS et la qualification du soudeur.</p>
+            </a>
+          </div>
+          </section>
+          <!-- Guides pratiques : un calcul déroulé sur un cas réel par page -->
+          <section aria-labelledby="titre-guides">
+            <h2 id="titre-guides" class="bloc__titre">Guides pratiques</h2>
+            <div class="cartes">
+            <a class="carte carte--onglet" href="diagramme-schaeffler-en-ligne.html">
+              <h3 class="carte__titre">Diagramme de Schaeffler en ligne</h3>
+              <p class="carte__texte">Placer un joint S235JR sur 316L, lire la dilution et comprendre pourquoi le 309L tient là où le 308L décroche.</p>
+            </a>
+            <a class="carte carte--onglet" href="calcul-prechauffage-soudage.html">
+              <h3 class="carte__titre">Calcul du préchauffage</h3>
+              <p class="carte__texte">Carbone équivalent, méthodes Séférian et BWRA, cas chiffré sur une bride P355NL1 de 20 mm.</p>
+            </a>
+            <a class="carte carte--onglet" href="calcul-energie-soudage.html">
+              <h3 class="carte__titre">Calcul de l'énergie de soudage</h3>
+              <p class="carte__texte">Formule de la NF EN 1011-1, rendement par procédé, cas TIG sur un tube 316L, kJ/cm et kJ/mm.</p>
+            </a>
+            <a class="carte carte--onglet" href="nuances/">
+              <h3 class="carte__titre">Fiches nuances</h3>
+              <p class="carte__texte">Quinze nuances courantes, du S235JR au 316Ti : carbone équivalent, préchauffage, apport pour un assemblage hétérogène.</p>
+            </a>
+          </div>
+          </section>
+        </div>
+
+        <details class="carte en-savoir-plus">
+          <summary>En savoir plus sur l'outil, ses publics et son cadre normatif</summary>
+        <section class="presentation-seo" aria-labelledby="titre-outil-soudabilite">
+          <h2 id="titre-outil-soudabilite" class="bloc__titre">
+            Soudabilite.com : un outil d'aide à la préparation du DMOS
+          </h2>
+          <p>
+            Un seul paramétrage suffit pour préparer votre opération de
+            soudage. Selon les matériaux sélectionnés, Soudabilite.com réalise
+            automatiquement une analyse de Schaeffler ou un calcul de
+            préchauffage, puis vous aide à lire les résultats, choisir un métal
+            d'apport et préparer les réglages du poste.
+          </p>
         </section>
 
         <section class="seo-complements" aria-label="Fonctionnement et publics du calculateur">
@@ -257,55 +311,6 @@
           </details>
         </section>
 
-        <!-- Onglets puis cadre normatif, pleine largeur et centrés (charte v2) -->
-        <div class="grille-presentation grille-presentation--pile">
-          <!-- Sommaire des onglets (rempli par app.js depuis fr.json) -->
-          <section aria-labelledby="titre-sommaire">
-            <h2
-              id="titre-sommaire"
-              class="bloc__titre"
-            >Les rubriques du site</h2>
-            <div class="cartes">
-            <a class="carte carte--onglet" href="analyse-thermique-metallurgique.html">
-              <h3 class="carte__titre">Analyse thermique et métallurgique</h3>
-              <p class="carte__texte">Saisie des métaux de base, du procédé et de la géométrie du joint, puis analyse automatique, sélection des 7 apports les plus robustes et synthèse sur la même page.</p>
-            </a>
-            <a class="carte carte--onglet" href="guide-metallurgique.html">
-              <h3 class="carte__titre">Guide métallurgique</h3>
-              <p class="carte__texte">Acier carbone ou inox, zones métallurgiques, réglages du poste, dilution, choix du métal d'apport, fissuration et préchauffe.</p>
-            </a>
-            <a class="carte carte--onglet" href="bibliotheque-materiaux.html">
-              <h3 class="carte__titre">Bibliothèque des matériaux</h3>
-              <p class="carte__texte">Nuances d'aciers et métaux d'apport de référence, avec saisie libre pour une nuance hors-liste.</p>
-            </a>
-            <a class="carte carte--onglet" href="reglementation-dmos.html">
-              <h3 class="carte__titre">Réglementation et DMOS</h3>
-              <p class="carte__texte">Fiche d'aide au DMOS préparatoire, qualification des modes opératoires et groupement des matériaux. Rubrique en préparation.</p>
-            </a>
-          </div>
-          </section>
-          <!-- Guides pratiques : un calcul déroulé sur un cas réel par page -->
-          <section aria-labelledby="titre-guides">
-            <h2 id="titre-guides" class="bloc__titre">Guides pratiques</h2>
-            <div class="cartes">
-            <a class="carte carte--onglet" href="diagramme-schaeffler-en-ligne.html">
-              <h3 class="carte__titre">Diagramme de Schaeffler en ligne</h3>
-              <p class="carte__texte">Placer un joint S235JR sur 316L, lire la dilution et comprendre pourquoi le 309L tient là où le 308L décroche.</p>
-            </a>
-            <a class="carte carte--onglet" href="calcul-prechauffage-soudage.html">
-              <h3 class="carte__titre">Calcul du préchauffage</h3>
-              <p class="carte__texte">Carbone équivalent, méthodes Séférian et BWRA, cas chiffré sur une bride P355NL1 de 20 mm.</p>
-            </a>
-            <a class="carte carte--onglet" href="calcul-energie-soudage.html">
-              <h3 class="carte__titre">Calcul de l'énergie de soudage</h3>
-              <p class="carte__texte">Formule de la NF EN 1011-1, rendement par procédé, cas TIG sur un tube 316L, kJ/cm et kJ/mm.</p>
-            </a>
-            <a class="carte carte--onglet" href="nuances/">
-              <h3 class="carte__titre">Fiches nuances</h3>
-              <p class="carte__texte">Quinze nuances courantes, du S235JR au 316Ti : carbone équivalent, préchauffage, apport pour un assemblage hétérogène.</p>
-            </a>
-          </div>
-          </section>
           <!-- Tableau des normes (rempli par app.js depuis fr.json) -->
           <section aria-labelledby="titre-normes">
             <h2
@@ -323,15 +328,13 @@
               <tbody data-liste="normes"></tbody>
             </table>
           </section>
-
-        </div>
+        </details>
 
         <div class="carte contenu-guide" id="contact">
           <h2>Suivi de l'outil et contact</h2>
           <p>Le calculateur est en développement continu. Les prochaines évolutions portent sur le calcul du temps de refroidissement et sur l'enrichissement de la bibliothèque des matériaux.</p>
           <p>L'outil est en version beta. Le module d'analyse fait l'objet de tests par plusieurs utilisateurs, et des essais sur différents matériaux et procédés sont programmés. Pour toute question, suggestion, proposition de collaboration ou signalement d'anomalie, le lien de contact figure en pied de page.</p>
         </div>
-
       </div>
     </main>
 

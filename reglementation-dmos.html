@@ -1,20 +1,19 @@
 <!DOCTYPE html>
 <!-- Calculateur de Soudabilité - soudabilite.com
      Conception et développement : Tony SANCHEZ
-     Rubrique en maintenance. Le contenu rédigé est conservé dans
-     l'historique du dépôt et sera remis en ligne après relecture. -->
+     Rubrique Réglementation et DMOS (décision #38). -->
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="author" content="Tony SANCHEZ" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, follow" />
-    <meta name="description" content="La rubrique réglementation et DMOS est en cours de rédaction et de relecture technique." />
-    <title>Réglementation et DMOS | Maintenance en cours | Soudabilite.com</title>
+    <meta name="robots" content="index, follow" />
+    <meta name="description" content="Du DMOS-P au DMOS de production : les cinq voies de qualification (ISO 15607), le contenu d'un DMOS (ISO 15609-1) et la qualification du soudeur (ISO 9606-1)." />
+    <title>Réglementation et DMOS : qualification et contenu | Soudabilite.com</title>
     <link rel="canonical" href="https://soudabilite.com/reglementation-dmos.html" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
-    <link rel="stylesheet" href="assets/css/main.css?v=20261102-revendeurs" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261206-lot1" />
     <script
       data-goatcounter="https://soudabilite.com/gc/count"
       async
@@ -29,7 +28,7 @@
         .nav__lien{font-size:.86rem}
       }
       .mtn{display:flex;flex-direction:column;align-items:center;
-        justify-content:center;gap:2.25rem;min-height:62vh;padding:2.5rem 1rem}
+        justify-content:flex-start;gap:2.25rem;min-height:62vh;padding:2.5rem 1rem}
       .dmosp{width:100%;max-width:760px;margin:0;text-align:center}
       .dmosp__surtitre{font-weight:700;font-size:1.05rem;margin:0 0 1rem}
       .dmosp__surtitre span{color:#38a9f5}
@@ -40,6 +39,8 @@
       .dmosp__legende{font-size:.9rem;line-height:1.55;opacity:.82;
         margin:1rem auto 0;max-width:640px}
       .dmosp__telecharger{display:inline-block;margin-top:.7rem;font-weight:600}
+      .regl{width:100%;max-width:820px;text-align:left;line-height:1.6}
+      .regl h2{margin-top:2rem}
       .mtn__carte{width:100%;max-width:620px;text-align:center;
         padding:2.75rem 2rem;border-radius:14px;
         border:1px solid rgba(255,255,255,.10);
@@ -60,7 +61,9 @@
         margin:2rem 0 1.4rem}
       .mtn__pied{font-size:.94rem;opacity:.8;margin:0}
       @media (max-width:520px){
-        .mtn__carte{padding:2rem 1.25rem}
+        .regl{width:100%;max-width:820px;text-align:left;line-height:1.6}
+      .regl h2{margin-top:2rem}
+      .mtn__carte{padding:2rem 1.25rem}
         .mtn__titre{font-size:1.5rem}
       }
     </style>
@@ -90,6 +93,55 @@
     <!-- ========================= Contenu ============================= -->
     <main class="page">
       <div class="mtn">
+        <article class="carte contenu-guide regl">
+          <h1>Réglementation et DMOS</h1>
+          <p>Un mode opératoire de soudage se prouve avant d'être appliqué. La chaîne est toujours la même : on écrit un projet, on le soude sur éprouvette, on fait contrôler l'éprouvette, puis on rédige les DMOS de production dans les limites que l'essai a validées.</p>
+
+          <h2 id="cycle">1. Du DMOS-P au DMOS de production</h2>
+          <p>Le DMOS préliminaire (DMOS-P) décrit ce que l'on compte faire : matériaux, procédé, joint, apport, réglages, températures. Il n'a aucune valeur de qualification. L'éprouvette soudée selon ce DMOS-P passe ensuite les contrôles prévus, sous le regard d'un examinateur ou d'un organisme. Le procès-verbal de qualification (PV-QMOS) qui en sort fixe un domaine de validité : épaisseurs, groupes de matériaux, positions, énergie. Les DMOS de production sont rédigés à l'intérieur de ce domaine. Le cadre général est donné par la NF EN ISO 15607.</p>
+
+          <h2 id="voies">2. Les cinq voies de qualification</h2>
+          <p>La NF EN ISO 15607 prévoit cinq façons de qualifier un mode opératoire. L'épreuve de qualification reste la plus courante et la seule acceptée pour de nombreux codes de construction.</p>
+          <div class="defile">
+            <table class="normes">
+              <thead><tr><th>Norme</th><th>Voie de qualification</th></tr></thead>
+              <tbody>
+                <tr><td>NF EN ISO 15610</td><td>Produits consommables essayés</td></tr>
+                <tr><td>NF EN ISO 15611</td><td>Expérience en soudage antérieure</td></tr>
+                <tr><td>NF EN ISO 15612</td><td>Mode opératoire de soudage standard</td></tr>
+                <tr><td>NF EN ISO 15613</td><td>Assemblage soudé de préproduction</td></tr>
+                <tr><td>NF EN ISO 15614-1</td><td>Épreuve de qualification (aciers et nickel, soudage à l'arc et aux gaz)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="contenu">3. Ce que contient un DMOS</h2>
+          <p>Pour le soudage à l'arc, le contenu du DMOS est fixé par la NF EN ISO 15609-1. On y retrouve l'identification du fabricant et du PV associé, les métaux de base avec leur groupe ISO/TR 15608, les épaisseurs et diamètres, le procédé (code ISO 4063), le type de joint et sa préparation, la position (ISO 6947), le métal d'apport et son étuvage, le gaz (ISO 14175) et son débit, le courant et sa polarité, l'intensité, la tension, la vitesse d'avance et l'énergie, puis le préchauffage, la température entre passes et l'éventuel traitement après soudage.</p>
+          <p>Le DMOS-P généré par le <a href="analyse-thermique-metallurgique.html?mode=coordinateur">calculateur en mode Coordinateur</a> suit cette grille. Ce que l'outil ne calcule pas reste marqué « À compléter », et les cases de contrôle restent vides : c'est au coordinateur de décider du programme d'essais.</p>
+
+          <h2 id="soudeur">4. La qualification du soudeur</h2>
+          <p>Le soudeur se qualifie selon la NF EN ISO 9606-1, qui a remplacé l'EN 287-1. Les métaux d'apport y sont rangés en groupes FM1 à FM6, et le certificat couvre un procédé, un type de joint, une position, une plage d'épaisseurs et un groupe d'apport. Le coordinateur confirme tous les six mois que le soudeur a soudé dans le domaine de son certificat. La qualification du mode opératoire et celle du soudeur restent deux dossiers distincts : un bon DMOS ne qualifie personne, un bon soudeur ne qualifie pas un DMOS.</p>
+
+          <h2 id="normes">Références</h2>
+          <div class="defile">
+            <table class="normes">
+              <thead><tr><th>Référence</th><th>Objet</th></tr></thead>
+              <tbody>
+                <tr><td>NF EN ISO 15607</td><td>Règles générales de descriptif et de qualification</td></tr>
+                <tr><td>NF EN ISO 15609-1</td><td>Contenu du DMOS, soudage à l'arc</td></tr>
+                <tr><td>NF EN ISO 15614-1</td><td>Épreuve de qualification du mode opératoire</td></tr>
+                <tr><td>ISO/TR 15608</td><td>Groupement des matériaux</td></tr>
+                <tr><td>NF EN ISO 9606-1</td><td>Qualification des soudeurs, aciers</td></tr>
+                <tr><td>NF EN ISO 4063</td><td>Numérotation des procédés</td></tr>
+                <tr><td>NF EN ISO 6947</td><td>Positions de soudage</td></tr>
+                <tr><td>NF EN ISO 14175</td><td>Gaz de protection</td></tr>
+                <tr><td>NF EN 1011-1 et 1011-2</td><td>Recommandations de soudage, énergie et préchauffage</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Les textes des normes ne sont pas reproduits ici. Pour un dossier réel, la version en vigueur fait foi (AFNOR, ISO).</p>
+        </article>
+
         <figure class="dmosp">
           <p class="dmosp__surtitre">Exemple de <span>DMOS-P</span> généré par soudabilite.com</p>
           <a class="dmosp__lien" href="assets/img/dmos/dmos-p-141-het-01-a4-300dpi.jpg" target="_blank" rel="noopener" aria-label="Ouvrir le DMOS-P-141-HET-01 en A4, 300 dpi (nouvel onglet)">
@@ -102,20 +154,6 @@
           </figcaption>
         </figure>
 
-        <div class="mtn__carte">
-          <p class="mtn__marque">www.<span>soudabilite.com</span></p>
-
-          <p class="mtn__pastille"><span class="mtn__point" aria-hidden="true"></span>Maintenance en cours</p>
-
-          <h1 class="mtn__titre">Cette rubrique revient très bientôt.</h1>
-
-          <p class="mtn__texte">DMOS préliminaire, épreuve de qualification et groupement des matériaux sont en cours de rédaction. Le contenu sera publié une fois relu.</p>
-          <p class="mtn__texte">Merci de votre patience.</p>
-
-          <hr class="mtn__regle" />
-
-          <p class="mtn__pied">En attendant, le <a href="analyse-thermique-metallurgique.html">calculateur</a> et la <a href="bibliotheque-materiaux.html">bibliothèque des matériaux</a> restent accessibles.</p>
-        </div>
       </div>
     </main>
 

@@ -32,7 +32,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
-    <link rel="stylesheet" href="assets/css/main.css?v=20261102-revendeurs" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261206-lot1" />
     <script
       data-goatcounter="https://soudabilite.com/gc/count"
       async
@@ -167,7 +167,7 @@
           <header class="gm__tete">
             <h1>Guide métallurgique du soudage</h1>
             <p class="gm__chapo">En atelier, une soudure qui fissure coûte deux fois : la reprise, puis le retard. La plupart de ces non-conformités se décident avant l'arc, au moment de préparer le travail.</p>
-            <p>Ce guide reprend les bases dans l'ordre où on s'en sert : connaître son acier, régler son poste, choisir son apport, tenir la chaleur. Il vise le TIG et l'électrode enrobée, avec quelques repères en MIG/MAG. Chaque valeur est celle du calculateur du site.</p>
+            <p>Ce guide reprend les bases dans l'ordre où on s'en sert : connaître son acier, régler son poste, choisir son apport, tenir la chaleur. Il vise le TIG et l'électrode enrobée, les deux procédés du calculateur. Chaque valeur est celle du calculateur du site.</p>
 
             <svg class="fil" viewBox="0 0 760 180" role="img" aria-labelledby="fil-titre fil-desc">
               <title id="fil-titre">Les quatre temps de la préparation</title>
@@ -325,12 +325,10 @@
                 <tbody>
                   <tr><td>Électrode enrobée (111)</td><td>U = 20 + 0,04 × I</td></tr>
                   <tr><td>TIG (141)</td><td>U = 10 + 0,04 × I</td></tr>
-                  <tr><td>MIG / MAG (131 / 135)</td><td>U = 14 + 0,05 × I</td></tr>
                 </tbody>
               </table>
             </div>
             <p>Ces tensions sont les tensions conventionnelles de charge définies par l'EN 60974-1. Elles servent au calcul de l'énergie quand on n'a pas de lecture sur le poste. Si le poste affiche la tension réelle, c'est elle qui compte.</p>
-            <p>En MIG/MAG, l'intensité dépend de la vitesse de fil. Le calculateur ne la propose pas d'office : on saisit la valeur réglée sur le poste.</p>
 
             <div class="encart encart--alerte">
               <p class="encart__titre">Ordre de grandeur, pas une consigne</p>
@@ -340,7 +338,7 @@
             <h3>L'énergie de soudage</h3>
             <p>Intensité, tension et vitesse d'avance donnent la chaleur apportée par centimètre de cordon (EN 1011-1) :</p>
             <div class="formule">Q (kJ/cm) = k × <span class="frac"><span>U × I × 60</span><span>V<sub>s</sub> × 1000</span></span></div>
-            <p class="gm__doux">U en volts, I en ampères, V<sub>s</sub> en cm/min. Rendement k : 0,6 en TIG, 0,8 en électrode enrobée et en MIG/MAG.</p>
+            <p class="gm__doux">U en volts, I en ampères, V<sub>s</sub> en cm/min. Rendement k : 0,6 en TIG, 0,8 en électrode enrobée.</p>
             <p>Exemple : électrode ∅ 3,2 à 110 A, 24,4 V, avance de 20 cm/min. Q = 0,8 × (24,4 × 110 × 60) / (20 × 1000), soit environ 6,4 kJ/cm. Aller plus vite, c'est apporter moins de chaleur.</p>
             <p>Le calcul complet, avec le rendement par procédé et un cas TIG sur tube inox, est déroulé dans la page <a href="calcul-energie-soudage.html">calcul de l'énergie de soudage</a>.</p>
             <a class="cta" href="analyse-thermique-metallurgique.html">Calculer mes réglages</a>
@@ -383,7 +381,6 @@
                 <tbody>
                   <tr><td>Électrode enrobée</td><td>111</td><td>10 à 35 %</td></tr>
                   <tr><td>TIG</td><td>141</td><td>15 à 30 %</td></tr>
-                  <tr><td>MIG / MAG</td><td>131 / 135</td><td>20 à 40 %</td></tr>
                 </tbody>
               </table>
             </div>
@@ -481,7 +478,7 @@
             <h3>Acier carbone : quand préchauffer ?</h3>
             <p>Le premier signal est le carbone équivalent, calculé à partir du certificat matière :</p>
             <div class="formule">CE = %C + <span class="frac"><span>%Mn</span><span>6</span></span> + <span class="frac"><span>%Cr + %Mo + %V</span><span>5</span></span> + <span class="frac"><span>%Ni + %Cu</span><span>15</span></span></div>
-            <p>Au-delà de 0,42, le calculateur lève une alerte. Mais le CE seul ne décide pas. L'épaisseur, l'énergie de soudage et le type d'électrode comptent aussi. Le calculateur donne la température de préchauffe selon la méthode Séférian ou BWRA, choisie d'après l'enrobage.</p>
+            <p>Le calculateur range le CE sur une échelle indicative en cinq classes, de « soudabilité excellente » à « soudabilité médiocre ». Cette échelle n'est pas normative, et le CE seul ne décide pas. L'épaisseur, l'énergie de soudage et le type d'électrode comptent aussi. Le calculateur donne la température de préchauffe selon la méthode Séférian ou BWRA, choisie d'après l'enrobage.</p>
             <div class="encart encart--alerte">
               <p class="encart__titre">Alerte atelier</p>
               <p>Une pièce épaisse aspire la chaleur du cordon. Sans préchauffe, la première passe refroidit d'un coup, la zone sous cordon durcit et fissure.</p>

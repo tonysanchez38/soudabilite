@@ -307,6 +307,44 @@ catalogue, cet outil intègre en une interface unique :
       périmètre CODAP / DESP / aluminium : reportés (mise en ligne 2027).
     Tests : `tests/thermique.test.mjs`.
 
+38. **Lot 1 du 06/12/2026 : frontière A / A+F, DMOS-P, ergonomie (accord de
+    Tony du 06/12/2026, « tant que les normes et le rapport métallurgique
+    sont respectés »)** :
+    - **Frontière A / A+F recalée sur l'iso-ferrite 0 %** (`zones_schaeffler.json`,
+      `_meta.frontiere_A_AF_2026_12_06`) : points inchangés jusqu'à (18 ; 12),
+      puis (22 ; 16,19), (26 ; 20,35), (29 ; 23,47), (32 ; 26,59),
+      (33,35 ; 28). Corrige l'anomalie relevée le 2026-11-02 : un 309L
+      standard repasse en zone idéale. Bandes idéale (5-15 %) et acceptable
+      (0-20 %) toujours découpées par la zone AF et Cr_eq ≤ 25. Fiches
+      nuances régénérées. Écart restant connu, non traité : l'iso 80 %
+      passe dans la zone F au-delà de Cr_eq 31 environ.
+    - **DMOS-P, contrôles** : plus aucune case « OUI » automatique. Les huit
+      contrôles sortent vides (`oui: null`, `regleControles`), le coordinateur
+      décide sur papier. Les observations ne gardent que la référence de
+      méthode ; la mention « Non applicable : matériau amagnétique » reste
+      pour la magnétoscopie dès qu'un métal de base est austénitique.
+    - **DMOS-P, groupes ISO/TR 15608** lus dans `data.json`
+      (`groupe_iso_15608`, 40 nuances renseignées, null quand le groupe
+      n'est pas certain). T° maxi entre passes 150 °C pour un métal de base
+      austénitique (valeur de pratique du rapport Métallurgie, non
+      normative). `PASSES_MAX` = 3.
+    - **Modes Atelier / Coordinateur** (`ui/mode_ui.js`, `?mode=` puis
+      localStorage, Coordinateur par défaut). Atelier : réglages AUTO en
+      lecture seule, cartes dilution / énergie détaillée / synthèse / DMOS-P
+      masquées, au plus 3 apports hors verdict « hors zone ». Coordinateur :
+      tous les champs, curseurs I / U / Vs liés (passage automatique en
+      PERSONNALISÉ, propagation `propagerReglages`), bouton de retour aux
+      valeurs proposées, 5 apports (au lieu de 7). Diagramme inchangé.
+    - **Puces** à la place des listes courtes (procédé, enrobage, diamètre,
+      position, assemblage, chanfrein). La liste native reste la source de
+      vérité. Carte « En une phrase » en tête d'analyse (premier apport du
+      tableau, aucun calcul nouveau). Alerte sur électrode thoriée (WT).
+    - **Pages** : accueil réduit à deux entrées (Atelier / Coordinateur) et
+      trois étapes, le reste replié ; guide métallurgique sans MIG/MAG ni
+      seuil 0,42 ; bibliothèque avec colonne groupe ISO, recherche, sans
+      MIG/MAG ; Réglementation DMOS en ligne (cycle DMOS-P / PV-QMOS / DMOS,
+      cinq voies ISO 15607, contenu ISO 15609-1, soudeur ISO 9606-1).
+
 ## Séquence de construction - 11 étapes
 
 1. Fond et architecture (DECISIONS.md, arborescence, spec.md, data.json)
@@ -552,7 +590,7 @@ Points vérifiés sur le dépôt avant toute modification :
 - Sans revendeur : E308H, E 20 10 3 (MOLINOX B 20 10 S), E309-26. Points
   à valider listés dans `revendeurs.json` (`_meta.a_valider_par_tony`).
 
-## Anomalie moteur relevée le 2026-11-02 (non corrigée, moteur gelé)
+## Anomalie moteur relevée le 2026-11-02 (corrigée le 2026-12-06, décision #38)
 
 Le polygone A / A+F de `zones_schaeffler.json` ne coïncide pas avec
 l'iso-ferrite 0 % de la table FERRITE_G : à Cr_eq 24, le polygone classe

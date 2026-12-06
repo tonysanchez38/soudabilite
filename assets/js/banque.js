@@ -23,7 +23,7 @@ const COL_ELEMENT = {
 const GROUPES_APPORT = [
   { bucket: "111", cle: "banque.groupe_111" },
   { bucket: "141", cle: "banque.groupe_141" },
-  { bucket: "131_135", cle: "banque.groupe_131_135" },
+  // MIG/MAG (131/135) retiré du site (décisions #37 et #38).
 ];
 
 function fmt(valeur, decimales = 2) {
@@ -35,10 +35,10 @@ function fmt(valeur, decimales = 2) {
 // bouton (sans intitulé). Groupe ISO et les 10 éléments de composition
 // sont repoussés dans la ligne dépliante (ligneDetail) pour éviter le
 // scroll horizontal d'un tableau à 14 colonnes.
-const NB_COLONNES_VISIBLES = 4;
+const NB_COLONNES_VISIBLES = 5;
 
 function enteteColonnes() {
-  const cles = ["banque.col_designation", "banque.col_creq", "banque.col_nieq"];
+  const cles = ["banque.col_designation", "banque.col_groupe_iso", "banque.col_creq", "banque.col_nieq"];
   const ths = cles.map((cle) => {
     const th = document.createElement("th");
     th.textContent = t(cle);
@@ -83,8 +83,9 @@ function ligneMetal(metal) {
   const cr = crEqSchaeffler(metal.composition);
   const ni = niEqSchaeffler(metal.composition);
   const tr = document.createElement("tr");
-  const valeurs = [metal.designation, fmt(cr), fmt(ni)];
-  const labels = [t("banque.col_designation"), t("banque.col_creq"), t("banque.col_nieq")];
+  // Groupe ISO/TR 15608 en colonne (décision #38) ; « - » pour les apports.
+  const valeurs = [metal.designation, metal.groupe_iso_15608 ?? t("banque.non_applicable"), fmt(cr), fmt(ni)];
+  const labels = [t("banque.col_designation"), t("banque.col_groupe_iso"), t("banque.col_creq"), t("banque.col_nieq")];
   valeurs.forEach((val, i) => {
     const td = document.createElement("td");
     td.textContent = val;
@@ -106,6 +107,8 @@ function ligneMetal(metal) {
   tdBouton.appendChild(bouton);
   tr.appendChild(tdBouton);
 
+  // Recherche insensible à la casse et aux espaces (« 304l » = « 304 L »).
+  tr.dataset.recherche = cleRecherche(metal.designation);
   const frag = document.createDocumentFragment();
   frag.append(tr, trDetail);
   return frag;
@@ -157,6 +160,32 @@ function rendreMetauxApport(apports) {
   }
 }
 
+function cleRecherche(texte) {
+  return String(texte || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s.\-]/g, "");
+}
+
+// Champ de recherche unique, au-dessus des deux tableaux (décision #38).
+function creerRecherche() {
+  const intro = document.querySelector(".param-intro");
+  if (!intro || document.querySelector("[data-banque-recherche]")) return;
+  const champ = document.createElement("input");
+  champ.type = "search";
+  champ.className = "champ__input banque-recherche";
+  champ.dataset.banqueRecherche = "";
+  champ.placeholder = t("banque.recherche_placeholder");
+  champ.setAttribute("aria-label", t("banque.recherche_placeholder"));
+  champ.addEventListener("input", () => {
+    const q = cleRecherche(champ.value);
+    document.querySelectorAll("tr[data-recherche]").forEach((tr) => {
+      const visible = !q || tr.dataset.recherche.includes(q);
+      tr.hidden = !visible;
+      const detail = tr.nextElementSibling;
+      if (!visible && detail?.classList.contains("banque-detail")) detail.hidden = true;
+    });
+  });
+  intro.appendChild(champ);
+}
+
 async function init() {
   try {
     await chargerChaines();
@@ -165,6 +194,7 @@ async function init() {
     const banque = await fetch("/assets/data/data.json").then((r) => r.json());
     rendreMetauxBase(banque.metaux_base || []);
     rendreMetauxApport(banque.metaux_apport || []);
+    creerRecherche();
   } catch (err) {
     console.error(err);
   }

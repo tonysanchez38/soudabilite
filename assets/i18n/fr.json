@@ -56,7 +56,7 @@
     "onglets": [
       {
         "titre": "Calculateur",
-        "description": "Saisie des métaux de base, du procédé et de la géométrie du joint, puis analyse automatique, sélection des 7 apports les plus robustes et synthèse sur la même page.",
+        "description": "Saisie des métaux de base, du procédé et de la géométrie du joint, puis analyse automatique, sélection des 5 apports les plus robustes et synthèse sur la même page.",
         "lien": "parametres.html"
       },
       {
@@ -108,7 +108,8 @@
     "col_ti": "%Ti",
     "non_applicable": "-",
     "detail_ajouter": "+ composition détaillée",
-    "detail_retirer": "- composition détaillée"
+    "detail_retirer": "- composition détaillée",
+    "recherche_placeholder": "Rechercher une nuance (304L, S355, P265GH...)"
   },
   "parametres": {
     "titre": "Paramètres et analyse de soudabilité",
@@ -309,11 +310,12 @@
     "combo_aucun_resultat": "Aucun résultat",
     "combo_aucune_option": "Aucune option",
     "groupe_nuances_courantes": "Les plus utilisées",
-    "groupe_nuances_autres": "Toutes les autres nuances"
+    "groupe_nuances_autres": "Toutes les autres nuances",
+    "tungstene_thorie": "Électrode thoriée (WT, rouge) : le thorium est radioactif. Préférez WL20 (bleu) ou WC20 (gris), de comportement équivalent."
   },
   "analyse": {
     "titre": "Analyse",
-    "intro": "Placement du joint sur le diagramme de Schaeffler et comparaison de 7 métaux d'apport sur toute la plage de dilution du procédé. L'outil calcule et propose ; il ne qualifie pas.",
+    "intro": "Placement du joint sur le diagramme de Schaeffler et comparaison de 5 métaux d'apport sur toute la plage de dilution du procédé. L'outil calcule et propose ; il ne qualifie pas.",
     "intro_carbone": "Analyse du risque de fissuration à froid pour cet assemblage acier carbone/faiblement allié : carbone équivalent et méthode de préchauffe adaptée (Séférian ou BWRA). L'outil calcule et propose ; il ne qualifie pas.",
     "message_vide": "Renseignez les métaux A et B ci-dessus (composition) pour afficher le diagramme de Schaeffler et la sélection des apports.",
     "carte_diagramme": "Diagramme de Schaeffler",
@@ -355,7 +357,7 @@
     "diagramme_difference_lecture_texte": "La zone bleue représente la cible prioritaire retenue par l'outil. La zone verte élargit la plage à examiner. Le corridor blanc conserve un repère historique indicatif lorsque les deux premières zones ne sont pas atteintes.",
     "diagramme_difference_limite_titre": "Une estimation, pas une qualification",
     "diagramme_difference_limite_texte": "Le diagramme estime une tendance métallurgique à partir des compositions et de la dilution saisies. Il ne garantit ni la structure réelle du métal fondu ni les propriétés du joint. La validation définitive repose sur le DMOS, la QMOS applicable et, lorsque nécessaire, une mesure réelle de la ferrite.",
-    "carte_apports": "Sélection des 7 apports les plus robustes",
+    "carte_apports": "Les 5 apports les plus robustes",
     "apports_note": "Chaque apport est contrôlé sur toute la plage de dilution du procédé. Le classement retient d'abord le pire résultat rencontré, puis la part de la plage située en zone idéale. Cliquez une ligne pour afficher le détail sur le diagramme.",
     "apports_vide": "Aucun apport référencé pour ce procédé - utilisez la saisie manuelle.",
     "duplex_indisponible": "Branche duplex/superduplex en cours de validation - la sélection d'apport n'est pas encore proposée pour ces métaux de base.",
@@ -507,7 +509,12 @@
       "mediocre": "soudabilité médiocre"
     },
     "prechauffe_indicatif": "Méthode indicative, à confronter à NF EN 1011-2 avant toute rédaction de DMOS.",
-    "risque_vigilance_chaud": "Vigilance : moins de 5 % de ferrite. Sensibilité accrue à la fissuration à chaud (solidification austénitique primaire)."
+    "risque_vigilance_chaud": "Vigilance : moins de 5 % de ferrite. Sensibilité accrue à la fissuration à chaud (solidification austénitique primaire).",
+    "carte_apports_atelier": "Apports conseillés",
+    "verdict_titre": "En une phrase",
+    "verdict_apport": "Apport conseillé : {apport}, {verdict}.",
+    "verdict_carbone": "Acier carbone des deux côtés : lisez le préchauffage indicatif ci-dessous.",
+    "verdict_rappel": "Aide à la préparation. La QMOS (NF EN ISO 15614-1) reste l'essai qui tranche."
   },
   "footer": {
     "disclaimer": "Aide à la préparation du DMOS. Ne se substitue ni à un DMOS qualifié ni à la QMOS. Outil en cours de test, des mises à jour sont prévues prochainement.",
@@ -665,7 +672,7 @@
       "carbone_vide": "Préchauffage non calculé : compléter les données de la carte Analyse thermique.",
       "seuil": "Alerte dilution : au-delà de {seuil} % de dilution totale, le joint sort des zones admises (zone {zone}). À vérifier par macrographie sur l'assemblage de qualification.",
       "hors": "Alerte : avec cette dilution, le joint est hors des zones admises du diagramme de Schaeffler.",
-      "sans_apport": "Aucun apport retenu dans le tableau des 7 apports : analyse par passe non disponible."
+      "sans_apport": "Aucun apport retenu dans le tableau des 5 apports : analyse par passe non disponible."
     },
     "controles_titre": "Contrôles et essais prévus sur l'assemblage de qualification",
     "controles_obs_titre": "Observations (NF EN ISO 15614-1)",
@@ -681,13 +688,13 @@
       "autre": "Autre (dureté, résilience)"
     },
     "obs": {
-      "obs_visuel": "100 % endroit et envers, NF EN ISO 17637. Acceptation NF EN ISO 15614-1 (réf. ISO 5817).",
-      "obs_radio": "100 %, NF EN ISO 17636-1 ou ultrasons NF EN ISO 17640.",
+      "obs_visuel": "NF EN ISO 17637. Acceptation selon NF EN ISO 15614-1 (réf. NF EN ISO 5817).",
+      "obs_radio": "NF EN ISO 17636-1, ou ultrasons NF EN ISO 17640 (épaisseur et matériau le permettant).",
       "obs_radio_mince": "100 %, NF EN ISO 17636-1 (ultrasons non adaptés sous 8 mm).",
-      "obs_ressuage": "100 %, NF EN ISO 3452-1. Remplace la magnétoscopie.",
-      "obs_magneto": "100 %, NF EN ISO 17638.",
+      "obs_ressuage": "NF EN ISO 3452-1.",
+      "obs_magneto": "NF EN ISO 17638.",
       "obs_magneto_na": "Non applicable : métal de base austénitique, amagnétique.",
-      "obs_macro": "NF EN ISO 17639. Mesure de la dilution réelle de la racine.",
+      "obs_macro": "NF EN ISO 17639.",
       "obs_traction": "NF EN ISO 4136.",
       "obs_pliage": "NF EN ISO 5173.",
       "obs_pliage_het": "NF EN ISO 5173 (pliage longitudinal envisageable, joint hétérogène).",
@@ -725,5 +732,13 @@
     "schema_groupe_deux": "{a} et {b}",
     "schema_groupe_plage": "{a} à {b}",
     "note_degourdissement": "dégourdissement"
+  },
+  "mode": {
+    "label": "Niveau d'utilisation",
+    "atelier": "Atelier",
+    "coordinateur": "Coordinateur",
+    "aide_atelier": "Réglages proposés par l'outil, non modifiables. Trois apports au plus, ceux qui restent dans les zones admises.",
+    "aide_coordinateur": "Tous les champs, curseurs liés pour I, U et Vs, cinq apports et le DMOS-P imprimable.",
+    "retour_auto": "Revenir aux valeurs proposées"
   }
 }

@@ -1897,3 +1897,76 @@ a.langues__lien:hover .langues__drapeau {
     display: none;
   }
 }
+
+/* =========================================================================
+   Décision #38 : bascule Atelier / Coordinateur, puces, curseurs liés,
+   verdict en une phrase. Le diagramme de Schaeffler n'est pas concerné.
+   ========================================================================= */
+.mode-bascule { margin-top: var(--sp-4); }
+.mode-bascule .puces { justify-content: center; }
+.puces { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-1); }
+.puce {
+  min-height: 40px;
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--gris-bordure);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--encre);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.puce:hover { border-color: var(--bleu-bordure); background: var(--bleu-voile); }
+.puce[aria-pressed="true"] { background: var(--bleu-fonce); border-color: var(--bleu-fonce); color: #ffffff; font-weight: 600; }
+.puces--mode .puce { min-height: 44px; padding: var(--sp-2) var(--sp-5); font-size: var(--fs-base, 1rem); }
+.select-masque {
+  position: absolute !important;
+  width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.curseur { width: 100%; margin-top: var(--sp-2); accent-color: var(--bleu-fonce); }
+.alerte-ligne {
+  margin-top: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 3px solid var(--ambre);
+  background: var(--ambre-voile);
+  font-size: var(--fs-sm);
+}
+.carte--verdict { border: 1px solid var(--bleu-bordure); background: var(--bleu-voile); }
+.verdict-phrase { font-size: 1.15rem; font-weight: 600; margin: var(--sp-2) 0; }
+
+/* Atelier : réglages proposés, lecture seule, cartes avancées masquées. */
+body[data-mode-ui="atelier"] [data-avance],
+body[data-mode-ui="atelier"] [data-carte="synthese"],
+body[data-mode-ui="atelier"] [data-carte="renvoi-zones"],
+body[data-mode-ui="atelier"] .diagramme-explication,
+body[data-mode-ui="atelier"] .champ--mode,
+body[data-mode-ui="atelier"] [data-retour-auto],
+body[data-mode-ui="atelier"] .curseur,
+body[data-mode-ui="atelier"] [data-toggle-comp],
+body[data-mode-ui="atelier"] .champ:has([data-reglage="energieNominale"]),
+body[data-mode-ui="atelier"] .champ:has([data-reglage="energieCorrigee"]),
+body[data-mode-ui="atelier"] [data-i18n="parametres.reglages_note"] { display: none !important; }
+
+@media print {
+  .mode-bascule, .puces, .curseur, [data-retour-auto], .carte--verdict { display: none !important; }
+}
+
+/* Accueil simplifié (décision #38) : deux portes d'entrée, le reste replié. */
+.hero__actions--double { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); }
+.btn-secondaire {
+  display: inline-block;
+  padding: var(--sp-3) var(--sp-5);
+  border: 1px solid var(--bleu-fonce);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--encre);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-secondaire:hover { background: var(--bleu-voile); color: var(--encre); }
+.en-savoir-plus > summary { cursor: pointer; font-weight: 600; color: var(--bleu); padding: var(--sp-2) 0; }
+.en-savoir-plus[open] > summary { margin-bottom: var(--sp-4); }
+.banque-recherche { max-width: 420px; margin: var(--sp-4) auto 0; display: block; }

@@ -25,8 +25,9 @@ import { dilutionValide, dilutionParDefaut } from "./core/dilution.js?v=20260825
 import { crEqSchaeffler, niEqSchaeffler } from "./core/equivalents.js";
 import { ceIIW } from "./core/carbone_eq.js";
 import { MODE_REGLAGES, propagerReglages, recommanderTungstene, diametreEEConseille } from "./core/reglages.js";
-import { initAnalyse, majAnalyse, donneesDmosP } from "./vue_analyse.js?v=20261206-lot0";
-import { construireDmosP } from "./ui/dmos_p_rendu.js?v=20261126-dmos-p4";
+import { initAnalyse, majAnalyse, donneesDmosP } from "./vue_analyse.js?v=20261206-lot1";
+import { initModeUI } from "./ui/mode_ui.js?v=20261206-lot1";
+import { construireDmosP } from "./ui/dmos_p_rendu.js?v=20261206-lot1";
 
 let BANQUE = { metaux_base: [], metaux_apport: [], electrodes_tungstene: [] };
 let ZONES = {};
@@ -345,6 +346,8 @@ function afficherChampsReglages(valeurs) {
   document.querySelectorAll("[data-reglage]").forEach((champ) => {
     champ.readOnly = modeReglages === MODE_REGLAGES.AUTO;
   });
+  // Curseurs liés du mode Coordinateur (ui/mode_ui.js) : resynchronisés.
+  document.dispatchEvent(new CustomEvent("reglages-maj"));
 }
 
 function valeursReglages(procede) {
@@ -386,6 +389,16 @@ function onReglageInput(champ) {
   recalculer(false);
 }
 
+// Décision #38 : électrode thoriée (WT) choisie à la main, alerte affichée.
+// Le thorium est radioactif ; les électrodes WL / WC le remplacent.
+function majAlerteThorie() {
+  const alerte = document.querySelector("[data-tungstene-thorie]");
+  if (!alerte) return;
+  const index = Number($("#tungstene")?.value);
+  const choix = BANQUE?.electrodes_tungstene?.[index]?.designation || "";
+  alerte.hidden = !(/^WT\d/i.test(choix) && $("#procede").value === "141");
+}
+
 function majTungstene(procede, I) {
   const note = document.querySelector("[data-tungstene-conseil]");
   if (!note || procede !== "141") return;
@@ -404,6 +417,7 @@ function majTungstene(procede, I) {
     const index = BANQUE.electrodes_tungstene.indexOf(recommande);
     if (comboTungstene) comboTungstene.setChoiceByValue(String(index));
     else $("#tungstene").value = String(index);
+    majAlerteThorie();
   }
 }
 
@@ -660,6 +674,7 @@ async function init() {
     initAnalyse(BANQUE, ZONES);
     valeursParDefaut();
     majVisibiliteProcede($("#procede").value);
+    initModeUI(t);
 
     // Recalcul à chaque modification. Les cinq réglages personnalisables
     // passent par leur propagation algébrique avant le rendu.
@@ -677,7 +692,16 @@ async function init() {
     });
     $("#procede").addEventListener("change", onProcedeChange);
     $("#mode-reglages").addEventListener("change", onModeReglagesChange);
-    $("#tungstene").addEventListener("change", () => { tungsteneModifieManuel = true; });
+    $("#tungstene").addEventListener("change", () => { tungsteneModifieManuel = true; majAlerteThorie(); });
+    // Décision #38 : bascule Atelier / Coordinateur (ui/mode_ui.js).
+    document.addEventListener("mode-ui", (e) => {
+      if (e.detail === "atelier" && modeReglages !== MODE_REGLAGES.AUTO) {
+        $("#mode-reglages").value = MODE_REGLAGES.AUTO;
+        onModeReglagesChange();
+      } else {
+        recalculer();
+      }
+    });
     $("#diametre").addEventListener("change", () => { diametreModifieManuel = true; });
 
     // Ouverture / réinitialisation des blocs de composition manuelle.

@@ -40,7 +40,7 @@
     />
     <script src="https://cdn.jsdelivr.net/npm/choices.js@10.2.0/public/assets/scripts/choices.min.js"></script>
 
-    <link rel="stylesheet" href="assets/css/main.css?v=20261126-dmos-p" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261206-lot1" />
     <!-- Fiche imprimable (window.print + @media print - DECISIONS.md #25). -->
     <link rel="stylesheet" href="assets/css/print.css?v=20261126-dmos-p" media="print" />
 
@@ -53,8 +53,8 @@
       src="/gc/count.js"
     ></script>
     <link rel="preload" href="assets/i18n/fr.json" as="fetch" crossorigin="anonymous" />
-    <link rel="preload" href="assets/css/main.css?v=20261126-dmos-p" as="style" />
-    <script type="module" src="assets/js/parametres.js?v=20261206-lot0"></script>
+    <link rel="preload" href="assets/css/main.css?v=20261206-lot1" as="style" />
+    <script type="module" src="assets/js/parametres.js?v=20261206-lot1"></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,7 +64,7 @@
   "applicationCategory": "EngineeringApplication",
   "operatingSystem": "Tous navigateurs",
   "inLanguage": "fr",
-  "description": "Positionnement du joint soudé sur le diagramme de Schaeffler avec prise en compte de la dilution, classement de 7 métaux d'apport, carbone équivalent, énergie de soudage en kJ/cm et température de préchauffage.",
+  "description": "Positionnement du joint soudé sur le diagramme de Schaeffler avec prise en compte de la dilution, classement de 5 métaux d'apport, carbone équivalent, énergie de soudage en kJ/cm et température de préchauffage.",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -170,6 +170,7 @@
                   <label class="champ__label" for="tungstene" data-i18n="parametres.label_tungstene">Électrode tungstène</label>
                   <select id="tungstene" class="champ__select" data-combobox="tungstene"></select>
                   <p class="note" data-tungstene-conseil></p>
+                  <p class="alerte-ligne" data-tungstene-thorie hidden data-i18n="parametres.tungstene_thorie">Électrode thoriée (WT, rouge) : le thorium est radioactif. Préférez WL20 (bleu) ou WC20 (gris), de comportement équivalent.</p>
                 </div>
                 <div class="champ" data-champ="diametre-fil" hidden>
                   <label class="champ__label" for="diametre-fil" data-i18n="parametres.label_diametre_fil">Diamètre fil (mm)</label>
@@ -236,7 +237,7 @@
             </section>
 
             <!-- Dilution -->
-            <section class="carte carte--form">
+            <section class="carte carte--form" data-avance>
               <h2 class="bloc__titre" data-i18n="parametres.section_dilution">Dilution</h2>
               <p class="note" data-i18n="parametres.dilution_note">Le cordon mélange trois parts : le métal A fondu, le métal B fondu et le métal d'apport. Les trois parts font 100 %. La dilution est la somme des deux parts fondues.</p>
               <div class="form-grid form-grid--trois">
@@ -261,7 +262,7 @@
 
           <!-- Résultats (énergie) -->
           <aside class="param-resultats">
-            <section class="carte carte--resultats">
+            <section class="carte carte--resultats" data-avance>
               <h2 class="bloc__titre" data-i18n="parametres.section_resultats">Énergie de soudage</h2>
               <dl class="res">
                 <div class="res__ligne">
@@ -317,7 +318,7 @@
         <section id="analyse" class="analyse">
           <section class="param-intro">
             <h2 class="hero__titre" data-i18n="analyse.titre">Analyse</h2>
-            <p class="param-intro__texte" data-analyse-intro data-i18n="analyse.intro">Placement du joint sur le diagramme de Schaeffler et comparaison de 7 métaux d'apport sur toute la plage de dilution du procédé. L'outil calcule et propose ; il ne qualifie pas.</p>
+            <p class="param-intro__texte" data-analyse-intro data-i18n="analyse.intro">Placement du joint sur le diagramme de Schaeffler et comparaison de 5 métaux d'apport sur toute la plage de dilution du procédé. L'outil calcule et propose ; il ne qualifie pas.</p>
           </section>
 
           <!-- Aucun métal A/B renseigné ci-dessus -->
@@ -434,7 +435,7 @@
 
             <!-- Génération de la fiche placée au point logique du parcours :
                  après lecture du diagramme, avant comparaison des apports. -->
-            <div class="pdf-action">
+            <div class="pdf-action" data-avance>
               <label class="pdf-action__passes" for="dmosp-passes"><span data-i18n="dmosp.passes_label">Nombre de passes du DMOS-P</span>
                 <select id="dmosp-passes"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select>
               </label>
@@ -442,9 +443,9 @@
               <p class="note pdf-action__note" data-i18n="dmosp.note_recto_verso">Pour un recto-verso, choisissez « Recto verso » dans la fenêtre d'impression.</p>
             </div>
 
-            <!-- CARTE 2 - Sélection des 7 apports les plus robustes -->
+            <!-- CARTE 2 - Sélection des 5 apports les plus robustes -->
             <section class="carte carte--form" data-carte="apports">
-              <h2 class="bloc__titre" data-i18n="analyse.carte_apports">Sélection des 7 apports les plus robustes</h2>
+              <h2 class="bloc__titre" data-i18n="analyse.carte_apports">Les 5 apports les plus robustes</h2>
               <p class="note" data-apports-note data-i18n="analyse.apports_note">Chaque apport est contrôlé sur toute la plage de dilution du procédé. Le classement retient d'abord le pire résultat rencontré, puis la part de la plage située en zone idéale. Cliquez une ligne pour afficher le détail sur le diagramme.</p>
               <p class="note" data-duplex-indisponible hidden data-i18n="analyse.duplex_indisponible">Branche duplex/superduplex en cours de validation - la sélection d'apport n'est pas encore proposée pour ces métaux de base.</p>
               <div class="tableau-defilant" data-zone-apports>

@@ -23,7 +23,7 @@
 // contenu se propagent seules grâce aux règles 1 et 3.
 // =========================================================================
 
-const VERSION = "sdb-2026-11-26-dmosp";
+const VERSION = "sdb-2026-12-06-lot1";
 const CACHE = `soudabilite-${VERSION}`;
 
 // Délai d'attente du réseau avant de servir la copie locale (atelier,
@@ -73,6 +73,7 @@ const PRECACHE = [
   "/assets/js/ui/dmos_p_rendu.js",
   "/assets/js/ui/etat_dmos.js",
   "/assets/js/ui/i18n.js",
+  "/assets/js/ui/mode_ui.js",
   "/assets/js/ui/revendeurs.js",
   "/assets/js/ui/schaeffler_svg.js",
   "/assets/js/vue_analyse.js",
