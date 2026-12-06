@@ -10,7 +10,7 @@
     <meta name="description" content="Free weldability calculator: Schaeffler diagram with dilution, filler metal ranking, carbon equivalent, heat input and preheat. Based on EN standards." />
     <!-- Titre en dur (SEO) : ne pas piloter par i18n, doit être présent
          sans exécution de JS pour l'indexation. -->
-    <title>Weldability calculator: Schaeffler, dilution, preheat | Soudabilite.com</title>
+    <title>Weldability calculator: Schaeffler, dilution, preheat</title>
     <link rel="canonical" href="https://soudabilite.com/en/weldability-calculator.html" />
     <link rel="alternate" hreflang="fr" href="https://soudabilite.com/analyse-thermique-metallurgique.html" />
     <link rel="alternate" hreflang="en" href="https://soudabilite.com/en/weldability-calculator.html" />
@@ -20,7 +20,7 @@
     <meta property="og:title" content="Weldability calculator: Schaeffler, dilution, preheat" />
     <meta
       property="og:description"
-      content="Enter the base metals, the welding process and the joint: heat input, Schaeffler diagram with dilution and ranking of the best filler metals."
+      content="Free weldability calculator: Schaeffler diagram with dilution, filler metal ranking, carbon equivalent, heat input and preheat. Based on EN standards."
     />
     <meta property="og:url" content="https://soudabilite.com/en/weldability-calculator.html" />
     <meta property="og:image" content="https://soudabilite.com/apercu-social-github.png" />
@@ -56,6 +56,26 @@
     
     <!-- Navigation : libelles en dur (pas de data-i18n) pour qu'ils
          s'affichent sans dependre du chargement de fr.json. -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://soudabilite.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Weldability calculator",
+      "item": "https://soudabilite.com/en/weldability-calculator.html"
+    }
+  ]
+}
+    </script>
   </head>
   <body>
     <!-- ===================== Barre de navigation ===================== -->
@@ -479,6 +499,7 @@
     <!-- ==================== Pied de page permanent =================== -->
     <footer class="pied">
       <div class="conteneur pied__inner">
+        <nav class="pied__liens" aria-label="Site map" data-pied-liens><ul><li><a href="/en/weldability-calculator.html">Weldability calculator</a></li><li><a href="/en/schaeffler-diagram-calculator.html">Schaeffler diagram</a></li><li><a href="/en/welding-heat-input-calculation.html">Welding heat input</a></li><li><a href="/welding-preheat-calculation.html">Welding preheat</a></li><li><a href="/en/materials-library.html">Materials library</a></li><li><a href="/" hreflang="fr">Français</a></li></ul></nav>
         <p class="pied__disclaimer" data-i18n="footer.disclaimer">Welding preparation aid. It does not replace a qualified WPS or a WPQR. The tool is being tested, updates are planned.</p>
         <div class="pied__compteurs">
           <p class="pied__compteur" data-compteur hidden></p>

@@ -76,3 +76,4 @@
   .fiche dt{margin-top:.3rem}
 }
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.liste-nuances{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.35rem 1rem;padding-left:1.1rem}

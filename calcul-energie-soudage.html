@@ -9,16 +9,16 @@
     <!-- build:signature Tony SANCHEZ / TS-SDB-2026 -->
     <meta name="author" content="Tony SANCHEZ" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Calculer l'énergie de soudage selon la NF EN 1011-1 : formule, rendement thermique par procédé, cas chiffré en TIG sur un tube 316L, kJ/cm et kJ/mm." />
-    <title>Calcul de l'énergie de soudage | Soudabilite.com</title>
+    <meta name="description" content="Formule E = 60 × U × I / V, rendement k par procédé (TIG 0,6, électrode 0,8), apport de chaleur Q en kJ/cm et kJ/mm, exemple chiffré et calculateur gratuit." />
+    <title>Calcul de l'énergie de soudage et de l'apport de chaleur</title>
     <link rel="canonical" href="https://soudabilite.com/calcul-energie-soudage.html" />
     <link rel="alternate" hreflang="fr" href="https://soudabilite.com/calcul-energie-soudage.html" />
     <link rel="alternate" hreflang="en" href="https://soudabilite.com/en/welding-heat-input-calculation.html" />
     <link rel="alternate" hreflang="x-default" href="https://soudabilite.com/calcul-energie-soudage.html" />
     <meta property="og:type" content="article" />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:title" content="Calcul de l'énergie de soudage" />
-    <meta property="og:description" content="Calculer l'énergie de soudage selon la NF EN 1011-1 : formule, rendement thermique par procédé, cas chiffré en TIG sur un tube 316L, kJ/cm et kJ/mm." />
+    <meta property="og:title" content="Calcul de l&#x27;énergie de soudage et de l&#x27;apport de chaleur" />
+    <meta property="og:description" content="Formule E = 60 × U × I / V, rendement k par procédé (TIG 0,6, électrode 0,8), apport de chaleur Q en kJ/cm et kJ/mm, exemple chiffré et calculateur gratuit." />
     <meta property="og:url" content="https://soudabilite.com/calcul-energie-soudage.html" />
     <meta property="og:image" content="https://soudabilite.com/apercu-social-github.png" />
     <meta property="og:image:width" content="1280" />
@@ -226,6 +226,11 @@
             <p>Les 2,93 kJ/cm du cas chiffré valent 0,29 kJ/mm. Avant de comparer une valeur à un DMOS ou à une QMOS, on vérifie l'unité.</p>
           </section>
 
+          <section id="par-nuance" aria-labelledby="t-par-nuance">
+            <h2 id="t-par-nuance">L'énergie dans le dossier de qualification</h2>
+            <p>L'énergie de soudage figure sur le DMOS et sur le PV de qualification : elle fait partie du domaine de validité du mode opératoire. La page <a href="/reglementation-dmos.html">DMOS, QMOS et qualification du soudeur</a> explique ce cycle, et le <a href="/analyse-thermique-metallurgique.html?mode=coordinateur">calculateur en mode Coordinateur</a> reporte l'énergie de chaque passe sur le DMOS-P.</p>
+          </section>
+
           <section id="limites" aria-labelledby="t-limites">
             <h2 id="t-limites">Ce que le calcul ne couvre pas</h2>
             <p><strong>Une énergie calculée n'est pas une énergie mesurée.</strong> Voici le cadre.</p>
@@ -269,6 +274,7 @@
     <!-- ==================== Pied de page permanent =================== -->
     <footer class="pied">
       <div class="conteneur pied__inner">
+        <nav class="pied__liens" aria-label="Plan du site" data-pied-liens><ul><li><a href="/analyse-thermique-metallurgique.html">Calculateur de soudabilité</a></li><li><a href="/diagramme-schaeffler-en-ligne.html">Diagramme de Schaeffler</a></li><li><a href="/calcul-energie-soudage.html">Énergie de soudage</a></li><li><a href="/calcul-prechauffage-soudage.html">Préchauffage</a></li><li><a href="/guide-metallurgique.html">Guide métallurgique</a></li><li><a href="/nuances/">Fiches nuances</a></li><li><a href="/bibliotheque-materiaux.html">Bibliothèque des matériaux</a></li><li><a href="/reglementation-dmos.html">DMOS et QMOS</a></li><li><a href="/en/" hreflang="en">English</a></li></ul></nav>
         <p class="pied__disclaimer" data-i18n="footer.disclaimer">Aide à la préparation du DMOS. Ne se substitue ni à un DMOS qualifié ni à la QMOS. Outil en cours de test, des mises à jour sont prévues prochainement.</p>
         <div class="pied__compteurs">
           <p class="pied__compteur" data-compteur hidden></p>
