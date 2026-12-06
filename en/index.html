@@ -26,7 +26,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
-    <link rel="stylesheet" href="/assets/css/main.css?v=20261102-revendeurs" />
+    <link rel="stylesheet" href="/assets/css/main.css?v=20261206-lot1" />
     <script
       data-goatcounter="https://soudabilite.com/gc/count"
       async
@@ -49,7 +49,7 @@
       "applicationCategory": "EngineeringApplication",
       "operatingSystem": "All web browsers",
       "inLanguage": "fr",
-      "description": "Places a weld joint on the Schaeffler diagram with dilution, ranks 7 filler metals, calculates carbon equivalent, heat input and preheat temperature.",
+      "description": "Places a weld joint on the Schaeffler diagram with dilution, ranks 5 filler metals, calculates carbon equivalent, heat input and preheat temperature.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -177,14 +177,17 @@
             <h1>Free online weldability calculator</h1>
             <p class="gm__chapo">A carbon steel pipe to weld onto a 304L stainless steel nozzle. The drawing gives no filler metal. The question comes before the arc is struck: what will I get in the weld metal, and will the joint hold?</p>
             <p>I built soudabilite.com to answer this question before the first test piece. I work as a technical preparer in industrial piping, and I am a BTS CRCI student. The tool is free, with no account, and every formula refers to its standard.</p>
-            <a class="cta" href="/en/weldability-calculator.html">Open the calculator</a>
+            <div class="hero__actions hero__actions--double">
+              <a class="btn-primaire hero__cta" href="/en/weldability-calculator.html?mode=atelier">I weld (Workshop)</a>
+              <a class="btn-secondaire hero__cta" href="/en/weldability-calculator.html?mode=coordinateur">I prepare a pWPS (Coordinator)</a>
+            </div>
           </header>
 
           <section id="what-it-does" aria-labelledby="t-does">
             <h2 id="t-does">What the calculator does</h2>
             <p><strong>You enter two base metals, a welding process and a joint. The tool chooses the right analysis.</strong></p>
             <ul>
-              <li><strong>Stainless steel or dissimilar joints.</strong> It calculates the chromium and nickel equivalents, builds the dilution line, places the joint on the Schaeffler diagram, estimates the ferrite content and ranks 7 filler metals over the full dilution range of the process.</li>
+              <li><strong>Stainless steel or dissimilar joints.</strong> It calculates the chromium and nickel equivalents, builds the dilution line, places the joint on the Schaeffler diagram, estimates the ferrite content and ranks 5 filler metals over the full dilution range of the process.</li>
               <li><strong>Non-alloy and low-alloy steels.</strong> It calculates the carbon equivalent and the preheat temperature with the Seferian or BWRA method.</li>
               <li><strong>Heat input</strong> with the thermal efficiency factors of EN 1011-1, shown in kJ/cm (1 kJ/mm = 10 kJ/cm).</li>
               <li><strong>Export</strong> of a preparation sheet, which can be used as a preliminary welding procedure specification (pWPS) according to EN ISO 15607.</li>

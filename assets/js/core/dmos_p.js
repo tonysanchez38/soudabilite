@@ -14,7 +14,7 @@ import { classifieZone, ferriteSchaeffler, niveauIdeal } from "./schaeffler.js?v
 import { estInox } from "./aiguillage.js?v=20260825-plage-dilution-1";
 import { rendement } from "./energie.js?v=20260824-energie-diagramme-2";
 
-export const PASSES_MAX = 5;
+export const PASSES_MAX = 3; // Décision #37 : 1 à 3 passes.
 
 function v(comp, element) {
   const x = comp ? comp[element] : 0;
@@ -152,19 +152,22 @@ export function champsProcede(procede, { type, assemblage } = {}) {
 }
 
 // Contrôles prévus sur l'assemblage de qualification (NF EN ISO 15614-1).
-// Références de méthode uniquement : aucune quantité, aucun tableau de
-// norme reproduit. MT impossible dès qu'un métal de base est austénitique.
-export function regleControles({ compA, compB, epaisseur, type }) {
+// Décision #38 (Tony, 06/12/2026) : aucune case OUI / NON n'est remplie
+// automatiquement. Le coordinateur décide sur papier selon le type
+// d'assemblage (bout à bout ou angle) et le code d'application. Le document
+// ne donne que les références de méthode, sans quantité ni tableau de norme.
+// Seule information factuelle conservée en observation : la magnétoscopie
+// est inapplicable sur un métal de base austénitique (amagnétique).
+export function regleControles({ compA, compB } = {}) {
   const amagnetique = estAustenitique(compA) || estAustenitique(compB);
-  const mince = Number.isFinite(Number(epaisseur)) && Number(epaisseur) < 8;
   return [
-    { id: "visuel", oui: true, obs: "obs_visuel" },
-    { id: "radio", oui: true, obs: mince ? "obs_radio_mince" : "obs_radio" },
-    { id: "ressuage", oui: amagnetique, obs: amagnetique ? "obs_ressuage" : null },
-    { id: "magneto", oui: !amagnetique, obs: amagnetique ? "obs_magneto_na" : "obs_magneto" },
-    { id: "macro", oui: true, obs: "obs_macro" },
-    { id: "traction", oui: true, obs: "obs_traction" },
-    { id: "pliage", oui: true, obs: type === "heterogene" ? "obs_pliage_het" : "obs_pliage" },
+    { id: "visuel", oui: null, obs: "obs_visuel" },
+    { id: "radio", oui: null, obs: "obs_radio" },
+    { id: "ressuage", oui: null, obs: "obs_ressuage" },
+    { id: "magneto", oui: null, obs: amagnetique ? "obs_magneto_na" : "obs_magneto" },
+    { id: "macro", oui: null, obs: "obs_macro" },
+    { id: "traction", oui: null, obs: "obs_traction" },
+    { id: "pliage", oui: null, obs: "obs_pliage" },
     { id: "autre", oui: null, obs: "obs_autre" },
   ];
 }

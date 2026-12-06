@@ -108,7 +108,8 @@
     "col_ti": "%Ti",
     "non_applicable": "-",
     "detail_ajouter": "+ full composition",
-    "detail_retirer": "- full composition"
+    "detail_retirer": "- full composition",
+    "recherche_placeholder": "Search a grade (304L, S355, P265GH...)"
   },
   "parametres": {
     "titre": "Parameters and weldability analysis",
@@ -309,11 +310,12 @@
       }
     ],
     "groupe_nuances_courantes": "Most used",
-    "groupe_nuances_autres": "All other grades"
+    "groupe_nuances_autres": "All other grades",
+    "tungstene_thorie": "Thoriated electrode (WT, red): thorium is radioactive. Prefer WL20 (blue) or WC20 (grey), which behave the same way."
   },
   "analyse": {
     "titre": "Analysis",
-    "intro": "The joint is placed on the Schaeffler diagram and 7 filler metals are compared over the whole dilution range of the process. The tool calculates and proposes; it does not qualify.",
+    "intro": "The joint is placed on the Schaeffler diagram and 5 filler metals are compared over the whole dilution range of the process. The tool calculates and proposes; it does not qualify.",
     "intro_carbone": "Cold cracking risk for this joint between non-alloy or low-alloy steels: carbon equivalent and the right preheat method (Seferian or BWRA). The tool calculates and proposes; it does not qualify.",
     "message_vide": "Enter metals A and B above (composition) to display the Schaeffler diagram and the filler metal selection.",
     "carte_diagramme": "Schaeffler diagram",
@@ -355,7 +357,7 @@
     "diagramme_difference_lecture_texte": "The blue zone is the first target of the tool. The green zone widens the range to look at. The white corridor keeps a historical fallback when the first two zones cannot be reached.",
     "diagramme_difference_limite_titre": "An estimate, not a qualification",
     "diagramme_difference_limite_texte": "The diagram estimates a metallurgical trend from the compositions and the dilution you entered. It does not guarantee the real structure of the weld metal or the properties of the joint. The final check is the WPS, the WPQR that applies and, when needed, a real ferrite measurement.",
-    "carte_apports": "The 7 most robust filler metals",
+    "carte_apports": "The 5 most robust filler metals",
     "apports_note": "Each filler metal is checked over the whole dilution range of the process. The ranking looks first at the worst result found, then at the share of the range inside the ideal zone. Click a row to see the detail on the diagram.",
     "apports_vide": "No filler metal listed for this process - use manual entry.",
     "duplex_indisponible": "The duplex and super duplex branch is still being checked. No filler metal selection is proposed yet for these base metals.",
@@ -507,7 +509,12 @@
       "mediocre": "poor weldability"
     },
     "prechauffe_indicatif": "Indicative method: check against EN 1011-2 before drafting any WPS.",
-    "risque_vigilance_chaud": "Caution: less than 5 % ferrite. Higher hot-cracking sensitivity (primary austenitic solidification)."
+    "risque_vigilance_chaud": "Caution: less than 5 % ferrite. Higher hot-cracking sensitivity (primary austenitic solidification).",
+    "carte_apports_atelier": "Recommended filler metals",
+    "verdict_titre": "In one sentence",
+    "verdict_apport": "Recommended filler metal: {apport}, {verdict}.",
+    "verdict_carbone": "Carbon steel on both sides: read the indicative preheat below.",
+    "verdict_rappel": "Preparation aid. The WPQR (EN ISO 15614-1) remains the deciding test."
   },
   "footer": {
     "disclaimer": "Welding preparation aid. It does not replace a qualified WPS or a WPQR. The tool is being tested, updates are planned.",
@@ -551,5 +558,13 @@
   "dmosp": {
     "passes_label": "Number of passes on the pWPS",
     "note_recto_verso": "For double-sided printing, choose “Two-sided” in the print dialog. The pWPS is issued in French (NF EN ISO 15609-1 template)."
+  },
+  "mode": {
+    "label": "User level",
+    "atelier": "Workshop",
+    "coordinateur": "Coordinator",
+    "aide_atelier": "Settings proposed by the tool, read only. Up to three filler metals, those that stay in the accepted zones.",
+    "aide_coordinateur": "All fields, linked sliders for I, U and travel speed, five filler metals and the printable pWPS.",
+    "retour_auto": "Back to proposed values"
   }
 }

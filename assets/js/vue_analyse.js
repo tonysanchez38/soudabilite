@@ -431,8 +431,16 @@ function majMeilleursApports() {
     apportsSupplementaires: apportManuel ? [apportManuel] : [],
     forcerSupplementaires: true,
     plageDilution: plageDilution(ETAT.procede),
-    n: 7,
+    n: 5,
   });
+  // Décision #38 : 5 apports en mode Coordinateur ; en mode Atelier, au plus
+  // 3 apports, sans ceux qui sortent des zones admises sur la plage.
+  let affichees = rows;
+  if (modeUI() === "atelier") {
+    affichees = rows.filter((r) => (r.analysePlage?.niveauPire ?? r.niveau) !== "hors").slice(0, 3);
+    if (affichees.length === 0) affichees = rows.slice(0, 1);
+  }
+  dernieresLignes = affichees;
 
   if (rows.length === 0) {
     const tr = document.createElement("tr");
@@ -447,7 +455,7 @@ function majMeilleursApports() {
   }
 
   let uneRobuste = false;
-  rows.forEach((r) => {
+  affichees.forEach((r) => {
     const analyse = r.analysePlage;
     const tr = document.createElement("tr");
     tr.className = "apport-ligne";
@@ -568,6 +576,7 @@ function definirC(comp, designation, saisieLibre, analysePlage = null) {
   selectionC = { metal: C, jointMetal: J, analysePlage };
   majDiagramme();
   majSynthese();
+  majVerdict();
 }
 
 function choisirApport(r, tr) {
@@ -792,16 +801,78 @@ export function majAnalyse(etat) {
   majMeilleursApports();
   majDiagramme();
   majSynthese();
+  majVerdict();
+}
+
+// --- Verdict en une phrase (décision #38) ----------------------------------
+// Relu dans ce qui est déjà affiché : premier apport du tableau, ou
+// préchauffage de la carte thermique. Aucun nouveau calcul.
+let dernieresLignes = [];
+export function modeUI() {
+  return document.body?.dataset.modeUi === "atelier" ? "atelier" : "coordinateur";
+}
+
+function carteVerdict() {
+  let carte = $("[data-carte=verdict]");
+  if (!carte) {
+    const contenu = $("[data-analyse=contenu]");
+    if (!contenu) return null;
+    carte = document.createElement("section");
+    carte.className = "carte carte--verdict";
+    carte.dataset.carte = "verdict";
+    contenu.prepend(carte);
+  }
+  return carte;
+}
+
+function majVerdict() {
+  const carte = carteVerdict();
+  if (!carte) return;
+  const titre = document.createElement("h2");
+  titre.className = "bloc__titre";
+  titre.textContent = t("analyse.verdict_titre");
+  const phrase = document.createElement("p");
+  phrase.className = "verdict-phrase";
+  if (MODE.type === "carbone") {
+    const bloc = document.querySelector('[data-carte="carbone"] [data-methode-bloc]:not([hidden])');
+    const valeurs = [...(bloc?.querySelectorAll("tbody td") || [])]
+      .filter((td) => !/dégourdissement|hors tableau/i.test(td.closest("tr")?.textContent || ""))
+      .map((td) => td.textContent.match(/^(\d+)\s*°C$/)).filter(Boolean).map((m) => Number(m[1]));
+    phrase.textContent = valeurs.length
+      ? texteModele("analyse.verdict_prechauffe", { tp: Math.max(...valeurs) })
+      : t("analyse.verdict_sans_prechauffe");
+  } else {
+    const premier = dernieresLignes[0];
+    if (!premier) {
+      phrase.textContent = t("analyse.apports_vide");
+    } else {
+      const niveau = premier.analysePlage?.niveauPire ?? premier.niveau;
+      phrase.textContent = texteModele("analyse.verdict_apport", {
+        apport: premier.designation,
+        verdict: t(cleVerdictPlage(niveau)).toLowerCase(),
+      });
+    }
+  }
+  const rappel = document.createElement("p");
+  rappel.className = "note";
+  rappel.textContent = t("analyse.verdict_rappel");
+  carte.replaceChildren(titre, phrase, rappel);
+}
+
+// Groupe ISO/TR 15608 lu dans la banque (null si saisie libre ou ambigu).
+function groupe15608(designation) {
+  return (BANQUE.metaux_base || []).find((m) => m.designation === designation)?.groupe_iso_15608 ?? null;
 }
 
 // Données de l'analyse pour le DMOS-P imprimable (décision #36) : métaux,
 // apport retenu, dilution (fractions) et type d'assemblage tels qu'affichés.
 // Aucun recalcul ici, zéro écart avec l'écran (décision #9).
+
 export function donneesDmosP() {
   if (!A || !B) return null;
   return {
-    A: { designation: A.designation, comp: A.comp },
-    B: { designation: B.designation, comp: B.comp },
+    A: { designation: A.designation, comp: A.comp, groupe: groupe15608(A.designation) },
+    B: { designation: B.designation, comp: B.comp, groupe: groupe15608(B.designation) },
     C: selectionC ? { designation: selectionC.metal.designation, comp: selectionC.metal.comp } : null,
     dA, dB, dC,
     type: MODE.type,

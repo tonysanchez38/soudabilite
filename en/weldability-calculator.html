@@ -38,7 +38,7 @@
     />
     <script src="https://cdn.jsdelivr.net/npm/choices.js@10.2.0/public/assets/scripts/choices.min.js"></script>
 
-    <link rel="stylesheet" href="/assets/css/main.css?v=20261126-dmos-p" />
+    <link rel="stylesheet" href="/assets/css/main.css?v=20261206-lot1" />
     <!-- Fiche imprimable (window.print + @media print - DECISIONS.md #25). -->
     <link rel="stylesheet" href="/assets/css/print.css?v=20261126-dmos-p" media="print" />
 
@@ -51,8 +51,8 @@
       src="/gc/count.js"
     ></script>
     <link rel="preload" href="/assets/i18n/fr.json" as="fetch" crossorigin="anonymous" />
-    <link rel="preload" href="/assets/css/main.css?v=20261126-dmos-p" as="style" />
-    <script type="module" src="/assets/js/parametres.js?v=20261206-lot0"></script>
+    <link rel="preload" href="/assets/css/main.css?v=20261206-lot1" as="style" />
+    <script type="module" src="/assets/js/parametres.js?v=20261206-lot1"></script>
     
     <!-- Navigation : libelles en dur (pas de data-i18n) pour qu'ils
          s'affichent sans dependre du chargement de fr.json. -->
@@ -146,6 +146,7 @@
                   <label class="champ__label" for="tungstene" data-i18n="parametres.label_tungstene">Tungsten electrode</label>
                   <select id="tungstene" class="champ__select" data-combobox="tungstene"></select>
                   <p class="note" data-tungstene-conseil></p>
+                  <p class="alerte-ligne" data-tungstene-thorie hidden data-i18n="parametres.tungstene_thorie">Électrode thoriée (WT, rouge) : le thorium est radioactif. Préférez WL20 (bleu) ou WC20 (gris), de comportement équivalent.</p>
                 </div>
                 <div class="champ" data-champ="diametre-fil" hidden>
                   <label class="champ__label" for="diametre-fil" data-i18n="parametres.label_diametre_fil">Wire diameter (mm)</label>
@@ -212,7 +213,7 @@
             </section>
 
             <!-- Dilution -->
-            <section class="carte carte--form">
+            <section class="carte carte--form" data-avance>
               <h2 class="bloc__titre" data-i18n="parametres.section_dilution">Dilution</h2>
               <p class="note" data-i18n="parametres.dilution_note">The weld metal mixes three parts: melted metal A, melted metal B and filler metal. The three parts add up to 100 %. Dilution is the sum of the two melted base metal parts.</p>
               <div class="form-grid form-grid--trois">
@@ -237,7 +238,7 @@
 
           <!-- Résultats (énergie) -->
           <aside class="param-resultats">
-            <section class="carte carte--resultats">
+            <section class="carte carte--resultats" data-avance>
               <h2 class="bloc__titre" data-i18n="parametres.section_resultats">Heat input</h2>
               <dl class="res">
                 <div class="res__ligne">
@@ -293,7 +294,7 @@
         <section id="analyse" class="analyse">
           <section class="param-intro">
             <h2 class="hero__titre" data-i18n="analyse.titre">Analysis</h2>
-            <p class="param-intro__texte" data-analyse-intro data-i18n="analyse.intro">The joint is placed on the Schaeffler diagram and 7 filler metals are compared over the whole dilution range of the process. The tool calculates and proposes; it does not qualify.</p>
+            <p class="param-intro__texte" data-analyse-intro data-i18n="analyse.intro">The joint is placed on the Schaeffler diagram and 5 filler metals are compared over the whole dilution range of the process. The tool calculates and proposes; it does not qualify.</p>
           </section>
 
           <!-- Aucun métal A/B renseigné ci-dessus -->
@@ -410,7 +411,7 @@
 
             <!-- Génération de la fiche placée au point logique du parcours :
                  après lecture du diagramme, avant comparaison des apports. -->
-            <div class="pdf-action">
+            <div class="pdf-action" data-avance>
               <label class="pdf-action__passes" for="dmosp-passes"><span data-i18n="dmosp.passes_label">Number of passes on the pWPS</span>
                 <select id="dmosp-passes"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select>
               </label>
@@ -418,7 +419,7 @@
               <p class="note pdf-action__note" data-i18n="dmosp.note_recto_verso">For double-sided printing, choose “Two-sided” in the print dialog. The pWPS is issued in French (NF EN ISO 15609-1 template).</p>
             </div>
 
-            <!-- CARTE 2 - Sélection des 7 apports les plus robustes -->
+            <!-- CARTE 2 - Sélection des 5 apports les plus robustes -->
             <section class="carte carte--form" data-carte="apports">
               <h2 class="bloc__titre" data-i18n="analyse.carte_apports">The 7 most robust filler metals</h2>
               <p class="note" data-apports-note data-i18n="analyse.apports_note">Each filler metal is checked over the whole dilution range of the process. The ranking looks first at the worst result found, then at the share of the range inside the ideal zone. Click a row to see the detail on the diagram.</p>

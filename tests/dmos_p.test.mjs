@@ -25,12 +25,12 @@ assert.equal(numeroDmosP("141", "heterogene"), "DMOS-P-141-HET-01");
 assert.equal(numeroDmosP("111", "inox"), "DMOS-P-111-HOM-01");
 assert.deepEqual(rolesPasses(1), ["unique"]);
 assert.deepEqual(rolesPasses(2), ["racine", "finition"]);
-assert.deepEqual(rolesPasses(5), ["racine", "remplissage", "remplissage", "remplissage", "finition"]);
+assert.deepEqual(rolesPasses(3), ["racine", "remplissage", "finition"]);
+assert.equal(PASSES_MAX, 3); // décision #37
 assert.equal(rolesPasses(9).length, PASSES_MAX);
 // Angle : rôle par couche de cordons juxtaposés (1 ; 2-3 ; ...).
 assert.deepEqual(rolesPasses(3, "FW"), ["racine", "finition", "finition"]);
-assert.deepEqual(rolesPasses(5, "FW"), ["racine", "remplissage", "remplissage", "finition", "finition"]);
-assert.deepEqual(couchesAngle(4), [1, 3]);
+assert.deepEqual(couchesAngle(3), [1, 2]);
 assert.equal(dilutionsParPasse("141", 0.2, 0.1, 3, "FW")[2].role, "finition");
 
 // Dilution : passe 1 = saisie (suggestion bords droits TIG = 15/15/70),
@@ -39,9 +39,9 @@ const sug = dilutionParDefaut("141", "BW", "droit");
 assert.deepEqual([sug.dA, sug.dB, sug.dC].map((x) => Math.round(x)), [15, 15, 70]);
 const dil = dilutionsParPasse("141", 0.15, 0.15, 2);
 proche(dil[0].dC, 0.70); proche(dil[1].dA, 0.075); proche(dil[1].dC, 0.85);
-const dil5 = dilutionsParPasse("141", 0.15, 0.15, 5);
-assert.equal(dil5.length, 5);
-proche(dil5[4].dC, 0.85);
+const dil5 = dilutionsParPasse("141", 0.15, 0.15, 3);
+assert.equal(dil5.length, 3);
+proche(dil5[2].dC, 0.85);
 // Saisie déjà sous la borne basse : reprise telle quelle.
 proche(dilutionsParPasse("141", 0.05, 0.05, 2)[1].dC, 0.90);
 
@@ -72,12 +72,13 @@ const ee = champsProcede("111", { type: "carbone", assemblage: "BW" });
 assert.equal(ee.polarite, null); assert.equal(ee.etuvage, null); assert.equal(ee.gazEndroit, "sans_objet");
 assert.equal(champsProcede("135", { type: "carbone" }).methode, "methode_sa");
 
-// Contrôles : 304 L austénitique => ressuage OUI, magnétoscopie NON.
+// Contrôles (décision #38) : aucune case remplie automatiquement ;
+// magnétoscopie signalée inapplicable sur métal austénitique.
 assert.ok(estAustenitique(L304)); assert.ok(!estAustenitique(P265));
-const cnd = Object.fromEntries(regleControles({ compA: P265, compB: L304, epaisseur: 3, type: "heterogene" }).map((c) => [c.id, c]));
-assert.equal(cnd.ressuage.oui, true); assert.equal(cnd.magneto.oui, false); assert.equal(cnd.magneto.obs, "obs_magneto_na");
-assert.equal(cnd.radio.obs, "obs_radio_mince"); assert.equal(cnd.pliage.obs, "obs_pliage_het");
-const cndC = Object.fromEntries(regleControles({ compA: P265, compB: P265, epaisseur: 12, type: "carbone" }).map((c) => [c.id, c]));
-assert.equal(cndC.magneto.oui, true); assert.equal(cndC.ressuage.oui, false); assert.equal(cndC.radio.obs, "obs_radio");
+const cnd = Object.fromEntries(regleControles({ compA: P265, compB: L304 }).map((c) => [c.id, c]));
+assert.ok(Object.values(cnd).every((c) => c.oui === null));
+assert.equal(cnd.magneto.obs, "obs_magneto_na");
+const cndC = Object.fromEntries(regleControles({ compA: P265, compB: P265 }).map((c) => [c.id, c]));
+assert.equal(cndC.magneto.obs, "obs_magneto");
 
 console.log("dmos_p.test.mjs : OK");

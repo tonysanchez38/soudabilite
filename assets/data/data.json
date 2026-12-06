@@ -11,7 +11,8 @@
       "WRC_1992": "Cr_eq = %Cr + %Mo + 0.7*%Nb ; Ni_eq = %Ni + 35*%C + 20*%N + 0.25*%Cu"
     },
     "usage_apports": "2026-11-04 : champ « usage » par apport. assemblage = proposé dans la sélection des 7 ; refractaire = proposé seulement si un métal de base porte « refractaire »: true ; rechargement et fonte = jamais proposés (visibles dans la bibliothèque).",
-    "nettoyage_2026_11_04": "Retirés (données incohérentes ou incomplètes) : bases X 70 Cr Mo 15, 34 Cr Mo S 4, 11SMnPb37, Z 5 CNDU 21 08, X10 Cr Ni 18 10, X 39 Cr 13 ; apports Divers 1, Divers 2, Divers 3, TIG AlMg5 (ER5356) [alu - hors Schaeffler], TIG AlSi5 (ER4043) [alu - hors Schaeffler], TIG Titane (Ti) [hors Schaeffler], FILALU Al Mg 5 [alu - hors Schaeffler], ERCuSi-A CuSi3 [bronze-hors Schaeffler], ERCuAl-A2 CuAl8 [bronze-hors Schaeffler], SAFINOX R 312, INERTROD 316L Si, INERTROD 318 Si, OK 67.45 (0.09)."
+    "nettoyage_2026_11_04": "Retirés (données incohérentes ou incomplètes) : bases X 70 Cr Mo 15, 34 Cr Mo S 4, 11SMnPb37, Z 5 CNDU 21 08, X10 Cr Ni 18 10, X 39 Cr 13 ; apports Divers 1, Divers 2, Divers 3, TIG AlMg5 (ER5356) [alu - hors Schaeffler], TIG AlSi5 (ER4043) [alu - hors Schaeffler], TIG Titane (Ti) [hors Schaeffler], FILALU Al Mg 5 [alu - hors Schaeffler], ERCuSi-A CuSi3 [bronze-hors Schaeffler], ERCuAl-A2 CuAl8 [bronze-hors Schaeffler], SAFINOX R 312, INERTROD 316L Si, INERTROD 318 Si, OK 67.45 (0.09).",
+    "groupes_iso_15608_2026_12_06": "Groupes ISO/TR 15608 renseignés le 06/12/2026 (décision #38) : critères du rapport Normes (limite d'élasticité, teneurs Cr, Ni, C) et index Certilas pour les CrMo. Nuances ambiguës laissées vides (36NiCrMo16, 25CD4S, 42CrMo4, S420, INVAR, Nicrofer 3220)."
   },
   "metaux_base": [
     {
@@ -27,7 +28,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -61,7 +62,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -95,7 +96,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.2",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -129,7 +130,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.2",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -231,7 +232,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -265,7 +266,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.2",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -299,7 +300,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "5.2",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -333,7 +334,7 @@
         "Ti": 0.03,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -367,7 +368,7 @@
         "Ti": 0.03,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -401,7 +402,7 @@
         "Ti": 0.03,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -435,7 +436,7 @@
         "Ti": 0.03,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.2",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -469,7 +470,7 @@
         "Ti": 0.03,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.2",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -503,7 +504,7 @@
         "Ti": 0.03,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.2",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -537,7 +538,7 @@
         "Ti": 0.03,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.2",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -571,7 +572,7 @@
         "Ti": 0.03,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.3",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -605,7 +606,7 @@
         "Ti": 0.03,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.3",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -639,7 +640,7 @@
         "Ti": 0.03,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.3",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -673,7 +674,7 @@
         "Ti": 0.03,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.3",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -707,7 +708,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "8.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -741,7 +742,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "8.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -775,7 +776,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "8.2",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -810,7 +811,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "8.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -844,7 +845,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "8.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -878,7 +879,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "8.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -912,7 +913,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "8.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -946,7 +947,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "8.2",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -981,7 +982,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "8.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -1015,7 +1016,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "8.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -1049,7 +1050,7 @@
         "Ti": 0.55,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "8.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -1083,7 +1084,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "7.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -1220,7 +1221,7 @@
         "Ti": null,
         "N": 0.27
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "10.2",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -1254,7 +1255,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "8.2",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -1323,7 +1324,7 @@
         "Ti": 0.6,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "8.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -1357,7 +1358,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "8.2",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -1392,7 +1393,7 @@
         "Ti": null,
         "N": null
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "11.2",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -1426,7 +1427,7 @@
         "Ti": 0.0,
         "N": 0.0
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -1460,7 +1461,7 @@
         "Ti": 0.0,
         "N": 0.0
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -1494,7 +1495,7 @@
         "Ti": 0.0,
         "N": 0.0
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "1.2",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -1528,7 +1529,7 @@
         "Ti": 0.0,
         "N": 0.0
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "5.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {
@@ -1562,7 +1563,7 @@
         "Ti": 0.0,
         "N": 0.17
       },
-      "groupe_iso_15608": null,
+      "groupe_iso_15608": "10.1",
       "source": "Excel v1 Tony Sanchez",
       "equivalents": {
         "Schaeffler": {

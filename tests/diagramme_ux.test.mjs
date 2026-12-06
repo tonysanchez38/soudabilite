@@ -27,7 +27,7 @@ assert.equal(
 );
 assert.match(traductions.analyse.diagramme_difference_traces_texte, /digitalisées/);
 assert.match(traductions.analyse.diagramme_difference_limite_texte, /Il ne garantit ni la structure réelle/);
-assert.equal(traductions.analyse.carte_apports, "Sélection des 7 apports les plus robustes");
+assert.equal(traductions.analyse.carte_apports, "Les 5 apports les plus robustes");
 assert.equal(traductions.analyse.col_plage, "Plage testée");
 assert.equal(traductions.analyse.col_couverture_ideale, "Part en zone idéale");
 assert.equal(traductions.analyse.plage_ideal, "Idéal sur toute la plage");
@@ -55,9 +55,9 @@ assert.match(rendu, /AF: \[31\.0, 17\.2\]/);
 assert.match(rendu, /meilleureAncreBande\(15, 20\), tr\("analyse\.diag_label_acceptable", "ACCEPTABLE"\)/);
 assert.match(rendu, /lignes: tr\("analyse\.diag_label_corridor", "CORRIDOR\|DE SÉCURITÉ"\)/);
 assert.match(rendu, /\[10, 15, 20\]\.includes\(pct\)/);
-assert.match(parametres, /vue_analyse\.js\?v=20261206-lot0/);
+assert.match(parametres, /vue_analyse\.js\?v=20261206-lot1/);
 assert.match(parametres, /core\/energie\.js\?v=20260824-energie-diagramme-2/);
-assert.match(page, /parametres\.js\?v=20261206-lot0/);
+assert.match(page, /parametres\.js\?v=20261206-lot1/);
 // La carte des zones a quitté la page d'analyse pour le guide métallurgique.
 const guide = await readFile(new URL("guide-metallurgique.html", racine), "utf8");
 assert.match(guide, /<section id="zones-metallurgiques"/);

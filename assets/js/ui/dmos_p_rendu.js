@@ -16,8 +16,8 @@ import { crEqSchaeffler, niEqSchaeffler } from "../core/equivalents.js";
 import { ceIIW } from "../core/carbone_eq.js";
 import {
   PASSES_MAX, numeroDmosP, dilutionsParPasse, analysePasses, seuilBascule, couchesAngle,
-  energiesJcm, champsProcede, regleControles,
-} from "../core/dmos_p.js?v=20261126-dmos-p3";
+  energiesJcm, champsProcede, regleControles, estAustenitique,
+} from "../core/dmos_p.js?v=20261206-lot1";
 
 let L = null; // libellés du bloc dmosp (fr.json)
 
@@ -333,8 +333,8 @@ function construireRecto(d, a) {
   const pre = a.prechauffe;
   const controles = a.controles.map((c) => `
     <tr class="dmosp-r"><td>${esc(L.controles[c.id])}</td><td class="dmosp-on">${esc(L.oui_non)}</td>
-      ${c.oui == null ? `<td class="dmosp-v dmosp-uz">${esc(V.a_definir)}</td>` : `<td class="dmosp-v dmosp-b">${esc(c.oui ? V.oui : V.non)}</td>`}
-      <td class="dmosp-obs${c.oui == null ? " dmosp-uzt" : ""}">${esc(c.obs ? L.obs[c.obs] : "")}</td></tr>`).join("");
+      ${c.oui == null ? `<td class="dmosp-v"></td>` : `<td class="dmosp-v dmosp-b">${esc(c.oui ? V.oui : V.non)}</td>`}
+      <td class="dmosp-obs">${esc(c.obs ? L.obs[c.obs] : "")}</td></tr>`).join("");
 
   return `
   <div class="dmosp-filigrane">${esc(L.filigrane)}</div>
@@ -358,7 +358,7 @@ function construireRecto(d, a) {
     <tr class="dmosp-r4"><td>${esc(L.fabricant)}</td>${cellule(null)}<td>${esc(L.spec)}</td>${cellule(null)}${cellule(null)}</tr>
     <tr class="dmosp-r4"><td>${esc(L.qmos)}</td>${cellule(L.qmos_val)}<td>${esc(L.nuance)}</td>${cellule(court(d.A.designation), { limite: 24 })}${cellule(court(d.B.designation), { limite: 24 })}</tr>
     <tr class="dmosp-r4"><td>${esc(L.qualif)}</td>${cellule(L.qualif_val)}<td>${esc(L.coulee)}</td>${cellule(L.coulee_val)}${cellule(L.coulee_val)}</tr>
-    <tr class="dmosp-r4"><td>${esc(L.type_joint)}</td>${cellule(`${d.assemblage}, ${L.pt_a_preciser}`)}<td>${esc(L.groupe)}</td>${cellule(null)}${cellule(null)}</tr>
+    <tr class="dmosp-r4"><td>${esc(L.type_joint)}</td>${cellule(`${d.assemblage}, ${L.pt_a_preciser}`)}<td>${esc(L.groupe)}</td>${cellule(d.A.groupe)}${cellule(d.B.groupe)}</tr>
     <tr class="dmosp-r4"><td colspan="2" rowspan="2" class="dmosp-prep"><b>${esc(L.preparation)}</b><br>${esc(prep)}</td><td>${esc(L.epaisseur)}</td>${cellule(Number.isFinite(d.epA) ? dec(d.epA, d.epA % 1 ? 1 : 0) : null)}${cellule(Number.isFinite(d.epB) ? dec(d.epB, d.epB % 1 ? 1 : 0) : null)}</tr>
     <tr class="dmosp-r4"><td>${esc(L.diametre)}</td>${cellule(null)}${cellule(null)}</tr>
   </table>
@@ -379,7 +379,7 @@ function construireRecto(d, a) {
     <tr class="dmosp-r"><td>${esc(TH.prechauffage)}</td>${cellule(pre.oui, { gras: true })}<td>${esc(TH.t_mini)}</td>${cellule(pre.tmini)}<td>${esc(TH.duree)}</td>${cellule(pre.duree)}</tr>
     <tr class="dmosp-r"><td>${esc(TH.post)}</td>${cellule(null)}<td>${esc(TH.t)}</td>${cellule(null)}<td>${esc(TH.duree)}</td>${cellule(null)}</tr>
     <tr class="dmosp-r"><td>${esc(TH.pwht)}</td>${cellule(null)}<td>${esc(TH.t)}</td>${cellule(null)}<td>${esc(TH.duree)}</td>${cellule(null)}</tr>
-    <tr><td class="dmosp-h92">${esc(TH.entre_passes)}</td>${cellule(null)}<td colspan="4" class="dmosp-alerte">${a.alerte}</td></tr>
+    <tr><td class="dmosp-h92">${esc(TH.entre_passes)}</td>${cellule(a.interpasse)}<td colspan="4" class="dmosp-alerte">${a.alerte}</td></tr>
   </table>
 
   <table class="dmosp-t">
@@ -632,6 +632,10 @@ export async function construireDmosP(fiche, d, zones) {
       epaisseur: Math.max(...[d.epA, d.epB].filter(Number.isFinite)),
     }),
   };
+  // Décision #38 : 150 °C maximum entre passes dès qu'un métal de base est
+  // austénitique (pratique citée par le rapport Métallurgie du 05/12/2026,
+  // MIGAL.CO / ABS). Valeur de pratique, pas une exigence normative.
+  a.interpasse = estAustenitique(d.A.comp) || estAustenitique(d.B.comp) ? "150" : null;
   a.prechauffe = synthesePrechauffe(d);
   a.alerte = texteAlerte(d, a);
   a.alerteTexte = a.alerte;
