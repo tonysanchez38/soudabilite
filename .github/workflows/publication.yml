@@ -37,6 +37,10 @@ jobs:
   publier:
     needs: construire
     runs-on: ubuntu-latest
+    # Tant que la source GitHub Pages reste « Deploy from a branch », la
+    # publication classique sert le dépôt brut et cette étape est sans effet.
+    # Réglage à faire une fois : Settings > Pages > Source : GitHub Actions.
+    continue-on-error: true
     environment:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
