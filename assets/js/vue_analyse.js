@@ -275,7 +275,9 @@ function majBWRA() {
 
   const diametre = Number($("#bwra-diametre")?.value) || 4;
   const typeElectrode = traduireEnrobage(ETAT.enrobage);
-  const epaisseurs = [ETAT.epA, ETAT.epB];
+  const epaisseurs = epaisseursTSN(ETAT.epA, ETAT.epB, ETAT.assemblage);
+  const noteAngle = $("[data-bwra-angle]");
+  if (noteAngle) noteAngle.hidden = ETAT.assemblage !== "FW";
   const labels = [
     t("analyse.col_metal"), t("analyse.col_ceq_bwra"),
     t("analyse.col_indice_bwra"), t("analyse.col_tp"), t("analyse.col_tracabilite"),
@@ -285,15 +287,34 @@ function majBWRA() {
     const ceq = ceqBWRA(m.comp);
     const r = tpBWRA(ceq, typeElectrode, epaisseurs, diametre);
     const tr = document.createElement("tr");
+    // Repère lu par le DMOS-P (parametres.js), indépendant de la langue.
+    if (r.cas === "degourdissement") tr.dataset.degourdissement = "1";
     ajouterCellules(tr, [
       m.designation + (m.saisieLibre ? ` ${t("analyse.saisie_libre")}` : ""),
       ceq.toFixed(3),
       r.indice,
       texteTp(r.valeur),
-      r.note,
+      noteBWRA(r),
     ], labels);
     corps.appendChild(tr);
   }
+}
+
+// Chemins d'évacuation de la chaleur pour le TSN. Bout à bout : deux
+// chemins (une épaisseur de chaque côté). Angle en T : trois chemins, la
+// pièce traversante compte deux fois. Sans savoir laquelle traverse, on
+// retient la plus épaisse : c'est le cas le plus pénalisant.
+function epaisseursTSN(epA, epB, assemblage) {
+  const a = Number(epA) || 0;
+  const b = Number(epB) || 0;
+  return assemblage === "FW" ? [a, b, Math.max(a, b)] : [a, b];
+}
+
+function noteBWRA(r) {
+  if (r.cas === "degourdissement") return t("analyse.bwra_degourdissement");
+  const base = texteModele("analyse.bwra_palier", { tsn: r.tsn.toFixed(1), indice: r.indice });
+  if (r.cas !== "interpole") return base;
+  return `${base} ${texteModele("analyse.bwra_interpole", { lo: r.lo, hi: r.hi, vlo: r.vLo, vhi: r.vHi })}`;
 }
 
 // --- Diagramme --------------------------------------------------------
@@ -605,16 +626,22 @@ function majSynthese() {
   const corps = $("[data-synth=valeurs]");
   corps.replaceChildren();
 
+  // DeLong ajoute l'azote au Ni éq. Sans teneur en azote connue, la valeur
+  // recopierait Schaeffler : on l'écrit plutôt que d'afficher un faux calcul.
+  const nA = azoteConnu(A.comp), nB = azoteConnu(B.comp);
+  const nC = selectionC ? azoteConnu(selectionC.metal.comp) : true;
   const lignes = [
-    [t("analyse.val_metalA"), A],
-    [t("analyse.val_metalB"), B],
-    [t("analyse.val_dmelange"), D],
+    [nomCourt(A, t("analyse.val_metalA")), A, nA],
+    [nomCourt(B, t("analyse.val_metalB")), B, nB],
+    [t("analyse.val_dmelange"), D, nA && nB],
   ];
   if (selectionC) {
-    lignes.push([t("analyse.val_apportC"), selectionC.metal]);
-    lignes.push([t("analyse.val_joint"), selectionC.jointMetal]);
+    lignes.push([selectionC.metal.designation, selectionC.metal, nC]);
+    lignes.push([t("analyse.val_joint"), selectionC.jointMetal, nA && nB && nC]);
   }
-  for (const [label, m] of lignes) corps.appendChild(ligneValeurs(label, m));
+  for (const [label, m, n] of lignes) corps.appendChild(ligneValeurs(label, m, n));
+  const noteN = $("[data-delong-note]");
+  if (noteN) noteN.hidden = lignes.every(([, , n]) => n);
 
   if (!selectionC) {
     zoneVerdict.replaceChildren(noteTexte(t("analyse.synth_choisir")));
@@ -667,12 +694,17 @@ function majSynthese() {
   zoneVerdict.replaceChildren(bloc);
 }
 
-function ligneValeurs(label, m) {
+function azoteConnu(comp) {
+  const n = Number(comp?.N);
+  return comp?.N != null && Number.isFinite(n) && n > 0;
+}
+
+function ligneValeurs(label, m, azote = true) {
   const tr = document.createElement("tr");
   ajouterCellules(tr, [
     label + (m.saisieLibre ? ` ${t("analyse.saisie_libre")}` : ""),
     m.eq.S.cr.toFixed(2), m.eq.S.ni.toFixed(2),
-    m.eq.De.cr.toFixed(2), m.eq.De.ni.toFixed(2),
+    m.eq.De.cr.toFixed(2), azote ? m.eq.De.ni.toFixed(2) : t("analyse.delong_sans_n"),
   ]);
   return tr;
 }
@@ -834,13 +866,7 @@ function majVerdict() {
   const phrase = document.createElement("p");
   phrase.className = "verdict-phrase";
   if (MODE.type === "carbone") {
-    const bloc = document.querySelector('[data-carte="carbone"] [data-methode-bloc]:not([hidden])');
-    const valeurs = [...(bloc?.querySelectorAll("tbody td") || [])]
-      .filter((td) => !/dégourdissement|hors tableau/i.test(td.closest("tr")?.textContent || ""))
-      .map((td) => td.textContent.match(/^(\d+)\s*°C$/)).filter(Boolean).map((m) => Number(m[1]));
-    phrase.textContent = valeurs.length
-      ? texteModele("analyse.verdict_prechauffe", { tp: Math.max(...valeurs) })
-      : t("analyse.verdict_sans_prechauffe");
+    phrase.textContent = t("analyse.verdict_carbone");
   } else {
     const premier = dernieresLignes[0];
     if (!premier) {

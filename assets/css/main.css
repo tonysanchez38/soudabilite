@@ -10,7 +10,7 @@
 /* ----------------------------------------------------------------------- */
 :root {
   /* -----------------------------------------------------------------
-     Direction esthétique : DARK MODE (révision actée par Tony).
+     Direction esthétique : thème sombre.
      Fond bleu marine, cartes plus claires, accents bleu néon.
      La version imprimée repasse en blanc / noir (voir @media print).
      ----------------------------------------------------------------- */
@@ -19,7 +19,9 @@
 
   /* Accents bleu néon lumineux */
   --bleu: #38BDF8;            /* liens + titres de section */
-  --bleu-fonce: #0EA5E9;      /* boutons + éléments interactifs */
+  --bleu-fonce: #0EA5E9;      /* éléments interactifs */
+  --bleu-action: #0369A1;     /* fond des boutons : texte blanc lisible (5,9:1) */
+  --bleu-action-survol: #075985;
   --bleu-lien: #38BDF8;
   --bleu-voile: rgba(56, 189, 248, 0.12);   /* fond teinté accent (hover/actif) */
   --bleu-bordure: rgba(56, 189, 248, 0.55); /* bordure accent au survol */
@@ -31,7 +33,7 @@
   --gris-bordure: #334155;    /* bordures subtiles */
   --encre: #F1F5F9;           /* texte principal (blanc cassé) */
   --texte-doux: #94A3B8;      /* texte secondaire gris bleuté */
-  --texte-faible: #64748B;    /* légendes, mentions */
+  --texte-faible: #8494AB;    /* légendes, mentions (4,7:1 sur les cartes) */
 
   /* Verdicts (DECISIONS.md #12) - teintes adaptées au fond sombre */
   --vert: #4ADE80;
@@ -502,7 +504,7 @@ table {
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background: var(--bleu-fonce);
+  background: var(--bleu-action);
   color: #ffffff;
   font-weight: 700;
 }
@@ -751,7 +753,7 @@ table {
   padding: var(--sp-3) var(--sp-5);
   border: none;
   border-radius: var(--radius-sm);
-  background: var(--bleu-fonce);
+  background: var(--bleu-action);
   color: #ffffff;
   font-family: inherit;
   font-size: var(--fs-sm);
@@ -760,7 +762,7 @@ table {
 }
 
 .btn-primaire:hover {
-  background: var(--bleu);
+  background: var(--bleu-action-survol);
 }
 
 .pdf-action {
@@ -988,7 +990,7 @@ table {
 /* Item survolé / actif : bleu plein, texte blanc (DECISIONS.md #8 / accent). */
 .choices__list--dropdown .choices__item--selectable.is-highlighted,
 .choices__list[aria-expanded] .choices__item--selectable.is-highlighted {
-  background: var(--bleu-fonce);
+  background: var(--bleu-action);
   color: #ffffff;
 }
 
@@ -1917,7 +1919,7 @@ a.langues__lien:hover .langues__drapeau {
   cursor: pointer;
 }
 .puce:hover { border-color: var(--bleu-bordure); background: var(--bleu-voile); }
-.puce[aria-pressed="true"] { background: var(--bleu-fonce); border-color: var(--bleu-fonce); color: #ffffff; font-weight: 600; }
+.puce[aria-pressed="true"] { background: var(--bleu-action); border-color: var(--bleu);  color: #ffffff; font-weight: 600; }
 .puces--mode .puce { min-height: 44px; padding: var(--sp-2) var(--sp-5); font-size: var(--fs-base, 1rem); }
 .select-masque {
   position: absolute !important;
@@ -1970,3 +1972,8 @@ body[data-mode-ui="atelier"] [data-i18n="parametres.reglages_note"] { display: n
 .en-savoir-plus > summary { cursor: pointer; font-weight: 600; color: var(--bleu); padding: var(--sp-2) 0; }
 .en-savoir-plus[open] > summary { margin-bottom: var(--sp-4); }
 .banque-recherche { max-width: 420px; margin: var(--sp-4) auto 0; display: block; }
+
+/* Navigation principale : retour à la ligne propre sur petit écran. */
+.nav { display: flex; flex-wrap: wrap; gap: .25rem .5rem; justify-content: center; }
+.nav__lien { white-space: nowrap; }
+@media (max-width: 720px) { .nav__lien { font-size: .86rem; } }

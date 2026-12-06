@@ -70,15 +70,16 @@ def fiche(d):
                "A. L. Schaeffler, diagramme de constitution du métal fondu des aciers inoxydables, 1949."]
     if carbone:
         ce = d["ceIIW"]; tps = d["tp"]
-        sous = ce < 0.42
-        phrase_ce = (f"Le {n} reste sous le repère de 0,42 : il est réputé soudable sans préchauffage dans des conditions courantes."
-                     if sous else
-                     f"Le {n} dépasse le repère de 0,42 : le préchauffage doit être examiné.")
+        # Échelle indicative en cinq classes, la même que le calculateur
+        # (assets/js/core/carbone_eq.js, ECHELLE_CE_IIW).
+        classe = next(nom for borne, nom in [(0.35, "excellente"), (0.40, "très bonne"), (0.45, "bonne"), (0.50, "moyenne"), (9, "médiocre")] if ce <= borne)
+        phrase_ce = (f"Sur l'échelle indicative du calculateur, le {n} est classé en soudabilité {classe}. "
+                     + ("Le préchauffage reste à vérifier selon l'épaisseur et le bridage." if ce <= 0.45 else "Le préchauffage doit être examiné."))
         lignes = "".join(f'<tr><td>{t["e"]} mm</td><td>{f(t["ceqc"], 3)}</td><td>{"aucun préchauffage calculé" if t["tp"] is None else str(t["tp"]) + " °C"}</td></tr>\n                  ' for t in tps)
         avec_tp = [t for t in tps if t["tp"] is not None]
         if not avec_tp:
             phrase_sef = "Séférian ne donne aucune température sur ces trois épaisseurs : le Ceq corrigé reste sous 0,25."
-        elif sous:
+        elif ce <= 0.45:
             phrase_sef = (f"Les deux indicateurs ne disent pas la même chose : le CE trie, Séférian chiffre. "
                           f"À {avec_tp[0]['e']} mm, Séférian donne déjà {avec_tp[0]['tp']} °C. Quand ils divergent, la NF EN 1011-2 tranche.")
         else:

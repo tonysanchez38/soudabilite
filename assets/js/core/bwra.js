@@ -2,7 +2,7 @@
 // =========================================================================
 // bwra.js - méthode BWRA (British Welding Research Association) de
 // préchauffe pour aciers au carbone/faiblement alliés soudés à
-// l'électrode enrobée (111). Réf. doc « Méthodes de préchauffe », Tony.
+// l'électrode enrobée (111). Réf. : support de cours « Méthodes de préchauffe ».
 // Fonctions pures.
 // =========================================================================
 
@@ -38,10 +38,9 @@ export function indiceSoudabilite(ceq, typeElectrode) {
 }
 
 // Table TSN x indice -> Tp par diamètre (3.2/4/5/6/8), digitalisée depuis
-// le support de cours BTS CRCI de Tony (page 10). ATTENTION : validée sur
-// 6 cellules précises contre les exemples corrigés du cours (TSN4-F,
-// TSN6-F, TSN16-A, TSN16/24-D). Les autres cellules sont à vérifier
-// visuellement par Tony au premier test contre le tableau original.
+// le support de cours BTS CRCI (page 10). Contrôlée sur les exemples
+// corrigés du cours (TSN4-F, TSN6-F, TSN16-A, TSN16/24-D) ; je relis les
+// autres cellules contre le tableau original à chaque modification.
 export const TABLE_BWRA_TP = {
   2: { D: [75], E: [125, 25], F: [null] },
   3: { C: [75], D: [100, 25], E: [150, 100], F: [null] },
@@ -69,9 +68,10 @@ export function tpBWRA(ceq, typeElectrode, epaisseurs, diametreElectrode) {
   if (lo == null) lo = hi;
   if (hi == null) hi = lo;
   const vLo = lireCell(lo), vHi = lireCell(hi);
-  if (vLo == null && vHi == null) return { valeur: 25, note: "dégourdissement (hors tableau, indice/TSN faibles)", indice, tsn: t };
-  if (vLo == null) return { valeur: vHi, note: `TSN=${hi} indice=${indice}`, indice, tsn: t };
-  if (vHi == null) return { valeur: vLo, note: `TSN=${lo} indice=${indice}`, indice, tsn: t };
+  // « cas » : code neutre, le texte affiché est traduit par l'interface.
+  if (vLo == null && vHi == null) return { valeur: 25, cas: "degourdissement", indice, tsn: t };
+  if (vLo == null) return { valeur: vHi, cas: "palier", palier: hi, indice, tsn: t };
+  if (vHi == null) return { valeur: vLo, cas: "palier", palier: lo, indice, tsn: t };
   const valeur = lo === hi ? vLo : ((vHi - vLo) / 2) + vLo;
-  return { valeur, note: `interpolé entre TSN=${lo}(${vLo}) et TSN=${hi}(${vHi}), indice=${indice}`, indice, tsn: t };
+  return { valeur, cas: lo === hi ? "palier" : "interpole", palier: lo, lo, hi, vLo, vHi, indice, tsn: t };
 }

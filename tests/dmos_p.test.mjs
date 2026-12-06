@@ -73,11 +73,13 @@ assert.equal(ee.polarite, null); assert.equal(ee.etuvage, null); assert.equal(ee
 assert.equal(champsProcede("135", { type: "carbone" }).methode, "methode_sa");
 
 // Contrôles (décision #38) : aucune case remplie automatiquement ;
-// magnétoscopie signalée inapplicable sur métal austénitique.
+// magnétoscopie inapplicable si les deux bases sont austénitiques.
 assert.ok(estAustenitique(L304)); assert.ok(!estAustenitique(P265));
 const cnd = Object.fromEntries(regleControles({ compA: P265, compB: L304 }).map((c) => [c.id, c]));
 assert.ok(Object.values(cnd).every((c) => c.oui === null));
-assert.equal(cnd.magneto.obs, "obs_magneto_na");
+assert.equal(cnd.magneto.obs, "obs_magneto_het"); // hétérogène : base ferritique contrôlable
+const cndI = Object.fromEntries(regleControles({ compA: L304, compB: L304 }).map((c) => [c.id, c]));
+assert.equal(cndI.magneto.obs, "obs_magneto_na");
 const cndC = Object.fromEntries(regleControles({ compA: P265, compB: P265 }).map((c) => [c.id, c]));
 assert.equal(cndC.magneto.obs, "obs_magneto");
 

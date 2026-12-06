@@ -146,3 +146,7 @@ vite.config.ts.timestamp-*
 /fiches_trcs/*
 !/fiches_trcs/.gitkeep
 /trcs_overnight_out/
+
+# Publication
+node_modules
+_site/

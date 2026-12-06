@@ -107,7 +107,7 @@ function courbeFermee(pts) {
   return `${d}Z`;
 }
 
-// Risque métallurgique des zones pures - cf. cahier des charges Tony.
+// Risque métallurgique des zones pures (cahier des charges).
 const RISQUE_ZONE = {
   A: () => tr("analyse.diag_risque_a", "risque de fissuration à chaud"),
   M: () => tr("analyse.diag_risque_m", "risque de fissuration à froid"),
@@ -282,7 +282,7 @@ export function creerDiagramme(svg, zones, fenetre, options = {}) {
   };
 
   // 2b. Corridor blanc de sécurité : calque digitalisé depuis le diagramme papier
-  // de référence (validé Tony), dessiné par-dessus les zones métallurgiques
+  // de référence, dessiné par-dessus les zones métallurgiques
   // (silhouette en sablier - lobe haut, pincement, lobe bas). Rendu lissé
   // (Catmull-Rom → Bézier) pour retrouver les courbes organiques d'origine ;
   // les bandes verte/acceptable et bleue/idéale se dessinent PAR-DESSUS

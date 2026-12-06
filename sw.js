@@ -23,7 +23,7 @@
 // contenu se propagent seules grâce aux règles 1 et 3.
 // =========================================================================
 
-const VERSION = "sdb-2026-12-06-lot1";
+const VERSION = "sdb-2026-12-06-lot2";
 const CACHE = `soudabilite-${VERSION}`;
 
 // Délai d'attente du réseau avant de servir la copie locale (atelier,
@@ -38,6 +38,9 @@ const PRECACHE = [
   "/annonces.html",
   "/assets/css/main.css",
   "/assets/css/print.css",
+  "/assets/css/guide.css",
+  "/assets/css/reglementation.css",
+  "/assets/css/erreur.css",
   "/assets/css/hors-ligne.css",
   "/assets/data/data.json",
   "/assets/data/revendeurs.json",
@@ -65,13 +68,11 @@ const PRECACHE = [
   "/assets/js/core/reglages.js",
   "/assets/js/core/schaeffler.js",
   "/assets/js/core/selection_apport.js",
-  "/assets/js/core/selection_apport_carbone.js",
   "/assets/js/parametres.js",
   "/assets/js/ui/analytics.js",
   "/assets/js/ui/combobox.js",
   "/assets/js/ui/compteur.js",
   "/assets/js/ui/dmos_p_rendu.js",
-  "/assets/js/ui/etat_dmos.js",
   "/assets/js/ui/i18n.js",
   "/assets/js/ui/mode_ui.js",
   "/assets/js/ui/revendeurs.js",

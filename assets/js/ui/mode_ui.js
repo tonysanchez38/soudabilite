@@ -81,7 +81,11 @@ function dessinerPuces(select, conteneur) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "puce";
-    b.textContent = o.textContent;
+    // Positions : le code ISO 6947 suffit à l'atelier (PA, PF...), le libellé
+    // complet reste en infobulle et pour les lecteurs d'écran.
+    const court = select.id === "position" && o.value;
+    b.textContent = court ? o.value : o.textContent;
+    if (court) { b.title = o.textContent; b.setAttribute("aria-label", o.textContent); }
     b.dataset.valeur = o.value;
     b.setAttribute("aria-pressed", String(o.value === select.value));
     b.addEventListener("click", () => {
@@ -98,6 +102,9 @@ function majPressees(select, conteneur) {
   conteneur.querySelectorAll(".puce").forEach((b) => {
     b.setAttribute("aria-pressed", String(b.dataset.valeur === select.value));
   });
+  // Libellé complet de la position retenue, lisible aussi sur mobile.
+  const libelle = conteneur.nextElementSibling;
+  if (libelle?.dataset.pucesLibelle != null) libelle.textContent = select.selectedOptions[0]?.textContent || "";
 }
 
 function creerPuces() {
@@ -112,7 +119,14 @@ function creerPuces() {
     const label = document.querySelector(`label[for="${id}"]`);
     if (label) conteneur.setAttribute("aria-label", label.textContent.trim());
     select.after(conteneur);
+    if (id === "position") {
+      const libelle = document.createElement("p");
+      libelle.className = "champ__aide";
+      libelle.dataset.pucesLibelle = "";
+      conteneur.after(libelle);
+    }
     dessinerPuces(select, conteneur);
+    majPressees(select, conteneur);
     // Options remplacées par parametres.js (changement de procédé, i18n).
     new MutationObserver(() => dessinerPuces(select, conteneur))
       .observe(select, { childList: true, subtree: true, characterData: true });

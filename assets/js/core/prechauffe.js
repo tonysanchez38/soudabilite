@@ -42,9 +42,8 @@ export const MESSAGES_METHODE = {
   bwra: "analyse.methode_bwra_msg",
 };
 
-// Ajustement Ceq par classe d'hydrogène du consommable - formule NON
-// SOURCÉE à ce jour (à valider avec Tony contre le support de cours BTS
-// CRCI). Ne fabrique jamais de correction sans formule sourcée : le CEQ
+// Ajustement Ceq par classe d'hydrogène du consommable : formule pas
+// encore sourcée. Ne fabrique jamais de correction sans formule sourcée : le CEQ
 // est renvoyé inchangé, avec un indicateur d'approximation plutôt qu'une
 // exception qui casserait l'affichage (cf. DECISIONS.md #31, "pas de verdict
 // plutôt qu'un verdict faux" - ici appliqué sans bloquer le rendu).

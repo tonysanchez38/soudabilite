@@ -2,7 +2,7 @@
 // =========================================================================
 // revendeurs.js - liens revendeurs sous les apports de la sélection.
 // Affichés seulement sur les apports au verdict « Idéal sur toute la
-// plage » (décision de Tony du 2026-11-02), en TIG et en électrode.
+// plage », en TIG et en électrode.
 // Données : assets/data/revendeurs.json, séparé de data.json (banque gelée).
 // Aucune logique métier : un motif de désignation donne une liste de liens.
 // =========================================================================

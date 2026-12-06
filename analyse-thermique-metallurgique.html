@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Calculateur de soudabilité en ligne : diagramme de Schaeffler, dilution, préchauffage et choix du métal d'apport parmi 7 candidats. Gratuit."
+      content="Calculateur de soudabilité en ligne : diagramme de Schaeffler, dilution, préchauffage et choix du métal d'apport parmi les 5 plus robustes. Gratuit."
     />
     <!-- Titre en dur (SEO) : ne pas piloter par i18n, doit être présent
          sans exécution de JS pour l'indexation. -->
@@ -79,13 +79,6 @@
     </script>
     <!-- Navigation : libelles en dur (pas de data-i18n) pour qu'ils
          s'affichent sans dependre du chargement de fr.json. -->
-    <style>
-      .nav{display:flex;flex-wrap:wrap;gap:.25rem .5rem;justify-content:center}
-      .nav__lien{white-space:nowrap}
-      @media (max-width:720px){
-        .nav__lien{font-size:.86rem}
-      }
-    </style>
   </head>
   <body>
     <!-- ===================== Barre de navigation ===================== -->
@@ -383,6 +376,7 @@
                     <tbody data-liste="bwra"></tbody>
                   </table>
                 </div>
+                <p class="note" data-bwra-angle hidden data-i18n="analyse.bwra_angle">Soudure d'angle : trois chemins de chaleur, la pièce la plus épaisse compte deux fois dans le TSN.</p>
               </div>
             </section>
 
@@ -497,6 +491,7 @@
                   <tbody data-synth="valeurs"></tbody>
                 </table>
               </div>
+              <p class="note" data-delong-note hidden data-i18n="analyse.delong_note">DeLong ajoute 30 × %N au Ni éq. La banque ne donne pas l'azote de cette nuance : saisissez-le en composition manuelle (certificat 3.1) pour obtenir la valeur DeLong.</p>
               <p class="note" data-i18n="analyse.ferrite_note">% ferrite estimé par interpolation entre les iso-ferrite du diagramme de Schaeffler. Les duplex sont hors périmètre actuel.</p>
             </section>
           </div>

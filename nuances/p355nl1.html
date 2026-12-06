@@ -24,6 +24,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="stylesheet" href="/assets/css/main.css?v=20261206-lot1" />
+    <link rel="stylesheet" href="/assets/css/guide.css" />
     <script
       data-goatcounter="https://soudabilite.com/gc/count"
       async
@@ -82,90 +83,6 @@
 }
     </script>
     <!-- Navigation : libelles en dur (pas de data-i18n). -->
-    <style>
-      .nav{display:flex;flex-wrap:wrap;gap:.25rem .5rem;justify-content:center}
-      .nav__lien{white-space:nowrap}
-      @media (max-width:720px){
-        .nav__lien{font-size:.86rem}
-      }
-
-      /* ================= Guide métallurgique ================= */
-      .gm{display:flex;flex-direction:column;align-items:center;gap:var(--sp-5)}
-      .gm__sommaire{font-size:var(--fs-sm);width:100%;text-align:center;margin-top:var(--sp-4)}
-      .gm__sommaire p{margin:0 0 var(--sp-2);color:var(--texte-faible);font-weight:600}
-      .gm__sommaire ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
-      .gm__sommaire a{display:block;padding:.35rem .8rem;color:var(--texte-doux);line-height:1.35;border:1px solid var(--gris-bordure);border-radius:999px}
-      .gm__sommaire a:hover{color:var(--encre);text-decoration:none;border-color:var(--bleu)}
-      .gm__corps{min-width:0;width:100%;max-width:760px}
-      .gm__tete{margin-bottom:var(--sp-5);text-align:center}
-      .gm__tete p{text-align:left}
-      .gm__tete .gm__chapo{text-align:center}
-      .gm__tete h1{font-size:var(--fs-2xl);line-height:1.2;margin:0 0 var(--sp-4);letter-spacing:-.015em}
-      .gm__chapo{font-size:var(--fs-lg);line-height:1.6;color:var(--encre);margin:0 0 var(--sp-3)}
-      .gm section{padding-top:var(--sp-6);margin-top:var(--sp-6);border-top:1px solid var(--gris-bordure);scroll-margin-top:var(--sp-4)}
-      .gm h2{font-size:var(--fs-xl);line-height:1.25;margin:0 0 var(--sp-4);color:var(--bleu);text-align:center}
-      .gm h3{font-size:var(--fs-lg);margin:var(--sp-5) 0 var(--sp-2);color:var(--encre)}
-      .gm p,.gm li{line-height:1.65}
-      .gm p{margin:0 0 var(--sp-3)}
-      .gm ul{margin:0 0 var(--sp-4);padding-left:1.2rem}
-      .gm li{margin-bottom:.35rem}
-      .gm strong{color:var(--encre)}
-      .gm__doux{color:var(--texte-doux);font-size:var(--fs-sm)}
-      .fil{margin:var(--sp-5) 0 var(--sp-4);width:100%;height:auto;display:block;aspect-ratio:760/180}
-      .fil text{font-family:var(--font-sans)}
-      .duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin:var(--sp-4) 0}
-      .fiche{background:var(--surface);border:1px solid var(--gris-bordure);border-radius:var(--radius);padding:var(--sp-4) var(--sp-5)}
-      .fiche h3{margin-top:0}
-      .fiche dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:.4rem var(--sp-3);font-size:var(--fs-sm)}
-      .fiche dt{color:var(--texte-faible)}
-      .fiche dd{margin:0;line-height:1.5}
-      .fiche__nuances{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--texte-doux);margin:0 0 var(--sp-3)}
-      .encart{border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);margin:var(--sp-4) 0;border-left:3px solid}
-      .encart p:last-child,.encart ul:last-child{margin-bottom:0}
-      .encart__titre{font-weight:700;margin:0 0 .35rem}
-      .encart--alerte{background:var(--ambre-voile);border-color:var(--ambre)}
-      .encart--alerte .encart__titre{color:var(--ambre)}
-      .encart--pratique{background:var(--vert-voile);border-color:var(--vert)}
-      .encart--pratique .encart__titre{color:var(--vert)}
-      .encart--outil{background:var(--bleu-voile);border-color:var(--bleu)}
-      .encart--outil .encart__titre{color:var(--bleu)}
-      .formule{font-family:var(--font-mono);font-size:.95rem;background:var(--fond);border:1px solid var(--gris-bordure);border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);margin:var(--sp-3) 0 var(--sp-4);overflow-x:auto;white-space:nowrap;line-height:1.9}
-      .formule sub{font-size:.75em}
-      .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .3em}
-      .frac>span:first-child{border-bottom:1px solid var(--encre);padding:0 .3em}
-      .frac>span:last-child{padding:0 .3em}
-      .defile{overflow-x:auto;margin:var(--sp-4) 0;border:1px solid var(--gris-bordure);border-radius:var(--radius-sm)}
-      .gm table{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
-      .gm th,.gm td{padding:.6rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--gris-bordure);line-height:1.5}
-      .gm th{background:var(--gris-fond);color:var(--encre);font-weight:600}
-      .gm tr:last-child td{border-bottom:0}
-      .gm td:first-child{font-weight:600;color:var(--encre)}
-      .schema{margin:var(--sp-4) 0;text-align:center}
-      .schema svg{width:100%;height:auto;display:block;margin:0 auto}
-      .schema figcaption{font-size:var(--fs-xs);color:var(--texte-faible);margin-top:var(--sp-2)}
-      .schema--triangle svg{max-width:460px;aspect-ratio:460/330}
-      .schema--coupe svg{max-width:560px;aspect-ratio:560/210}
-      .zones{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3);margin:var(--sp-4) 0}
-      .zone{border:1px solid var(--gris-bordure);border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4)}
-      .zone h3{font-size:var(--fs-base);margin:0 0 .3rem}
-      .zone p{font-size:var(--fs-sm);margin:0;color:var(--texte-doux)}
-      .zone--cible{border-color:var(--bleu-bordure);background:var(--bleu-voile)}
-      .check{list-style:none;padding:0;counter-reset:etape}
-      .check li{counter-increment:etape;position:relative;padding:var(--sp-3) var(--sp-4) var(--sp-3) 3rem;border:1px solid var(--gris-bordure);border-radius:var(--radius-sm);margin-bottom:var(--sp-2)}
-      .check li::before{content:counter(etape);position:absolute;left:var(--sp-4);top:var(--sp-3);font-weight:700;color:var(--bleu);font-family:var(--font-mono)}
-      .cta{display:table;margin-left:auto;margin-right:auto;margin-top:var(--sp-2);padding:.55rem 1rem;border-radius:var(--radius-sm);background:var(--bleu-fonce);color:var(--blanc);font-weight:600;font-size:var(--fs-sm)}
-      .cta:hover{background:var(--bleu);color:var(--fond);text-decoration:none}
-      .cta:focus-visible,.gm a:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
-      .gm__cloture{font-size:var(--fs-lg);font-weight:600;color:var(--encre);margin-top:var(--sp-5);text-align:center}
-      .sources{font-size:var(--fs-sm);color:var(--texte-doux)}
-      @media (max-width:640px){
-        .duo,.zones{grid-template-columns:1fr}
-        .gm__tete h1{font-size:1.65rem}
-        .fiche dl{grid-template-columns:1fr}
-        .fiche dt{margin-top:.3rem}
-      }
-      @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-    </style>
   </head>
   <body>
     <!-- ===================== Barre de navigation ===================== -->
@@ -215,7 +132,7 @@
 
           <section id="prechauffage" aria-labelledby="t-pre">
             <h2 id="t-pre">Faut-il préchauffer le P355NL1 ?</h2>
-            <p><strong>Le carbone équivalent IIW vaut 0,523.</strong> Le P355NL1 dépasse le repère de 0,42 : le préchauffage doit être examiné.</p>
+            <p><strong>Le carbone équivalent IIW vaut 0,523.</strong> Sur l'échelle indicative du calculateur, le P355NL1 est classé en soudabilité médiocre. Le préchauffage doit être examiné.</p>
             <p>Le calculateur chiffre ensuite la température par la méthode de Séférian, sur trois épaisseurs :</p>
             <div class="defile">
               <table>
