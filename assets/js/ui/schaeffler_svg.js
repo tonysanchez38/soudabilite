@@ -200,14 +200,11 @@ export function creerDiagramme(svg, zones, fenetre, options = {}) {
   defs.appendChild(clip);
 
   const zoneAF = zones.zones.find((z) => z.id === "AF");
-  // Domaine des bandes : ancien contour A+F (taille d'origine) plus le
-  // corridor de sécurité, dont la pointe haute dépasse ce contour. Le tout
-  // reste limité à la zone A+F actuelle (second découpage).
+  // Domaine des bandes : ancien contour A+F, bord haut arrondi pour couvrir
+  // la pointe du corridor de sécurité (domaine_bandes, polygone échantillonné
+  // d'une spline). Le tout reste limité à la zone A+F actuelle.
   const clipAF = el("clipPath", { id: `clip-af-${idSvg}` });
   if (zoneAF) clipAF.appendChild(el("polygon", { points: pts(zoneAF.domaine_bandes || zoneAF.polygone) }));
-  if (Array.isArray(zones.zone_s) && zones.zone_s.length >= 3) {
-    clipAF.appendChild(el("path", { d: courbeFermee(zones.zone_s.map(([cr, ni]) => [X(cr), Y(ni)])) }));
-  }
   defs.appendChild(clipAF);
   const clipAFZone = el("clipPath", { id: `clip-af-zone-${idSvg}` });
   if (zoneAF) clipAFZone.appendChild(el("polygon", { points: pts(zoneAF.polygone) }));
